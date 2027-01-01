@@ -1,0 +1,51 @@
+# One-time bootstrap: fetch due DailyMed SET IDs across parallel fresh cloud runners.
+# Each shard works from the same committed normalized cache and a disjoint hash slice;
+# artifacts contain only the compact normalized cache (no raw XML). Merge artifacts
+# into pipeline/state/spl-cache.json.gz, then run the normal sync on the branch.
+name: Pill POC bootstrap shards
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-shard:
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out target branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Fetch shard labels into normalized cache
+        env:
+          PILL_FETCH_ONLY: '1'
+          PILL_SHARD_INDEX: ${{ matrix.shard }}
+          PILL_SHARD_COUNT: '6'
+          PILL_FETCH_LIMIT: '0'
+          PILL_CONCURRENCY: '8'
+          PILL_REFRESH_DAYS: '30'
+          NODE_OPTIONS: '--max-old-space-size=4096'
+        run: node scripts/sync-corpus.mjs
+      - name: Upload shard cache artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spl-shard-${{ matrix.shard }}
+          path: pipeline/state/shard-${{ matrix.shard }}.json.gz
+          if-no-files-found: error
+          retention-days: 3
