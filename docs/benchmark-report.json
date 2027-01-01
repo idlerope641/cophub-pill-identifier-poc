@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generatedAt": "2027-01-01T19:52:55.088Z",
-  "datasetGeneratedAt": "2027-01-01T19:50:14.538Z",
+  "generatedAt": "2027-01-01T19:57:52.212Z",
+  "datasetGeneratedAt": "2027-01-01T19:54:38.588Z",
   "datasetSyncDate": "2027-01-01",
   "datasetRecords": 48514,
   "methodology": "Deterministic stratified benchmark across the published full-corpus dataset. The holdout split excludes every record from the original 343-record sample used to develop/tune the POC engine, and holdout records were not used for engine tuning. Query expectations come from official openFDA NDC and DailyMed SPL fields and are re-verified against fresh official source reads in the cloud runner when enabled. This is automated source validation, not independent human pharmacy/clinical review.",
@@ -53,7 +53,18 @@
     "falsePositiveExactMatches": 0,
     "missingRecordsTop5": 447,
     "missingRecordsAll": 101,
-    "nameFalseExactDesignations": 0
+    "nameFalseExactDesignations": 0,
+    "uniqueExactImprintQueries": 125,
+    "uniqueExactTop1": 1,
+    "uniqueExactTop1Count": 125,
+    "uniqueExactTop5": 1,
+    "sharedExactImprintQueries": 833,
+    "sharedExactTop1": 0.12725090036014405,
+    "sharedExactTop1Count": 106,
+    "sharedExactTop5": 0.5822328931572629,
+    "sharedExactTop5Count": 485,
+    "averageExactResultsPerExactQuery": 34.82463465553236,
+    "maxExactResultsForQuery": 1238
   },
   "holdout": {
     "total": 600,
@@ -77,7 +88,18 @@
     "falsePositiveExactMatches": 0,
     "missingRecordsTop5": 226,
     "missingRecordsAll": 52,
-    "nameFalseExactDesignations": 0
+    "nameFalseExactDesignations": 0,
+    "uniqueExactImprintQueries": 64,
+    "uniqueExactTop1": 1,
+    "uniqueExactTop1Count": 64,
+    "uniqueExactTop5": 1,
+    "sharedExactImprintQueries": 415,
+    "sharedExactTop1": 0.13253012048192772,
+    "sharedExactTop1Count": 55,
+    "sharedExactTop5": 0.5710843373493976,
+    "sharedExactTop5Count": 237,
+    "averageExactResultsPerExactQuery": 38.81837160751566,
+    "maxExactResultsForQuery": 1238
   },
   "dev": {
     "total": 600,
@@ -101,7 +123,18 @@
     "falsePositiveExactMatches": 0,
     "missingRecordsTop5": 221,
     "missingRecordsAll": 49,
-    "nameFalseExactDesignations": 0
+    "nameFalseExactDesignations": 0,
+    "uniqueExactImprintQueries": 61,
+    "uniqueExactTop1": 1,
+    "uniqueExactTop1Count": 61,
+    "uniqueExactTop5": 1,
+    "sharedExactImprintQueries": 418,
+    "sharedExactTop1": 0.12200956937799043,
+    "sharedExactTop1Count": 51,
+    "sharedExactTop5": 0.5933014354066986,
+    "sharedExactTop5Count": 248,
+    "averageExactResultsPerExactQuery": 30.83089770354906,
+    "maxExactResultsForQuery": 1081
   },
   "challenges": {
     "partialImprint": {
@@ -6041,23 +6074,95 @@
     }
   },
   "searchLatencyMs": {
-    "meanMs": 27.483720833333294,
-    "p50Ms": 28.63720000000103,
-    "p95Ms": 40.92319999999745,
-    "p99Ms": 45.856700000000274,
-    "maxMs": 77.96470000000045,
+    "meanMs": 51.75269538999991,
+    "p50Ms": 55.384907999999996,
+    "p95Ms": 72.59040200000163,
+    "p99Ms": 77.67077600000084,
+    "maxMs": 112.84372999999869,
     "samples": 1200
   },
   "indexLoad": {
-    "indexJsonParseMs": 72.80960000000002,
-    "decodeRecordsMs": 174.59759999999997,
-    "prepareSearchEngineMs": 498.16139999999996,
-    "totalMs": 745.5686,
+    "indexJsonParseMs": 173.490813,
+    "decodeRecordsMs": 438.965962,
+    "prepareSearchEngineMs": 795.5955560000001,
+    "totalMs": 1408.052331,
     "records": 48514,
-    "heapUsedBytes": 322565568,
-    "rssBytes": 427642880
+    "heapUsedBytes": 325328256,
+    "rssBytes": 441708544
   },
-  "sourceVerification": null,
+  "sourceVerification": {
+    "checked": 1200,
+    "openFdaVerified": 1195,
+    "openFdaMismatches": [
+      {
+        "ndc": "65862-326",
+        "fields": [
+          {
+            "field": "brandName",
+            "fresh": null,
+            "stored": "Donepezil Hydrochloride"
+          }
+        ]
+      },
+      {
+        "ndc": "59651-010",
+        "fields": [
+          {
+            "field": "brandName",
+            "fresh": null,
+            "stored": "Ranolazine"
+          }
+        ]
+      },
+      {
+        "ndc": "59651-780",
+        "fields": [
+          {
+            "field": "brandName",
+            "fresh": null,
+            "stored": "Glipizide"
+          }
+        ]
+      },
+      {
+        "ndc": "61727-111",
+        "fields": [
+          {
+            "field": "brandName",
+            "fresh": "Arnica Montana 30C",
+            "stored": "Arnica Relief"
+          },
+          {
+            "field": "genericName",
+            "fresh": "Arnica Montana",
+            "stored": "arnica montana 30c tablet"
+          },
+          {
+            "field": "dosageForm",
+            "fresh": "PELLET",
+            "stored": "TABLET"
+          }
+        ]
+      },
+      {
+        "ndc": "65862-011",
+        "fields": [
+          {
+            "field": "brandName",
+            "fresh": null,
+            "stored": "Sertraline Hydrochloride"
+          }
+        ]
+      }
+    ],
+    "dailyMedChecked": 1116,
+    "dailyMedVerified": 1106,
+    "dailyMedMismatches": [],
+    "dailyMedUnavailable": 8,
+    "dailyMedFetchFailures": 0,
+    "rawFilesWritten": 1089,
+    "rawFilesDeleted": 1089
+  },
   "failures": [
     {
       "id": "ndc:72162-1724",
@@ -6079,6 +6184,7 @@
       "topType": "exact",
       "topNdc": "63187-192",
       "exactCount": 6,
+      "exactResultCount": 6,
       "approximateCount": 0
     },
     {
@@ -6100,6 +6206,7 @@
       "topType": "exact",
       "topNdc": "70264-040",
       "exactCount": 46,
+      "exactResultCount": 46,
       "approximateCount": 3166
     },
     {
@@ -6121,6 +6228,7 @@
       "topType": "exact",
       "topNdc": "65162-039",
       "exactCount": 17,
+      "exactResultCount": 17,
       "approximateCount": 0
     },
     {
@@ -6142,6 +6250,7 @@
       "topType": "name",
       "topNdc": "48433-148",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -6164,6 +6273,7 @@
       "topType": "exact",
       "topNdc": "0527-1337",
       "exactCount": 13,
+      "exactResultCount": 13,
       "approximateCount": 0
     },
     {
@@ -6185,6 +6295,7 @@
       "topType": "name",
       "topNdc": "70710-1741",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -6207,6 +6318,7 @@
       "topType": "exact",
       "topNdc": "37808-019",
       "exactCount": 8,
+      "exactResultCount": 8,
       "approximateCount": 0
     },
     {
@@ -6228,6 +6340,7 @@
       "topType": "exact",
       "topNdc": "42708-163",
       "exactCount": 57,
+      "exactResultCount": 57,
       "approximateCount": 76
     },
     {
@@ -6249,6 +6362,7 @@
       "topType": "name",
       "topNdc": "70710-1741",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -6270,6 +6384,7 @@
       "topType": "exact",
       "topNdc": "49035-201",
       "exactCount": 8,
+      "exactResultCount": 8,
       "approximateCount": 1
     },
     {
@@ -6291,6 +6406,7 @@
       "topType": "exact",
       "topNdc": "29300-397",
       "exactCount": 16,
+      "exactResultCount": 16,
       "approximateCount": 112
     },
     {
@@ -6312,6 +6428,7 @@
       "topType": "exact",
       "topNdc": "42681-0025",
       "exactCount": 44,
+      "exactResultCount": 44,
       "approximateCount": 0
     },
     {
@@ -6333,6 +6450,7 @@
       "topType": "exact",
       "topNdc": "65162-039",
       "exactCount": 17,
+      "exactResultCount": 17,
       "approximateCount": 0
     },
     {
@@ -6354,6 +6472,7 @@
       "topType": "exact",
       "topNdc": "69842-680",
       "exactCount": 40,
+      "exactResultCount": 40,
       "approximateCount": 2624
     },
     {
@@ -6376,6 +6495,7 @@
       "topType": "exact",
       "topNdc": "36800-575",
       "exactCount": 20,
+      "exactResultCount": 20,
       "approximateCount": 0
     },
     {
@@ -6398,6 +6518,7 @@
       "topType": "exact",
       "topNdc": "50090-7400",
       "exactCount": 8,
+      "exactResultCount": 8,
       "approximateCount": 1
     },
     {
@@ -6419,6 +6540,7 @@
       "topType": "exact",
       "topNdc": "60687-484",
       "exactCount": 8,
+      "exactResultCount": 8,
       "approximateCount": 19
     },
     {
@@ -6440,6 +6562,7 @@
       "topType": "exact",
       "topNdc": "41163-592",
       "exactCount": 13,
+      "exactResultCount": 13,
       "approximateCount": 4
     },
     {
@@ -6462,6 +6585,7 @@
       "topType": "exact",
       "topNdc": "37808-019",
       "exactCount": 8,
+      "exactResultCount": 8,
       "approximateCount": 0
     },
     {
@@ -6483,6 +6607,7 @@
       "topType": "exact",
       "topNdc": "72865-182",
       "exactCount": 8,
+      "exactResultCount": 8,
       "approximateCount": 10
     },
     {
@@ -6504,6 +6629,7 @@
       "topType": "exact",
       "topNdc": "59148-006",
       "exactCount": 763,
+      "exactResultCount": 763,
       "approximateCount": 7295
     },
     {
@@ -6525,6 +6651,7 @@
       "topType": "exact",
       "topNdc": "69367-329",
       "exactCount": 17,
+      "exactResultCount": 17,
       "approximateCount": 0
     },
     {
@@ -6547,6 +6674,7 @@
       "topType": "exact",
       "topNdc": "61919-484",
       "exactCount": 35,
+      "exactResultCount": 35,
       "approximateCount": 931
     },
     {
@@ -6568,6 +6696,7 @@
       "topType": "exact",
       "topNdc": "50268-571",
       "exactCount": 8,
+      "exactResultCount": 8,
       "approximateCount": 8
     },
     {
@@ -6589,6 +6718,7 @@
       "topType": "exact",
       "topNdc": "31722-997",
       "exactCount": 8,
+      "exactResultCount": 8,
       "approximateCount": 0
     },
     {
@@ -6610,6 +6740,7 @@
       "topType": "exact",
       "topNdc": "69367-326",
       "exactCount": 19,
+      "exactResultCount": 19,
       "approximateCount": 0
     },
     {
@@ -6631,6 +6762,7 @@
       "topType": "exact",
       "topNdc": "43598-733",
       "exactCount": 28,
+      "exactResultCount": 28,
       "approximateCount": 38
     },
     {
@@ -6653,6 +6785,7 @@
       "topType": "exact",
       "topNdc": "0093-3426",
       "exactCount": 8,
+      "exactResultCount": 8,
       "approximateCount": 0
     },
     {
@@ -6674,6 +6807,7 @@
       "topType": "exact",
       "topNdc": "27808-035",
       "exactCount": 12,
+      "exactResultCount": 12,
       "approximateCount": 1
     },
     {
@@ -6695,6 +6829,7 @@
       "topType": "name",
       "topNdc": "59762-3719",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -6716,6 +6851,7 @@
       "topType": "exact",
       "topNdc": "41167-4320",
       "exactCount": 17,
+      "exactResultCount": 17,
       "approximateCount": 1
     },
     {
@@ -6737,6 +6873,7 @@
       "topType": "exact",
       "topNdc": "60760-938",
       "exactCount": 7,
+      "exactResultCount": 7,
       "approximateCount": 0
     },
     {
@@ -6758,6 +6895,7 @@
       "topType": "exact",
       "topNdc": "0904-7227",
       "exactCount": 16,
+      "exactResultCount": 16,
       "approximateCount": 0
     },
     {
@@ -6779,6 +6917,7 @@
       "topType": "exact",
       "topNdc": "60687-831",
       "exactCount": 14,
+      "exactResultCount": 14,
       "approximateCount": 2
     },
     {
@@ -6800,6 +6939,7 @@
       "topType": "exact",
       "topNdc": "71930-008",
       "exactCount": 14,
+      "exactResultCount": 14,
       "approximateCount": 502
     },
     {
@@ -6821,6 +6961,7 @@
       "topType": "exact",
       "topNdc": "0172-3925",
       "exactCount": 6,
+      "exactResultCount": 6,
       "approximateCount": 0
     },
     {
@@ -6843,6 +6984,7 @@
       "topType": "exact",
       "topNdc": "71930-009",
       "exactCount": 14,
+      "exactResultCount": 14,
       "approximateCount": 1311
     },
     {
@@ -6864,6 +7006,7 @@
       "topType": "exact",
       "topNdc": "70518-2947",
       "exactCount": 40,
+      "exactResultCount": 40,
       "approximateCount": 5
     },
     {
@@ -6885,6 +7028,7 @@
       "topType": "exact",
       "topNdc": "50742-233",
       "exactCount": 14,
+      "exactResultCount": 14,
       "approximateCount": 9
     },
     {
@@ -6906,6 +7050,7 @@
       "topType": "exact",
       "topNdc": "43489-100",
       "exactCount": 90,
+      "exactResultCount": 90,
       "approximateCount": 337
     },
     {
@@ -6927,6 +7072,7 @@
       "topType": "name",
       "topNdc": "68462-166",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -6948,6 +7094,7 @@
       "topType": "name",
       "topNdc": "43063-180",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -6969,6 +7116,7 @@
       "topType": "name",
       "topNdc": "59779-022",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -6990,6 +7138,7 @@
       "topType": "name",
       "topNdc": "51013-320",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7011,6 +7160,7 @@
       "topType": "name",
       "topNdc": "0143-9285",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7032,6 +7182,7 @@
       "topType": "name",
       "topNdc": "41415-995",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7053,6 +7204,7 @@
       "topType": "name",
       "topNdc": "51662-1674",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7074,6 +7226,7 @@
       "topType": "name",
       "topNdc": "30142-390",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7095,6 +7248,7 @@
       "topType": "name",
       "topNdc": "0603-0209",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7116,6 +7270,7 @@
       "topType": "name",
       "topNdc": "79929-016",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7137,6 +7292,7 @@
       "topType": "name",
       "topNdc": "31722-407",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7158,6 +7314,7 @@
       "topType": "name",
       "topNdc": "62135-453",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7179,6 +7336,7 @@
       "topType": "name",
       "topNdc": "13668-307",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7200,6 +7358,7 @@
       "topType": "name",
       "topNdc": "42708-190",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7221,6 +7380,7 @@
       "topType": "name",
       "topNdc": "47781-951",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7242,6 +7402,7 @@
       "topType": "name",
       "topNdc": "41415-995",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7263,6 +7424,7 @@
       "topType": "name",
       "topNdc": "16571-867",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7284,6 +7446,7 @@
       "topType": "name",
       "topNdc": "50090-5939",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7305,6 +7468,7 @@
       "topType": "name",
       "topNdc": "0904-7192",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     },
     {
@@ -7326,6 +7490,7 @@
       "topType": "name",
       "topNdc": "69842-680",
       "exactCount": 0,
+      "exactResultCount": 0,
       "approximateCount": 0
     }
   ],
