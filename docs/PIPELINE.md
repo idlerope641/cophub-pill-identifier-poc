@@ -68,6 +68,21 @@ Full-corpus verbose records would be roughly 100+ MB. `site/codec.mjs` uses a sh
 - No search history, analytics, PII, case numbers or evidence photos exist in the dataset or app; all browser search is local; CSP restricts scripts/connections to same origin.
 - Workflow permissions are limited to `contents: write`, `pages: write`, `id-token: write`; job timeout 50 minutes; raw archives are not committed.
 
+## Observed final run (2027-01-01)
+
+- **Population enumerated:** 139,148 openFDA NDC records → 48,641 finished human oral solid listings → 48,513 unique product NDCs (128 duplicate NDC listings deduped) → 48,143 with SPL SET IDs → 33,672 unique required SET IDs.
+- **Final dataset:** 48,514 records (48,339 current, 175 historical), 48,103 searchable pill records, 13,522 unique imprints, 18,606 unique physical appearances, 0 duplicate NDCs.
+- **SPL resolution:** 33,645 / 33,672 required labels resolved (99.92%); 26 archived HTTP 404 labels and 1 empty label remain unavailable (41 affected records). `cloud.fetchComplete = true`, `pendingLabelSetIds = 0`.
+- **Final cache-complete sync (`53191642721`):** 13.4 s, 2 openFDA requests, 28.2 MB openFDA export, 0 DailyMed requests, cache 3.78 MB gzip, peak RSS ~1.16 GB, `rawFilesWritten = rawFilesDeleted = 0`.
+- **Cold bootstrap:** early single-run attempts hit Node's default heap limit at ~14k labels; auto/manual checkpoints preserved progress. The remaining work was fetched by the manual six-shard workflow `bootstrap-shards.yml` (17,080 SET IDs, ~2.28 GB XML, max shard 194 s, six parallel free runners) plus a 174-label transient-retry pass (~22 MB). All raw XML was written to runner temp storage and deleted immediately; cumulative bootstrap XML was ~4.2 GB (including interrupted runs), never committed or downloaded to personal devices.
+- **Published sizes:** search index 20,720,169 B raw / 3,971,244 B gzip; compact current+historical partitions 20,733,797 B raw; app shell 111,363 B raw / 30,515 B gzip; offline index exact size 20,720,169 bytes.
+- **Benchmark:** 1,200 records (600 untouched holdout), 100% exact-match designation accuracy (958/958, holdout 479/479), 0 false-positive exact matches, unique-exact top-1 100% (125/125), strict target top-1 28.0% / top-5 62.75% on a stress-enriched benchmark dominated by legally shared imprints; see `docs/ACCURACY-REPORT.md`.
+- **Cost:** $0 added monthly recurring cost.
+
+## Notes on the first bootstrap
+
+The single-job workflow ran beyond Node's default heap because 8 concurrent full-label SPL parses generated heavy transient garbage while the raw openFDA array was retained. The final implementation frees the raw openFDA array before parsing, uses bounded concurrency, and runs long bootstraps as independent shards (`bootstrap-shards.yml`) whose normalized caches are merged by `scripts/merge-shards.mjs`; every shard artifact contains only normalized JSON cache, never raw XML. Daily incremental runs do not need the shard workflow.
+
 ## Rollback
 
 1. Revert the data commit(s) in git (`git revert <data-commit>`) or reset `main` to a prior validated commit and push; `pages.yml` redeploys `site/` on `site/**` changes. Or run `pharma-sync.yml` manually on `main` (quick rebuild from cache).
