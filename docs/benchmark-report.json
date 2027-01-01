@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2027-01-01T18:29:35.141Z",
-  "datasetGeneratedAt": "2027-01-01T18:29:27.626Z",
+  "generatedAt": "2027-01-01T18:33:54.342Z",
+  "datasetGeneratedAt": "2027-01-01T18:33:46.776Z",
   "datasetSyncDate": "2027-01-01",
   "datasetRecords": 343,
   "methodology": "Benchmark records were selected deterministically from the normalized dataset strata. Query expectations come from authoritative openFDA NDC and DailyMed SPL fields and were re-verified against fresh official source reads in the cloud runner at benchmark time. This is automated source validation, not independent human pharmacy/clinical review.",
@@ -611,10 +611,10 @@
     ]
   },
   "searchLatencyMs": {
-    "meanMs": 0.4975470400000001,
-    "p50Ms": 0.45206799999999703,
-    "p95Ms": 1.0422379999999976,
-    "maxMs": 1.3526360000000182
+    "meanMs": 0.33933589500000066,
+    "p50Ms": 0.288975999999991,
+    "p95Ms": 0.7741529999999841,
+    "maxMs": 1.2299090000000064
   },
   "sourceVerification": {
     "checked": 200,
