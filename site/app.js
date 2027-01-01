@@ -1,4 +1,5 @@
 import { createPillSearch } from './search.mjs'
+import { decodeIndex } from './codec.mjs'
 
 const $ = (id) => document.getElementById(id)
 const INDEX_URL = new URL('./data/search-index.json', import.meta.url).href
@@ -200,11 +201,15 @@ async function loadIndex() {
         if (hit) { data = await hit.json(); fromCache = true }
       } catch {}
     }
-    if (!data || !Array.isArray(data.records)) {
+    let records = null
+    try {
+      if (data) records = decodeIndex(data)
+    } catch { records = null }
+    if (!Array.isArray(records) || records.length === 0) {
       throw new Error('Unable to load the pill reference dataset. Check your connection, or download the optional offline text index while online.')
     }
-    state.records = data.records
-    state.engine = createPillSearch(data.records)
+    state.records = records
+    state.engine = createPillSearch(records)
     state.loadedFromOfflineCache = fromCache
     return state.engine
   })()

@@ -29,8 +29,9 @@ check('preserves conflicting records without treating conflicts as validation fa
 
 // Dataset smoke check in CI after cloud sync.
 try {
-  const cur = JSON.parse(await fs.readFile(path.join(ROOT, 'site/data/current.json'), 'utf8')).records
-  const hist = JSON.parse(await fs.readFile(path.join(ROOT, 'site/data/historical.json'), 'utf8')).records
+  const { loadPartition } = await import('./lib/load-data.mjs')
+  const cur = await loadPartition('current.json')
+  const hist = await loadPartition('historical.json')
   const m = JSON.parse(await fs.readFile(path.join(ROOT, 'site/data/meta.json'), 'utf8'))
   const v = validateDataset(cur, hist, m)
   check('committed POC dataset passes validation', v.ok, v.errors.slice(0, 3).join('; '))

@@ -1,7 +1,8 @@
-# Daily cloud sync for the isolated CopHub Pill Identifier proof of concept.
-# Fetches a representative targeted sample from free public FDA/NLM APIs, parses
-# raw XML only in the runner temp directory (deleted immediately), validates and
-# commits compact extracted JSON, then deploys the static POC to GitHub Pages.
+# Full-corpus incremental cloud sync for the isolated CopHub Pill Identifier POC.
+# Enumerates the eligible openFDA NDC population in the runner temp directory, fetches
+# DailyMed SPL XML only for needed SET IDs in resumable batches, deletes raw XML
+# immediately, classifies against official federal/Kansas sources, validates, tests,
+# benchmarks, commits compact extracted JSON/state, and deploys the static POC.
 # No paid APIs, no paid cloud resources, no Supabase/Cloudflare secrets.
 name: Pill POC cloud sync
 
@@ -9,7 +10,22 @@ on:
   schedule:
     # Daily at 09:17 UTC
     - cron: '17 9 * * *'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      fetch_limit:
+        description: 'Max DailyMed SET IDs to fetch this run (0 = all due; default 4000)'
+        required: false
+        default: '4000'
+      benchmark:
+        description: 'Run the >=1,000-record accuracy benchmark'
+        required: false
+        type: boolean
+        default: true
+      verify_source:
+        description: 'Re-fetch fresh official sources for benchmark verification (slower)'
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -23,12 +39,12 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
-      - name: Check out main
+      - name: Check out target branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -36,63 +52,87 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
-      - name: Fetch and normalize representative pharmaceutical sample in cloud
+      - name: Fetch and normalize corpus in cloud (incremental/resumable)
+        id: sync
         env:
-          PILL_MAX_PRODUCTS: '450'
-          PILL_MAX_SETIDS: '300'
-          PILL_CONCURRENCY: '6'
-          PILL_SAMPLE_LIMIT: '100'
-          PILL_MIN_IMPRINTS: '20'
-        run: node scripts/sync-pills.mjs
-      - name: Validate dataset integrity and size metadata
+          PILL_FETCH_LIMIT: ${{ inputs.fetch_limit || '4000' }}
+          PILL_CONCURRENCY: '8'
+          PILL_REFRESH_DAYS: '30'
+          PILL_MIN_RECORDS: '500'
+          PILL_MIN_IMPRINTS: '500'
+        run: node scripts/sync-corpus.mjs
+      - name: Validate dataset integrity, codec round-trip and size metadata
         run: node scripts/validate-data.mjs
       - name: Run deterministic search engine tests
         run: node scripts/test-search.mjs
       - name: Run sync validation and rollback-safety unit tests
         run: node scripts/test-validate.mjs
-      - name: Run >=200-record benchmark with fresh official-source verification
-        run: node scripts/benchmark.mjs --verify-source
+      - name: Run controlled-substance classification tests
+        run: node scripts/test-controlled.mjs
+      - name: Run >=1,000-record benchmark with holdout split
+        if: ${{ inputs.benchmark != false }}
+        env:
+          BENCHMARK_VERIFY_SOURCE: ${{ inputs.verify_source == false && '0' || '1' }}
+        run: node scripts/benchmark.mjs
       - name: Write sync monitoring summary
         run: |
           node -e "
           const m=require('./site/data/meta.json');
-          const b=require('./docs/benchmark-report.json');
           const fs=require('fs');
+          let b=null; try { b=require('./docs/benchmark-report.json'); } catch {}
           const lines=[
-            '## Pill POC cloud sync',
-            '- Sync date: '+m.syncDate,
-            '- Records: '+m.counts.totalRecords+' total ('+m.counts.currentRecords+' current, '+m.counts.historicalRecords+' historical)',
-            '- Searchable pill records: '+m.counts.searchablePillRecords+'; unique imprints: '+m.counts.uniqueImprints,
-            '- Imprint coverage: '+m.coverage.imprint.pct+'%; color: '+m.coverage.color.pct+'%; shape: '+m.coverage.shape.pct+'%; strength: '+m.coverage.strength.pct+'%; photo metadata: '+m.coverage.photoMetadata.pct+'%; DEA schedule: '+m.coverage.deaSchedule.pct+'%',
-            '- Flags/conflicts: '+m.counts.recordsWithConflicts+' records with conflicts, '+m.counts.totalConflicts+' conflicts total',
-            '- Search index: '+m.sizes.searchIndexBytes+' bytes ('+m.sizes.searchIndexGzipBytes+' gzip bytes)',
-            '- Cloud run: '+(m.cloud.durationMs/1000).toFixed(1)+'s; API requests '+m.cloud.apiRequests+'; DailyMed XML bytes '+m.cloud.dailyMedBytes+'; raw files deleted '+m.cloud.rawFilesDeleted+'/'+m.cloud.rawFilesWritten,
-            '- Benchmark: '+b.metrics.benchmarkRecords+' records; exact-match accuracy '+(b.metrics.exactMatchAccuracy*100).toFixed(1)+'%; target top-1 '+(b.metrics.topResultAccuracy*100).toFixed(1)+'%; top-5 recall '+(b.metrics.topFiveRecall*100).toFixed(1)+'%; false-positive exact '+b.metrics.falsePositiveExactMatches,
-            '- Fresh source verification: '+(b.sourceVerification ? b.sourceVerification.openFdaVerified+'/'+b.sourceVerification.checked+' openFDA; '+b.sourceVerification.dailyMedVerified+'/'+b.sourceVerification.dailyMedChecked+' DailyMed verified ('+b.sourceVerification.dailyMedUnavailable+' unavailable archived labels, '+b.sourceVerification.dailyMedMismatches.length+' mismatches)' : 'disabled'),
+            '## Pill POC cloud sync (full corpus, incremental)',
+            '- Sync date: '+m.syncDate+' · run mode: '+m.mode,
+            '- Dataset: '+m.counts.totalRecords+' records ('+m.counts.currentRecords+' current, '+m.counts.historicalRecords+' historical)',
+            '- Eligible population: '+m.population.uniqueEligibleProductNdcs+' unique product NDCs; '+m.population.uniqueRequiredSplSetIds+' SPL SET IDs; duplicate NDC listings deduped: '+m.population.duplicateProductNdcListingsDeduped,
+            '- SPL labels usable/failed: '+m.population.splCacheLabelsUsable+'/'+m.population.splCacheLabelFetchFailures+' · fetch complete: '+m.cloud.fetchComplete+' · pending labels: '+m.cloud.pendingLabelSetIds+' · fetched this run: '+m.labelsFetchedThisRun,
+            '- Searchable pill records: '+m.counts.searchablePillRecords+'; unique imprints: '+m.counts.uniqueImprints+'; unique physical appearances: '+m.counts.uniquePhysicalAppearances,
+            '- Coverage: imprint '+m.coverage.imprint.pct+'%; color '+m.coverage.color.pct+'%; shape '+m.coverage.shape.pct+'%; strength '+m.coverage.strength.pct+'%; scoring '+m.coverage.scoring.pct+'%; label media metadata '+m.coverage.photoMetadata.pct+'%',
+            '- Independent classification: federal verified '+m.coverage.federalScheduleVerified.count+' ('+m.coverage.federalScheduleVerified.pct+'%); Kansas verified '+m.coverage.kansasScheduleVerified.count+' ('+m.coverage.kansasScheduleVerified.pct+'%); labeler agreement '+JSON.stringify(m.counts.federalLabelerAgreement),
+            '- Conflicts: '+m.counts.recordsWithConflicts+' records / '+m.counts.totalConflicts+' unresolved; '+m.counts.resolvedSourceVariances+' resolved variances across '+m.counts.recordsWithResolvedVariances+' records; by field '+JSON.stringify(m.counts.unresolvedConflictsByField),
+            '- Search index: '+m.sizes.searchIndexBytes+' bytes raw ('+m.sizes.searchIndexGzipBytes+' gzip bytes); offline download exact size uses raw bytes',
+            '- Cloud run: '+(m.cloud.durationMs/1000).toFixed(1)+'s; requests '+m.cloud.apiRequests+' ('+m.cloud.openFdaRequests+' openFDA/'+m.cloud.dailyMedRequests+' DailyMed); openFDA '+m.cloud.openFdaDownloadBytes+' B; DailyMed '+m.cloud.dailyMedBytes+' B; raw XML deleted '+m.cloud.rawFilesDeleted+'/'+m.cloud.rawFilesWritten+'; cache '+m.cloud.cacheBytes+' B',
+            (b ? '- Benchmark: '+b.metrics.totalBenchmarkRecords+' records (holdout '+b.holdout.total+'); exact-match accuracy '+(b.metrics.exactMatchAccuracy*100).toFixed(1)+'%; strict top-1 '+(b.metrics.topResultAccuracy*100).toFixed(1)+'%; top-5 recall '+(b.metrics.topFiveRecall*100).toFixed(1)+'%; false-positive exact '+b.metrics.falsePositiveExactMatches+'; holdout exact '+(b.holdout.exactMatchAccuracy*100).toFixed(1)+'% / top-5 '+(b.holdout.topFiveRecall*100).toFixed(1)+'%' : '- Benchmark: not run in this batch'),
+            (b && b.sourceVerification ? '- Fresh source verification: '+b.sourceVerification.openFdaVerified+'/'+b.sourceVerification.checked+' openFDA; '+b.sourceVerification.dailyMedVerified+'/'+b.sourceVerification.dailyMedChecked+' DailyMed verified ('+b.sourceVerification.dailyMedUnavailable+' unavailable, '+b.sourceVerification.dailyMedMismatches.length+' mismatches)' : ''),
             '- Estimated added monthly cost: $'+m.expenses.estimatedMonthlyUsd
-          ];
+          ].filter(Boolean);
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n')+'\n');
           console.log(lines.join('\n'));
           "
-      - name: Commit validated data atomically to main
+      - name: Commit validated data, benchmark and checkpoint
         run: |
           set -euo pipefail
           git config user.name "CopHub POC Sync Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add site/data docs/benchmark-report.json
+          git add site/data docs/benchmark-report.json docs/corpus-population-analysis.json docs/controlled-sources.json pipeline/state/spl-cache.json.gz
           if git diff --cached --quiet; then
             echo "No dataset changes to commit."
           else
             git commit -m "chore(data): update Pill POC dataset and benchmark [skip ci]"
-            git push origin HEAD:main
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
+      - name: Persist fetch checkpoint on failure
+        if: failure()
+        run: |
+          set -euo pipefail
+          git config user.name "CopHub POC Sync Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add pipeline/state/spl-cache.json.gz 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No new checkpoint to persist."
+          else
+            git commit -m "chore(state): persist Pill POC fetch checkpoint [skip ci]"
+            git push origin "HEAD:${{ github.ref_name }}"
           fi
       - name: Upload static POC for Pages
+        if: ${{ github.ref_name == 'main' }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
     needs: sync
+    if: ${{ github.ref_name == 'main' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

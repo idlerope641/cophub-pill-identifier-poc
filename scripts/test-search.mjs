@@ -102,8 +102,9 @@ check('ZESTRIL side sequence / reverse exact matching', (() => {
 
 // Optional dataset smoke checks (runs in CI after the cloud sync step).
 try {
-  const current = JSON.parse(await fs.readFile(path.join(ROOT, 'site/data/current.json'), 'utf8')).records
-  const historical = JSON.parse(await fs.readFile(path.join(ROOT, 'site/data/historical.json'), 'utf8')).records
+  const { loadPartition } = await import('./lib/load-data.mjs')
+  const current = await loadPartition('current.json')
+  const historical = await loadPartition('historical.json')
   const all = [...current, ...historical]
   if (all.length) {
     const full = createPillSearch(all)

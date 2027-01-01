@@ -195,8 +195,9 @@ function buildQuery(r) {
 
 async function main() {
   const meta = JSON.parse(await fs.readFile(path.join(DATA, 'meta.json'), 'utf8'))
-  const current = JSON.parse(await fs.readFile(path.join(DATA, 'current.json'), 'utf8')).records
-  const historical = JSON.parse(await fs.readFile(path.join(DATA, 'historical.json'), 'utf8')).records
+  const { loadPartition } = await import('./lib/load-data.mjs')
+  const current = await loadPartition('current.json')
+  const historical = await loadPartition('historical.json')
   const all = [...current, ...historical]
   const engine = createPillSearch(all)
   const benchmark = selectBenchmark(all)

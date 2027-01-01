@@ -1,12 +1,22 @@
 export const SOLID_FORM_ALLOW = /\b(?:TABLET|CAPSULE|CAPLET|PILL|LOZENGE)\b/i
 export const NON_SOLID_FORM = /\b(?:INJECTION|INJECTABLE|CREAM|LOTION|OINTMENT|GEL|SOLUTION|SUSPENSION|SPRAY|PATCH|SUPPOSITORY|ENEMA|POWDER|GRANULE|INHAL|DROPS|SYRUP|ELIXIR|IMPLANT|DEVICE|KIT|AEROSOL|FOAM|SHAMPOO|SOAP|PASTE|STICK|TINCTURE|EMULSION|MAGMA|CONCENTRATE|GAS)\b/i
 
+const ORAL_ROUTE = /^(ORAL|SUBLINGUAL|BUCCAL|OROPHARYNGEAL)(\b|,|\s|$)/i
+
 export function isSolidDosageForm(form) {
   const f = String(form ?? '').trim()
   if (!f) return false
   if (!SOLID_FORM_ALLOW.test(f)) return false
   // Tablet film coatings and liquid-filled capsules remain oral solids.
   return !NON_SOLID_FORM.test(f.replace(/\bFILM COATED\b/gi, ''))
+}
+
+// Full-corpus eligibility: finished human oral solid-dose product listings.
+// Non-oral solids (e.g. vaginal tablets) and unfinished/bulk listings are excluded.
+export function isEligibleSolidOral(form, route) {
+  if (!isSolidDosageForm(form)) return false
+  const routes = (Array.isArray(route) ? route : [route]).filter(Boolean)
+  return routes.some((r) => ORAL_ROUTE.test(String(r).trim()))
 }
 
 export function cleanString(v) {
