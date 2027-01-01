@@ -75,11 +75,13 @@ jobs:
           BENCHMARK_VERIFY_SOURCE: ${{ inputs.verify_source == false && '0' || '1' }}
         run: node scripts/benchmark.mjs
       - name: Write sync monitoring summary
+        env:
+          RUN_BENCH: ${{ inputs.benchmark == false && 'false' || 'true' }}
         run: |
           node -e "
           const m=require('./site/data/meta.json');
           const fs=require('fs');
-          let b=null; try { b=require('./docs/benchmark-report.json'); } catch {}
+          let b=null; if(process.env.RUN_BENCH==='true') try { b=require('./docs/benchmark-report.json'); } catch {}
           const lines=[
             '## Pill POC cloud sync (full corpus, incremental)',
             '- Sync date: '+m.syncDate+' · run mode: '+m.mode,
@@ -92,7 +94,7 @@ jobs:
             '- Conflicts: '+m.counts.recordsWithConflicts+' records / '+m.counts.totalConflicts+' unresolved; '+m.counts.resolvedSourceVariances+' resolved variances across '+m.counts.recordsWithResolvedVariances+' records; by field '+JSON.stringify(m.counts.unresolvedConflictsByField),
             '- Search index: '+m.sizes.searchIndexBytes+' bytes raw ('+m.sizes.searchIndexGzipBytes+' gzip bytes); offline download exact size uses raw bytes',
             '- Cloud run: '+(m.cloud.durationMs/1000).toFixed(1)+'s; requests '+m.cloud.apiRequests+' ('+m.cloud.openFdaRequests+' openFDA/'+m.cloud.dailyMedRequests+' DailyMed); openFDA '+m.cloud.openFdaDownloadBytes+' B; DailyMed '+m.cloud.dailyMedBytes+' B; raw XML deleted '+m.cloud.rawFilesDeleted+'/'+m.cloud.rawFilesWritten+'; cache '+m.cloud.cacheBytes+' B',
-            (b ? '- Benchmark: '+b.metrics.totalBenchmarkRecords+' records (holdout '+b.holdout.total+'); exact-match accuracy '+(b.metrics.exactMatchAccuracy*100).toFixed(1)+'%; strict top-1 '+(b.metrics.topResultAccuracy*100).toFixed(1)+'%; top-5 recall '+(b.metrics.topFiveRecall*100).toFixed(1)+'%; false-positive exact '+b.metrics.falsePositiveExactMatches+'; holdout exact '+(b.holdout.exactMatchAccuracy*100).toFixed(1)+'% / top-5 '+(b.holdout.topFiveRecall*100).toFixed(1)+'%' : '- Benchmark: not run in this batch'),
+            (b ? '- Benchmark report: '+((b.metrics && (b.metrics.totalBenchmarkRecords || b.metrics.benchmarkRecords)) || '?')+' records'+(b.holdout ? ' (holdout '+b.holdout.total+'); exact-match accuracy '+(b.metrics.exactMatchAccuracy*100).toFixed(1)+'%; strict top-1 '+(b.metrics.topResultAccuracy*100).toFixed(1)+'%; top-5 recall '+(b.metrics.topFiveRecall*100).toFixed(1)+'%; false-positive exact '+b.metrics.falsePositiveExactMatches+'; holdout exact '+(b.holdout.exactMatchAccuracy*100).toFixed(1)+'% / top-5 '+(b.holdout.topFiveRecall*100).toFixed(1)+'%' : ' (legacy report or not run in this batch)') : '- Benchmark: not run in this batch'),
             (b && b.sourceVerification ? '- Fresh source verification: '+b.sourceVerification.openFdaVerified+'/'+b.sourceVerification.checked+' openFDA; '+b.sourceVerification.dailyMedVerified+'/'+b.sourceVerification.dailyMedChecked+' DailyMed verified ('+b.sourceVerification.dailyMedUnavailable+' unavailable, '+b.sourceVerification.dailyMedMismatches.length+' mismatches)' : ''),
             '- Estimated added monthly cost: $'+m.expenses.estimatedMonthlyUsd
           ].filter(Boolean);
