@@ -247,7 +247,11 @@ async function fetchSplBatch(cache, dueSetIds, { autocommit = true } = {}) {
 function cacheEntryUsable(entry) {
   return !!(entry && Array.isArray(entry.products) && entry.products.length > 0)
 }
+function isEmptyLabelEntry(entry) {
+  return !!(entry && !entry.lastError && Array.isArray(entry.products) && entry.products.length === 0)
+}
 function retryDue(entry, nowMs) {
+  if (isEmptyLabelEntry(entry)) return false
   const attempts = entry?.lastError?.attempts ?? entry?.failures ?? 0
   if (!attempts) return true
   const backoffDays = Math.min(30, Math.pow(2, attempts - 1))
@@ -256,6 +260,7 @@ function retryDue(entry, nowMs) {
 }
 function entryDue(entry, nowMs, staleBeforeMs) {
   if (!entry) return true
+  if (isEmptyLabelEntry(entry)) return (entry.fetchedAt ?? 0) < staleBeforeMs
   if (cacheEntryUsable(entry)) {
     // A previously successful label with a recent failed refresh is retried on the normal backoff.
     if (entry.lastError && (entry.lastError.lastAttemptAt ?? 0) > (entry.fetchedAt ?? 0)) {
@@ -753,7 +758,18 @@ async function main() {
   const currentIds = new Set(current.map((r) => r.id))
   const generatedHistoricalIds = new Set(generatedHistorical.map((r) => r.id))
   const historicalById = new Map()
-  for (const r of previous.historical) historicalById.set(r.id, r)
+  const normalizeLegacyRecord = (old) => old.federalLabelerAgreement ? old : {
+    ...old,
+    federalSchedule: old.federalSchedule ?? null,
+    federalScheduleStatus: old.federalScheduleStatus ?? (old.federalSchedule ? 'verified_match' : 'not_matched_in_official_source'),
+    federalScheduleBasis: old.federalScheduleBasis ?? null,
+    federalLabelerAgreement: old.federalLabelerAgreement ?? 'legacy_prior_record',
+    kansasSchedule: old.kansasSchedule ?? null,
+    kansasScheduleStatus: old.kansasScheduleStatus ?? (old.kansasSchedule ? 'verified_match' : 'not_matched_in_official_source'),
+    kansasScheduleBasis: old.kansasScheduleBasis ?? null,
+    sourceVariances: old.sourceVariances ?? [],
+  }
+  for (const r of previous.historical) historicalById.set(r.id, normalizeLegacyRecord(r))
   for (const r of physicalChangeHist) historicalById.set(r.id, r)
   for (const r of generatedHistorical) historicalById.set(r.id, r)
   // Retain previously published current listings that vanished from the latest official NDC snapshot.
@@ -761,7 +777,7 @@ async function main() {
   for (const old of previous.current) {
     if (currentIds.has(old.id) || generatedHistoricalIds.has(old.id)) continue
     const moved = {
-      ...old,
+      ...normalizeLegacyRecord(old),
       status: 'historical',
       historical: true,
       marketingStatus: 'Historical / retained from prior verified run',
