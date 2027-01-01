@@ -10,7 +10,7 @@ import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { createPillSearch } from '../site/search.mjs'
 import { parseSplLabel, normalizeName } from './lib/spl.mjs'
-import { normalizeImprint, isSolidDosageForm, fmtDateCompact, cleanString } from './lib/pill-utils.mjs'
+import { normalizeImprint, isSolidDosageForm, fmtDateCompact, cleanString, canonicalColor, canonicalShape } from './lib/pill-utils.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DATA = path.join(ROOT, 'site', 'data')
@@ -138,8 +138,10 @@ async function verifySource(records) {
       const freshImp = normalizeImprint(fresh.imprint ?? '').compact
       const mismatch = []
       if (storedImp !== freshImp) mismatch.push({ field: 'imprint', fresh: fresh.imprint, stored: r.imprint })
-      if (JSON.stringify([...(r.colors ?? [])].sort()) !== JSON.stringify([...(fresh.colors ?? [])].sort())) mismatch.push({ field: 'colors', fresh: fresh.colors, stored: r.colors })
-      if (JSON.stringify([...(r.shapes ?? [])].sort()) !== JSON.stringify([...(fresh.shapes ?? [])].sort())) mismatch.push({ field: 'shapes', fresh: fresh.shapes, stored: r.shapes })
+      const freshColors = [...new Set((fresh.colors ?? []).map(canonicalColor).filter(Boolean))]
+      const freshShapes = [...new Set((fresh.shapes ?? []).map(canonicalShape).filter(Boolean))]
+      if (JSON.stringify([...(r.colors ?? [])].sort()) !== JSON.stringify(freshColors.sort())) mismatch.push({ field: 'colors', fresh: freshColors, stored: r.colors })
+      if (JSON.stringify([...(r.shapes ?? [])].sort()) !== JSON.stringify(freshShapes.sort())) mismatch.push({ field: 'shapes', fresh: freshShapes, stored: r.shapes })
       if (r.sizeMm !== fresh.sizeMm && !(r.sizeMm == null && fresh.sizeMm == null)) mismatch.push({ field: 'sizeMm', fresh: fresh.sizeMm, stored: r.sizeMm })
       if (r.scoreValue !== fresh.scoreValue && !(r.scoreValue == null && fresh.scoreValue == null)) mismatch.push({ field: 'scoreValue', fresh: fresh.scoreValue, stored: r.scoreValue })
       if (mismatch.length) result.dailyMedMismatches.push({ ndc: r.productNdc, fields: mismatch })
