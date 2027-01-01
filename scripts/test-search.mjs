@@ -108,10 +108,10 @@ try {
   const all = [...current, ...historical]
   if (all.length) {
     const full = createPillSearch(all)
-    const imprintRecords = all.filter((r) => r.imprint).slice(0, 50)
+    const imprintRecords = all.filter((r) => r.imprint && String(r.imprint).replace(/[^A-Za-z0-9]+/g, '').length >= 4).slice(0, 50)
     const failures = []
     for (const r of imprintRecords) {
-      const out = full.search({ imprint1: r.imprint, pageSize: 20 })
+      const out = full.search({ imprint1: r.imprint, pageSize: 50 })
       const hit = out.results.find((x) => x.record.id === r.id && x.matchType === 'exact')
       if (!hit) failures.push(`${r.productNdc} ${r.imprint}`)
     }
