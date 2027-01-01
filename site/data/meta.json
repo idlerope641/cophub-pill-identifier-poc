@@ -1,32 +1,32 @@
 {
   "schema": 2,
-  "generatedAt": "2027-01-01T18:57:48.850Z",
+  "generatedAt": "2027-01-01T19:50:14.538Z",
   "syncDate": "2027-01-01",
   "mode": "full-corpus-incremental",
   "productsRequested": 48514,
   "labelsRequested": 33677,
-  "labelsSucceeded": 2596,
-  "labelsFailed": 2,
-  "labelsFetchedThisRun": 300,
+  "labelsSucceeded": 33650,
+  "labelsFailed": 27,
+  "labelsFetchedThisRun": 30,
   "counts": {
     "totalRecords": 48514,
     "currentRecords": 48339,
     "historicalRecords": 175,
-    "searchablePillRecords": 3639,
-    "uniqueImprints": 2624,
-    "uniquePhysicalAppearances": 3016,
-    "uniqueNDCProducts": 2624,
+    "searchablePillRecords": 48103,
+    "uniqueImprints": 13522,
+    "uniquePhysicalAppearances": 18606,
+    "uniqueNDCProducts": 13522,
     "duplicateNdcs": 0,
-    "recordsWithConflicts": 3,
-    "totalConflicts": 3,
-    "recordsWithResolvedVariances": 228,
-    "resolvedSourceVariances": 230,
+    "recordsWithConflicts": 65,
+    "totalConflicts": 65,
+    "recordsWithResolvedVariances": 3017,
+    "resolvedSourceVariances": 3047,
     "unresolvedConflictsByField": {
-      "strength": 3
+      "strength": 65
     },
     "resolvedSourceVariancesByField": {
-      "brandName": 142,
-      "strength": 88
+      "strength": 942,
+      "brandName": 2105
     },
     "openFdaBuckets": {
       "rx": 34354,
@@ -36,54 +36,50 @@
     },
     "federalLabelerAgreement": {
       "both_not_listed": 44239,
-      "agree": 4205,
-      "labeler_reported_unmatched": 49,
+      "agree": 4265,
       "labeler_missing": 9,
-      "conflict": 11,
-      "undefined": 1
+      "null": 1
     },
     "flags": {
-      "missing_imprint": 44931,
-      "missing_color": 44875,
-      "missing_shape": 44875,
-      "missing_size": 44875,
-      "missing_physical_characteristics": 44875,
-      "no_dailymed_physical_characteristics": 89378,
-      "dailymed_label_unavailable": 44505,
-      "labeler_schedule_unmatched": 49,
-      "controlled_schedule_conflict": 11,
-      "conflicting_sources": 3,
+      "missing_imprint": 1155,
+      "missing_color": 411,
+      "missing_shape": 411,
+      "missing_size": 411,
+      "missing_physical_characteristics": 411,
+      "no_dailymed_physical_characteristics": 411,
+      "conflicting_sources": 65,
+      "dailymed_label_unavailable": 41,
       "historical_record": 174
     }
   },
   "coverage": {
     "imprint": {
-      "count": 3583,
-      "pct": 7.4
+      "count": 47359,
+      "pct": 97.6
     },
     "color": {
-      "count": 3639,
-      "pct": 7.5
+      "count": 48103,
+      "pct": 99.2
     },
     "shape": {
-      "count": 3639,
-      "pct": 7.5
+      "count": 48103,
+      "pct": 99.2
     },
     "size": {
-      "count": 3639,
-      "pct": 7.5
+      "count": 48103,
+      "pct": 99.2
     },
     "strength": {
       "count": 48514,
       "pct": 100
     },
     "scoring": {
-      "count": 3629,
-      "pct": 7.5
+      "count": 47815,
+      "pct": 98.6
     },
     "photoMetadata": {
-      "count": 3639,
-      "pct": 7.5
+      "count": 48103,
+      "pct": 99.2
     },
     "rxcui": {
       "count": 47214,
@@ -94,24 +90,24 @@
       "pct": 8.8
     },
     "kansasSchedule": {
-      "count": 4519,
-      "pct": 9.3
+      "count": 4568,
+      "pct": 9.4
     },
     "officialSourceLink": {
       "count": 48514,
       "pct": 100
     },
     "federalScheduleVerified": {
-      "count": 4225,
-      "pct": 8.7
+      "count": 4274,
+      "pct": 8.8
     },
     "kansasScheduleVerified": {
-      "count": 4519,
-      "pct": 9.3
+      "count": 4568,
+      "pct": 9.4
     },
     "labelMediaRefs": {
-      "count": 3639,
-      "pct": 7.5
+      "count": 48103,
+      "pct": 99.2
     },
     "verifiedPhotographsRedistributed": {
       "count": 0,
@@ -131,53 +127,56 @@
     "currentListingsNoEndDate": 47092,
     "listingsWithFutureEndDate": 1247,
     "historicalEndedListings": 174,
-    "splCacheLabelsUsable": 2598,
-    "splCacheLabelFetchFailures": 2,
-    "splProductMatched": 3638,
+    "splCacheLabelsUsable": 33693,
+    "splCacheLabelFetchFailures": 27,
+    "splProductMatched": 48102,
     "splProductUnmatched": 0,
-    "labelsUnavailableOrFailed": 44505,
+    "labelsUnavailableOrFailed": 41,
     "recordsWithoutSplSetId": 370,
-    "retainedPreviousCurrentAsHistorical": 1
+    "retainedPreviousCurrentAsHistorical": 0
   },
   "cloud": {
     "provider": "GitHub Actions (ubuntu-latest, public-repository free minutes)",
-    "runId": "53184188285",
-    "runUrl": "https://github.com/idlerope641/cophub-pill-identifier-poc/actions/runs/53184188285",
-    "commit": "3caa3e8cd573107ec732f8271544416b3fe1f272",
-    "durationMs": 14723,
-    "fetchLimit": 300,
-    "concurrency": 8,
+    "runId": "53190517609",
+    "runUrl": "https://github.com/idlerope641/cophub-pill-identifier-poc/actions/runs/53190517609",
+    "commit": "c09ccb7f38dcd30e83403f6e0a893eb00489e9dc",
+    "durationMs": 14394,
+    "fetchLimit": 0,
+    "concurrency": 6,
     "refreshDays": 30,
-    "apiRequests": 302,
+    "apiRequests": 32,
     "openFdaRequests": 2,
     "openFdaDownloadBytes": 28243976,
     "openFdaExportRecords": 139148,
-    "dailyMedRequests": 300,
-    "dailyMedBytes": 43764226,
-    "setidsAttempted": 300,
-    "setidsSucceeded": 300,
+    "dailyMedRequests": 30,
+    "dailyMedBytes": 1152101,
+    "setidsAttempted": 30,
+    "setidsSucceeded": 30,
     "setidsFailed": 0,
-    "setidsMissingBefore": 31381,
-    "setidsMissingAfter": 31081,
+    "setidsMissingBefore": 56,
+    "setidsMissingAfter": 1,
+    "setidsNeverAttemptedAfter": 0,
+    "setidsUnavailableAfter": 27,
+    "setidsRetryDueAfter": 1,
     "refreshBacklogAfter": 0,
     "fetchComplete": false,
-    "pendingLabelSetIds": 31081,
-    "rawFilesWritten": 300,
-    "rawFilesDeleted": 300,
+    "pendingLabelSetIds": 1,
+    "rawFilesWritten": 30,
+    "rawFilesDeleted": 30,
     "rawArchivePersisted": false,
     "rawStorage": "runner temp directory; openFDA zip deleted after extraction; SPL XML deleted immediately after parse",
     "failures": [],
-    "peakRssBytes": 1094705152,
-    "cacheBytes": 289329
+    "peakRssBytes": 1134059520,
+    "cacheBytes": 3781885
   },
   "controlledSources": {
     "issueDate": "2026-12-28",
     "ecfrUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-28/title-21.xml?part=1308",
-    "fetchedAt": "2027-01-01T18:57:59.283Z",
+    "fetchedAt": "2027-01-01T19:50:23.277Z",
     "federalSections": {
       "CI": {
         "section": "1308.11",
-        "extractedTerms": 260
+        "extractedTerms": 261
       },
       "CII": {
         "section": "1308.12",
@@ -199,7 +198,7 @@
     "kansasSections": {
       "CI": {
         "citation": "K.S.A. 65-4105",
-        "extractedTerms": 148
+        "extractedTerms": 149
       },
       "CII": {
         "citation": "K.S.A. 65-4107",
@@ -240,8 +239,8 @@
         "url": "https://www.ksrevisor.org/statutes/chapters/ch65/065_041_0013.html"
       }
     },
-    "federalTermCount": 481,
-    "kansasTermCount": 386
+    "federalTermCount": 484,
+    "kansasTermCount": 389
   },
   "expenses": {
     "estimatedMonthlyUsd": 0,
@@ -257,14 +256,14 @@
   ],
   "attribution": "This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product. FDA openFDA NDC data is public domain under CC0 (excluding GMDN content). Federal schedule sources: 21 CFR Part 1308 (eCFR). Kansas schedule sources: Kansas Office of Revisor of Statutes, K.S.A. 65-4105 through 65-4113.",
   "sizes": {
-    "currentBytes": 13410716,
-    "historicalBytes": 59093,
-    "searchIndexBytes": 13457239,
-    "searchIndexGzipBytes": 2707408,
-    "currentGzipBytes": 2696583,
-    "historicalGzipBytes": 16325,
-    "totalBytes": 26927048,
-    "totalGzipBytes": 5420316,
-    "dictionaryEntries": 24370
+    "currentBytes": 20271977,
+    "historicalBytes": 80639,
+    "searchIndexBytes": 20338986,
+    "searchIndexGzipBytes": 3922894,
+    "currentGzipBytes": 3907002,
+    "historicalGzipBytes": 21262,
+    "totalBytes": 40691602,
+    "totalGzipBytes": 7851158,
+    "dictionaryEntries": 24540
   }
 }

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2027-01-01T18:57:48.850Z",
+  "generatedAt": "2027-01-01T19:50:14.538Z",
   "federal": {
     "issueDate": "2026-12-28",
     "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-28/title-21.xml?part=1308",
     "sections": {
       "CI": {
         "section": "1308.11",
-        "extractedTerms": 260
+        "extractedTerms": 261
       },
       "CII": {
         "section": "1308.12",
@@ -25,7 +25,7 @@
         "extractedTerms": 36
       }
     },
-    "termCount": 481
+    "termCount": 484
   },
   "kansas": {
     "urls": {
@@ -53,7 +53,7 @@
     "sections": {
       "CI": {
         "citation": "K.S.A. 65-4105",
-        "extractedTerms": 148
+        "extractedTerms": 149
       },
       "CII": {
         "citation": "K.S.A. 65-4107",
@@ -72,7 +72,7 @@
         "extractedTerms": 30
       }
     },
-    "termCount": 386
+    "termCount": 389
   },
   "note": "Official source checksums and extracted normalized terms are used for independent matching. This is an automated regulatory source check, not legal advice.",
   "sourceChecksums": {
