@@ -234,6 +234,8 @@ function computeMetrics(rows) {
   const nameRows = rows.filter((r) => r.expectedKind === 'name')
   const count = (arr, fn) => arr.filter(fn).length
   const pct = (n, d) => (d ? n / d : 0)
+  const uniqueExact = exactRows.filter((r) => r.exactResultCount === 1)
+  const sharedExact = exactRows.filter((r) => r.exactResultCount > 1)
   return {
     total: rows.length,
     exactImprintQueries: exactRows.length,
@@ -257,6 +259,17 @@ function computeMetrics(rows) {
     missingRecordsTop5: count(rows, (r) => !r.targetTop5),
     missingRecordsAll: count(rows, (r) => !r.targetInResults),
     nameFalseExactDesignations: count(nameRows, (r) => r.topType === 'exact'),
+    uniqueExactImprintQueries: uniqueExact.length,
+    uniqueExactTop1: pct(count(uniqueExact, (r) => r.targetTop1), uniqueExact.length),
+    uniqueExactTop1Count: count(uniqueExact, (r) => r.targetTop1),
+    uniqueExactTop5: pct(count(uniqueExact, (r) => r.targetTop5), uniqueExact.length),
+    sharedExactImprintQueries: sharedExact.length,
+    sharedExactTop1: pct(count(sharedExact, (r) => r.targetTop1), sharedExact.length),
+    sharedExactTop1Count: count(sharedExact, (r) => r.targetTop1),
+    sharedExactTop5: pct(count(sharedExact, (r) => r.targetTop5), sharedExact.length),
+    sharedExactTop5Count: count(sharedExact, (r) => r.targetTop5),
+    averageExactResultsPerExactQuery: exactRows.length ? exactRows.reduce((n, r) => n + r.exactResultCount, 0) / exactRows.length : 0,
+    maxExactResultsForQuery: exactRows.reduce((n, r) => Math.max(n, r.exactResultCount), 0),
   }
 }
 
@@ -316,7 +329,7 @@ async function main() {
     } else {
       for (const x of out.results) if (x.matchType === 'exact') falsePositiveExact++
     }
-    rows.push({ id: r.id, ndc: r.productNdc, split, status: r.status, queryType: q.queryType, params: q.params, expectedKind: q.expectedKind, targetTop1, targetTop5, targetInResults, exactMatchAccuracy, falsePositiveExact, total: out.total, topType: top?.matchType ?? null, topNdc: top?.record?.productNdc ?? null, exactCount: out.exactCount, approximateCount: out.approximateCount })
+    rows.push({ id: r.id, ndc: r.productNdc, split, status: r.status, queryType: q.queryType, params: q.params, expectedKind: q.expectedKind, targetTop1, targetTop5, targetInResults, exactMatchAccuracy, falsePositiveExact, total: out.total, topType: top?.matchType ?? null, topNdc: top?.record?.productNdc ?? null, exactCount: out.exactCount, exactResultCount: out.exactCount, approximateCount: out.approximateCount })
   }
   const devRows = rows.filter((r) => r.split === 'dev')
   const holdoutRows = rows.filter((r) => r.split === 'holdout')

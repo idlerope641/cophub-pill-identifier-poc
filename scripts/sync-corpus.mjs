@@ -479,16 +479,16 @@ function buildRecord(o, spl, prev, nowIso, controlled, controlledMeta, exportDat
       else addConflict({ field: 'dosageForm', openFda: dosageForm, dailyMed: spl.dosageForm, note: 'OpenFDA NDC and DailyMed SPL dosage forms differ; unresolved and both retained.' })
     }
     if (openIngredients.length && splIngredients.length) {
-      const eq = ingredientArraysEquivalent(openIngredients, splIngredients)
-      if (!eq.equal) {
-        if (eq.splSubset) addVariance({ field: 'strength', openFda: strength, dailyMed: splIngredients.map((x) => `${x.name} ${x.strength ?? ''}`.trim()).join(' + '), resolution: 'openfda_complete_ingredient_list', note: 'DailyMed SPL product entry lists a subset of active ingredients/strength; OpenFDA NDC combination listing is complete and canonical numeric formatting is applied.' })
-        else {
-          // Try numeric/formatting canonical equivalence after normalizing leading zeros and denominator unit omissions.
-          const openCanon = openIngredients.map((x) => `${normalizeName(x.name)} ${canonicalStrength(x.strength)}`).sort().join(' | ')
-          const splCanon = splIngredients.map((x) => `${normalizeName(x.name)} ${canonicalStrength(x.strength)}`).sort().join(' | ')
-          if (openCanon === splCanon) addVariance({ field: 'strength', openFda: strength, dailyMed: splIngredients.map((x) => `${x.name} ${x.strength ?? ''}`.trim()).join(' + '), resolution: 'numeric_format_normalized', note: 'Strength/ingredient differences were numeric formatting only; canonical values match.' })
-          else addConflict({ field: 'strength', openFda: strength, dailyMed: splIngredients.map((x) => `${x.name} ${x.strength ?? ''}`.trim()).join(' + '), note: 'OpenFDA NDC and DailyMed SPL active ingredient/strength values differ; unresolved and both retained.' })
-        }
+      const rawOpen = openIngredients.map((x) => `${normalizeName(x.name)} ${String(x.strength ?? '').toLowerCase().replace(/\s+/g, '')}`).sort().join('|')
+      const rawSpl = splIngredients.map((x) => `${normalizeName(x.name)} ${String(x.strength ?? '').toLowerCase().replace(/\s+/g, '')}`).sort().join('|')
+      if (rawOpen !== rawSpl) {
+        const eq = ingredientArraysEquivalent(openIngredients, splIngredients)
+        const openCanon = openIngredients.map((x) => `${normalizeName(x.name)} ${canonicalStrength(x.strength)}`).sort().join(' | ')
+        const splCanon = splIngredients.map((x) => `${normalizeName(x.name)} ${canonicalStrength(x.strength)}`).sort().join(' | ')
+        const splText = splIngredients.map((x) => `${x.name} ${x.strength ?? ''}`.trim()).join(' + ')
+        if (eq.equal || openCanon === splCanon) addVariance({ field: 'strength', openFda: strength, dailyMed: splText, resolution: 'numeric_format_normalized', note: 'Strength/ingredient differences were numeric formatting or implied denominator-unit notation only; canonical values match.' })
+        else if (eq.splSubset) addVariance({ field: 'strength', openFda: strength, dailyMed: splText, resolution: 'openfda_complete_ingredient_list', note: 'DailyMed SPL product entry lists a subset of active ingredients/strength; OpenFDA NDC combination listing is complete and canonical numeric formatting is applied.' })
+        else addConflict({ field: 'strength', openFda: strength, dailyMed: splText, note: 'OpenFDA NDC and DailyMed SPL active ingredient/strength values differ; unresolved and both retained.' })
       }
     }
   }
