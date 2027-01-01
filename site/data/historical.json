@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T18:25:23.384Z",
+ "generatedAt": "2027-01-01T18:29:27.626Z",
  "records": [
   {
    "id": "ndc:0049-0358",
@@ -103,15 +103,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-01-13",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-01-13",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -194,15 +194,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": null,
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": null,
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -299,15 +299,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-09-23",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-09-23",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -404,15 +404,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-09-23",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-09-23",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -518,15 +518,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-09-23",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-09-23",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -624,15 +624,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-09-23",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-09-23",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -730,15 +730,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-09-23",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-09-23",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -835,15 +835,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-09-23",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-09-23",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -940,15 +940,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-09-23",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-09-23",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -1045,15 +1045,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-09-23",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-09-23",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -1158,15 +1158,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-01-22",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-01-22",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -1283,15 +1283,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-07-02",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-07-02",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -1397,15 +1397,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-01-19",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-01-19",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -1498,15 +1498,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2021-10-31",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2021-10-31",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -1607,15 +1607,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-04-01",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-04-01",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -1712,15 +1712,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-07-09",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-07-09",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -1811,15 +1811,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-10-28",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-10-28",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -1910,15 +1910,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-10-28",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-10-28",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -2029,15 +2029,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-10-28",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-10-28",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -2128,15 +2128,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-10-28",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-10-28",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -2227,15 +2227,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-10-28",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-10-28",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -2353,15 +2353,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-10-28",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-10-28",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -2452,15 +2452,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-01-09",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-01-09",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -2551,15 +2551,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-05-21",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-05-21",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -2656,15 +2656,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-12-10",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-12-10",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -2772,15 +2772,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-07-30",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-07-30",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -2881,15 +2881,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-01-06",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-01-06",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -2981,15 +2981,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-06-03",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-06-03",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -3084,15 +3084,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-10-09",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-10-09",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -3221,15 +3221,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-12-01",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-12-01",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -3319,15 +3319,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": null,
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": null,
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -3415,15 +3415,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": null,
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": null,
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -3522,15 +3522,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-01-05",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-01-05",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -3617,15 +3617,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-01-05",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-01-05",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -3731,15 +3731,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-02-12",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-02-12",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -3831,15 +3831,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-05-19",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-05-19",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -3928,15 +3928,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-08-17",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-08-17",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -4033,15 +4033,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-07-28",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-07-28",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -4113,15 +4113,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": null,
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": null,
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -4213,15 +4213,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-10-13",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-10-13",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -4312,15 +4312,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-07-28",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-07-28",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -4403,15 +4403,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": null,
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": null,
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -4508,15 +4508,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2024-12-17",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2024-12-17",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -4635,15 +4635,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2024-12-18",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2024-12-18",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -4740,15 +4740,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2024-11-13",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "otc"
    },
    "sourcePublishedDate": "2024-11-13",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "otc"
    }
@@ -4850,15 +4850,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-12-13",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-12-13",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -4962,15 +4962,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-12-13",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-12-13",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -5074,15 +5074,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-12-13",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-12-13",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -5178,15 +5178,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-12-13",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-12-13",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -5308,15 +5308,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-08-18",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-08-18",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -5403,15 +5403,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-11-17",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-11-17",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -5498,15 +5498,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-11-17",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-11-17",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -5601,15 +5601,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-11-17",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-11-17",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -5702,15 +5702,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-11-20",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-11-20",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -5803,15 +5803,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-04-07",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-04-07",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -5906,15 +5906,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-04-07",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-04-07",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -6016,15 +6016,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-10-07",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-10-07",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -6121,15 +6121,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2024-11-13",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2024-11-13",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -6240,15 +6240,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-03-21",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-03-21",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -6345,15 +6345,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-10-14",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-10-14",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -6436,15 +6436,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": null,
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": null,
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -6527,15 +6527,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": null,
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": null,
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -6618,15 +6618,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": null,
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": null,
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -6713,15 +6713,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-06-27",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-06-27",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -6816,15 +6816,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-06-27",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-06-27",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -6931,15 +6931,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-06-30",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-06-30",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -7026,15 +7026,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-06-30",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-06-30",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -7126,15 +7126,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2024-07-17",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2024-07-17",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -7226,15 +7226,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-02-10",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-02-10",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -7326,15 +7326,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2024-06-19",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2024-06-19",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -7435,15 +7435,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2021-11-09",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2021-11-09",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -7533,15 +7533,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-12-15",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-12-15",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -7645,15 +7645,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-08-20",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-08-20",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -7743,15 +7743,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-05-04",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-05-04",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -7906,15 +7906,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-06-18",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-06-18",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -8023,15 +8023,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-01-22",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-01-22",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -8120,15 +8120,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2025-05-15",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2025-05-15",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -8218,15 +8218,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": "2026-12-23",
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": "2026-12-23",
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }
@@ -8315,15 +8315,15 @@
     "deaScheduleUrl": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
     "kansasScheduleUrl": "https://www.ksrevisor.org/statutes/chapters/ch65/",
     "sourcePublishedDate": null,
-    "sourceRetrievedAt": "2027-01-01T18:25:23.384Z",
+    "sourceRetrievedAt": "2027-01-01T18:29:27.626Z",
     "bucket": "historical"
    },
    "sourcePublishedDate": null,
    "firstSeenAt": "2027-01-01T18:20:21.938Z",
-   "lastVerifiedAt": "2027-01-01T18:25:23.384Z",
-   "lastSeenAt": "2027-01-01T18:25:23.384Z",
+   "lastVerifiedAt": "2027-01-01T18:29:27.626Z",
+   "lastSeenAt": "2027-01-01T18:29:27.626Z",
    "syncRun": {
-    "sampledAt": "2027-01-01T18:25:23.384Z",
+    "sampledAt": "2027-01-01T18:29:27.626Z",
     "sampleSalt": "cophub-pill-poc-v1",
     "bucket": "historical"
    }

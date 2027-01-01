@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2027-01-01T18:25:31.078Z",
-  "datasetGeneratedAt": "2027-01-01T18:25:23.384Z",
+  "generatedAt": "2027-01-01T18:29:35.141Z",
+  "datasetGeneratedAt": "2027-01-01T18:29:27.626Z",
   "datasetSyncDate": "2027-01-01",
   "datasetRecords": 343,
   "methodology": "Benchmark records were selected deterministically from the normalized dataset strata. Query expectations come from authoritative openFDA NDC and DailyMed SPL fields and were re-verified against fresh official source reads in the cloud runner at benchmark time. This is automated source validation, not independent human pharmacy/clinical review.",
@@ -611,47 +611,18 @@
     ]
   },
   "searchLatencyMs": {
-    "meanMs": 0.5738992799999997,
-    "p50Ms": 0.45275499999999624,
-    "p95Ms": 1.3707379999999887,
-    "maxMs": 2.1398130000000037
+    "meanMs": 0.4975470400000001,
+    "p50Ms": 0.45206799999999703,
+    "p95Ms": 1.0422379999999976,
+    "maxMs": 1.3526360000000182
   },
   "sourceVerification": {
     "checked": 200,
     "openFdaVerified": 200,
     "openFdaMismatches": [],
     "dailyMedChecked": 194,
-    "dailyMedVerified": 185,
-    "dailyMedMismatches": [
-      {
-        "ndc": "66758-252",
-        "fields": [
-          {
-            "field": "shapes",
-            "fresh": [
-              "FREEFORM"
-            ],
-            "stored": [
-              "OTHER"
-            ]
-          }
-        ]
-      },
-      {
-        "ndc": "87441-003",
-        "fields": [
-          {
-            "field": "shapes",
-            "fresh": [
-              "HEXAGON (6 SIDED)"
-            ],
-            "stored": [
-              "HEXAGON"
-            ]
-          }
-        ]
-      }
-    ],
+    "dailyMedVerified": 187,
+    "dailyMedMismatches": [],
     "dailyMedUnavailable": 7,
     "dailyMedFetchFailures": 5
   },
