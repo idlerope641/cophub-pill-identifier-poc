@@ -1,11 +1,11 @@
 {
   "schema": 2,
-  "generatedAt": "2027-01-01T19:54:38.588Z",
+  "generatedAt": "2027-01-01T19:59:54.347Z",
   "syncDate": "2027-01-01",
   "mode": "full-corpus-incremental",
   "productsRequested": 48514,
-  "labelsRequested": 33672,
-  "labelsSucceeded": 33645,
+  "labelsRequested": 33677,
+  "labelsSucceeded": 33650,
   "labelsFailed": 27,
   "labelsFetchedThisRun": 0,
   "counts": {
@@ -15,7 +15,7 @@
     "searchablePillRecords": 48103,
     "uniqueImprints": 13522,
     "uniquePhysicalAppearances": 18606,
-    "uniqueNDCProducts": 13522,
+    "uniqueNDCProducts": 48514,
     "duplicateNdcs": 0,
     "recordsWithConflicts": 65,
     "totalConflicts": 65,
@@ -123,7 +123,7 @@
     "uniqueEligibleProductNdcs": 48513,
     "eligibleWithSplSetId": 48143,
     "eligibleWithoutSplSetId": 370,
-    "uniqueRequiredSplSetIds": 33672,
+    "uniqueRequiredSplSetIds": 33677,
     "currentListingsNoEndDate": 47092,
     "listingsWithFutureEndDate": 1247,
     "historicalEndedListings": 174,
@@ -137,16 +137,16 @@
   },
   "cloud": {
     "provider": "GitHub Actions (ubuntu-latest, public-repository free minutes)",
-    "runId": "53191040095",
-    "runUrl": "https://github.com/idlerope641/cophub-pill-identifier-poc/actions/runs/53191040095",
-    "commit": "61b7af6ec9c780911e9b7b58d23f59fecb345de3",
-    "durationMs": 13369,
+    "runId": "53191642721",
+    "runUrl": "https://github.com/idlerope641/cophub-pill-identifier-poc/actions/runs/53191642721",
+    "commit": "b8fac606f1b853aedd7ed894347bb93b6724901f",
+    "durationMs": 10889,
     "fetchLimit": 0,
     "concurrency": 6,
     "refreshDays": 30,
     "apiRequests": 2,
     "openFdaRequests": 2,
-    "openFdaDownloadBytes": 28241540,
+    "openFdaDownloadBytes": 28243976,
     "openFdaExportRecords": 139148,
     "dailyMedRequests": 0,
     "dailyMedBytes": 0,
@@ -166,13 +166,13 @@
     "rawArchivePersisted": false,
     "rawStorage": "runner temp directory; openFDA zip deleted after extraction; SPL XML deleted immediately after parse",
     "failures": [],
-    "peakRssBytes": 1164365824,
+    "peakRssBytes": 1177559040,
     "cacheBytes": 3781885
   },
   "controlledSources": {
     "issueDate": "2026-12-28",
     "ecfrUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-28/title-21.xml?part=1308",
-    "fetchedAt": "2027-01-01T19:54:45.854Z",
+    "fetchedAt": "2027-01-01T20:00:00.950Z",
     "federalSections": {
       "CI": {
         "section": "1308.11",
@@ -256,14 +256,14 @@
   ],
   "attribution": "This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product. FDA openFDA NDC data is public domain under CC0 (excluding GMDN content). Federal schedule sources: 21 CFR Part 1308 (eCFR). Kansas schedule sources: Kansas Office of Revisor of Statutes, K.S.A. 65-4105 through 65-4113.",
   "sizes": {
-    "currentBytes": 20652980,
+    "currentBytes": 20651754,
     "historicalBytes": 82043,
-    "searchIndexBytes": 20721379,
-    "searchIndexGzipBytes": 3970768,
-    "currentGzipBytes": 3954695,
-    "historicalGzipBytes": 21477,
-    "totalBytes": 41456402,
-    "totalGzipBytes": 7946940,
-    "dictionaryEntries": 24538
+    "searchIndexBytes": 20720169,
+    "searchIndexGzipBytes": 3971244,
+    "currentGzipBytes": 3955123,
+    "historicalGzipBytes": 21476,
+    "totalBytes": 41453966,
+    "totalGzipBytes": 7947843,
+    "dictionaryEntries": 24541
   }
 }
