@@ -120,10 +120,10 @@
               </select>
             </label>
             <label class="field">
-              <span class="field-label">Controlled schedule</span>
+              <span class="field-label">Federal controlled schedule</span>
               <select id="schedule" name="schedule" class="text-input">
                 <option value="any">Any / not filtered</option>
-                <option value="scheduled">Scheduled (federal DEA listed)</option>
+                <option value="scheduled">Scheduled (verified or labeler-reported)</option>
                 <option value="CII">Schedule II</option>
                 <option value="CIII">Schedule III</option>
                 <option value="CIV">Schedule IV</option>
@@ -228,8 +228,24 @@
       </div>
       <div id="results-empty" class="empty-state" hidden>
         <strong>No reference matches found.</strong>
-        <p>Check the imprint and physical characteristics, try fewer filters, or remember that this POC contains a representative sample rather than the complete national drug listing.</p>
+        <p>Check the imprint and physical characteristics, try fewer filters, or use the external fallback resources below. This POC covers eligible US oral solid-dose listings in the current official NDC snapshot, but it is not a forensic database or a complete historical archive.</p>
       </div>
+      <section id="fallback-card" class="external-card fallback-card" aria-labelledby="fallback-heading" hidden>
+        <div class="external-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        </div>
+        <div class="external-copy">
+          <strong id="fallback-heading">Need another source? External pill-identifier fallback</strong>
+          <span id="fallback-reason">No single exact match was found. These external sites are not controlled by CopHub and receive no search text from this page.</span>
+          <span class="fallback-links">
+            <a href="https://dailymed.nlm.nih.gov/dailymed/" target="_blank" rel="noopener noreferrer">DailyMed official labels ↗</a>
+            <a href="https://dailymed.nlm.nih.gov/dailymed/advanced-search.cfm" target="_blank" rel="noopener noreferrer">DailyMed advanced search ↗</a>
+            <a href="https://www.accessdata.fda.gov/scripts/cder/ndc/index.cfm" target="_blank" rel="noopener noreferrer">FDA NDC Directory ↗</a>
+            <a href="https://mor.nlm.nih.gov/RxNav/" target="_blank" rel="noopener noreferrer">NLM RxNav ↗</a>
+            <a href="https://www.drugs.com/pill_identification.html" target="_blank" rel="noopener noreferrer">Drugs.com Pill Identifier (external, not affiliated) ↗</a>
+          </span>
+        </div>
+      </section>
       <nav id="pagination" class="pagination" aria-label="Result pages" hidden>
         <button type="button" class="small-btn" id="prev-page">‹ Previous</button>
         <span id="page-info" class="page-info"></span>
@@ -248,7 +264,7 @@
 
   <footer class="app-footer">
     <p><strong>CopHub Pill Identifier — Standalone Proof of Concept.</strong> Not a forensic identification system. Not affiliated with or endorsed by NLM, NIH, FDA or DEA. Verify current official labeling and applicable law before enforcement.</p>
-    <p class="attribution">This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product. FDA openFDA NDC data is public domain under CC0 (excluding GMDN content).</p>
+    <p class="attribution">This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product. FDA openFDA NDC data is public domain under CC0 (excluding GMDN content). Federal schedule source: 21 CFR Part 1308 (eCFR). Kansas schedule source: Kansas Office of Revisor of Statutes, K.S.A. 65-4105–65-4113.</p>
   </footer>
 
   <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title">
@@ -258,7 +274,7 @@
     </div>
     <div class="dialog-body">
       <h3>What this is</h3>
-      <p>An independent, deterministic pharmaceutical reference prototype inspired by the discontinued NIH Pillbox. It uses FDA openFDA NDC directory data (CC0) and NLM DailyMed Structured Product Labeling physical characteristics fetched by a cloud pipeline. It is a standalone POC and is not yet integrated into CopHub production.</p>
+      <p>An independent, deterministic pharmaceutical reference tool inspired by the discontinued NIH Pillbox. It uses FDA openFDA NDC directory data (CC0), NLM DailyMed Structured Product Labeling physical characteristics fetched by a cloud pipeline, and independent controlled-substance source checks against 21 CFR Part 1308 (eCFR) and Kansas statutes K.S.A. 65-4105 through 65-4113. It is a standalone POC and is not yet integrated into CopHub production.</p>
       <h3>Law enforcement safeguards</h3>
       <ul>
         <li>Visual characteristics cannot confirm chemical composition.</li>
@@ -273,10 +289,10 @@
       <ul>
         <li>FDA openFDA NDC Directory (public domain CC0; last source update shown in record details).</li>
         <li>NLM DailyMed SPL XML (public government data; individual third-party labeler content may be copyrighted; attribution and no-endorsement notice applies).</li>
-        <li>Federal DEA schedule is shown only where supplied in the FDA NDC listing; independently verify against 21 CFR Part 1308 and current Federal Register actions.</li>
-        <li>Kansas controlled substance classification is not independently verified in this POC; verify K.S.A. 65-4101 et seq. and K.A.R. 28-4.</li>
-        <li>Reference photographs and manufacturer logos are not redistributed in this POC; official DailyMed source links are provided and a placeholder is shown. Historical Pillbox photographs are not used pending a redistribution-rights review.</li>
-        <li>The POC uses a representative sample, not the full national corpus. Imprint text is split by semicolons and may not identify which side appears on which face of the pill.</li>
+        <li>Federal DEA schedule: the independently checked 21 CFR Part 1308 match is shown separately from the labeler-reported FDA NDC value. A labeler-reported schedule is not treated as independently verified; conditional combination rules and discrepancies are flagged.</li>
+        <li>Kansas classification: independently matched against official Kansas Revisor statutes (K.S.A. 65-4105 through 65-4113) where available, shown separately from federal and labeler-reported data. Kansas precursor provisions can differ from federal scheduling. Verify current law; this is not legal advice.</li>
+        <li>Reference photographs and manufacturer logos are not redistributed in this POC because redistribution rights remain unresolved; official DailyMed source links are provided and a placeholder is shown. Historical Pillbox photographs are not used pending rights review.</li>
+        <li>Coverage is the eligible finished human oral solid-dose listings in the current openFDA NDC export plus retained historical records. openFDA NDC removes many older discontinued listings, so this is not a complete historical Pillbox archive. Imprint text is split by semicolons and may not identify which side appears on which face of the pill.</li>
         <li>Camera OCR is not included in this initial release. Manual entry is required; no camera access is requested automatically.</li>
         <li>This is a reference tool, not a forensic identification system and not medical advice. Visual appearance cannot confirm chemical identity.</li>
       </ul>

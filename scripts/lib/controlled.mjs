@@ -35,7 +35,7 @@ export function normalizeSubstanceName(s) {
 
 function baseCandidate(name) {
   let s = normalizeSubstanceName(name)
-  const saltTokens = 'HYDROCHLORIDE|HYDROBROMIDE|SULFATE|SULPHATE|TARTRATE|BITARTRATE|PHOSPHATE|MALEATE|FUMARATE|CITRATE|MESYLATE|DIMESYLATE|BESYLATE|DIPOTASSIUM|DISODIUM|DICALCIUM|SODIUM|POTASSIUM|CALCIUM|BROMIDE|CHLORIDE|ACETATE|SUCCINATE|LACTATE|GLUCONATE|CARBONATE|NITRATE|OXALATE|UNDECYLENATE|DECANOATE|CYPIONATE|ENANTHATE|PROPIONATE|PHENYLPROPIONATE|HEXAHYDRATE|MONOHYDRATE|DIHYDRATE|ANHYDROUS|ASPARTATE|METHYLSULFATE'
+  const saltTokens = 'HYDROCHLORIDE|HYDROBROMIDE|SULFATE|SULPHATE|TARTRATE|BITARTRATE|PHOSPHATE|MALEATE|FUMARATE|CITRATE|MESYLATE|DIMESYLATE|BESYLATE|DIPOTASSIUM|DISODIUM|DICALCIUM|SODIUM|POTASSIUM|CALCIUM|BROMIDE|CHLORIDE|ACETATE|SUCCINATE|LACTATE|GLUCONATE|CARBONATE|NITRATE|OXALATE|UNDECYLENATE|UNDECANOATE|DECANOATE|CYPIONATE|ENANTHATE|ENANTATE|PROPIONATE|PROPANOATE|PHENYLPROPIONATE|HEXAHYDRATE|MONOHYDRATE|DIHYDRATE|ANHYDROUS|ASPARTATE|METHYLSULFATE|BENZOATE|VALERATE|BUTYRATE|CAPROATE|HEPTANOATE|ISOBUTYRATE|ISOCAPROATE'
   const re = new RegExp('\\s+(' + saltTokens + ')$')
   for (let i = 0; i < 3; i++) {
     const next = s.replace(re, '').trim()
@@ -165,6 +165,8 @@ function applyOfficialAliases(terms, { jurisdiction }) {
     addAlias('DEXTROAMPHETAMINE', 'AMPHETAMINE', '21 CFR 1308.12(d)(1)', 'amphetamine optical isomer clause')
     addAlias('DEXMETHYLPHENIDATE', 'METHYLPHENIDATE', '21 CFR 1308.12(d)(4)', 'methylphenidate isomer (FDA/DEA Schedule II)')
     addAlias('ESZOPICLONE', 'ZOPICLONE', '21 CFR 1308.14(c) / 70 FR 16935', 'zopiclone isomer clause')
+    addAlias('ARMODAFINIL', 'MODAFINIL', '21 CFR 1308.14(f) / DEA Orange Book (modafinil isomers)', 'modafinil R-isomer')
+    addAlias('BENZHYDROCODONE', 'HYDROCODONE', '21 CFR 1308.12(b)(1) (opiate derivative; FDA NDA 208653 review)', 'hydrocodone ester prodrug')
     addAlias('BUTALBITAL', null, '21 CFR 1308.13(c)(3)', 'barbituric acid derivative')
     addAlias('BUTABARBITAL', null, '21 CFR 1308.13(c)(3)', 'barbituric acid derivative')
     addAlias('SECBUTABARBITAL', null, '21 CFR 1308.13(c)(3)', 'barbituric acid derivative')
@@ -177,6 +179,8 @@ function applyOfficialAliases(terms, { jurisdiction }) {
     addAlias('DEXTROAMPHETAMINE', 'AMPHETAMINE', 'K.S.A. 65-4107 (amphetamine optical isomers)', 'amphetamine optical isomer clause')
     addAlias('DEXMETHYLPHENIDATE', 'METHYLPHENIDATE', 'K.S.A. 65-4107 (methylphenidate isomer)', 'methylphenidate isomer')
     addAlias('ESZOPICLONE', 'ZOPICLONE', 'K.S.A. 65-4111 (zopiclone isomers)', 'zopiclone isomer clause')
+    addAlias('ARMODAFINIL', 'MODAFINIL', 'K.S.A. 65-4111 (modafinil isomers)', 'modafinil R-isomer')
+    addAlias('BENZHYDROCODONE', 'HYDROCODONE', 'K.S.A. 65-4107 (opiate derivative)', 'hydrocodone ester prodrug')
     addAlias('BUTALBITAL', null, 'K.S.A. 65-4109 (barbituric acid derivative)', 'barbituric acid derivative')
     addAlias('BUTABARBITAL', null, 'K.S.A. 65-4109 (barbituric acid derivative)', 'barbituric acid derivative')
     addAlias('SECBUTABARBITAL', null, 'K.S.A. 65-4109 (barbituric acid derivative)', 'barbituric acid derivative')
@@ -331,7 +335,7 @@ function matchTerms(terms, normalizedIngredient) {
   for (const [term, info] of terms) {
     if (term.length >= 6 && normalizedIngredient.startsWith(term + ' ')) {
       const rest = normalizedIngredient.slice(term.length + 1).trim().split(' ')
-      if (rest.length <= 3 && rest.every((w) => /^(HYDROCHLORIDE|HYDROBROMIDE|SULFATE|SULPHATE|TARTRATE|BITARTRATE|PHOSPHATE|MALEATE|FUMARATE|CITRATE|MESYLATE|BESYLATE|SODIUM|POTASSIUM|CALCIUM|BROMIDE|CHLORIDE|ACETATE|SUCCINATE|LACTATE|GLUCONATE|CARBONATE|NITRATE|OXALATE|ASPARTATE|MALEATE|MONOHYDRATE|DIHYDRATE|ANHYDROUS|HEXAHYDRATE|WATER|ESTER|ESTERS|SALT|SALTS)$/.test(w))) {
+      if (rest.length <= 3 && rest.every((w) => /^(HYDROCHLORIDE|HYDROBROMIDE|SULFATE|SULPHATE|TARTRATE|BITARTRATE|PHOSPHATE|MALEATE|FUMARATE|CITRATE|MESYLATE|DIMESYLATE|BESYLATE|SODIUM|POTASSIUM|CALCIUM|BROMIDE|CHLORIDE|ACETATE|SUCCINATE|LACTATE|GLUCONATE|CARBONATE|NITRATE|OXALATE|ASPARTATE|MONOHYDRATE|DIHYDRATE|ANHYDROUS|HEXAHYDRATE|UNDECANOATE|UNDECYLENATE|DECANOATE|CYPIONATE|ENANTHATE|ENANTATE|PROPIONATE|PROPANOATE|BENZOATE|VALERATE|BUTYRATE|CAPROATE|HEPTANOATE|ISOBUTYRATE|ISOCAPROATE|WATER|ESTER|ESTERS|SALT|SALTS)$/.test(w))) {
         return { ...info, saltFormOf: term }
       }
     }
@@ -339,7 +343,7 @@ function matchTerms(terms, normalizedIngredient) {
   return null
 }
 
-export function classifyControlled(activeIngredients, { federal, kansas }) {
+export function classifyControlled(activeIngredients, { federal, kansas, dosageForm = null }) {
   const active = (activeIngredients ?? []).map((x) => {
     const normalized = normalizeSubstanceName(x.name)
     return { rawName: x.name, normalized, base: baseCandidate(x.name), strength: x.strength ?? null, strengthParsed: parseStrength(x.strength) }
@@ -372,6 +376,20 @@ export function classifyControlled(activeIngredients, { federal, kansas }) {
   }
   const federalResult = build(federal.terms, 'federal', 'federalMatch')
   const kansasResult = build(kansas.terms, 'kansas', 'kansasMatch')
+  // Dronabinol is schedule II for FDA-approved oral solution but schedule III when in
+  // sesame oil in an FDA-approved soft gelatin capsule (21 CFR 1308.13(g)(1)). This POC's
+  // solid-dose corpus contains capsules, so apply the formulation-specific rule explicitly.
+  const dron = active.find((a) => a.base === 'DRONABINOL')
+  if (dron && /CAPSULE/i.test(String(dosageForm ?? ''))) {
+    federalResult.schedule = 'CIII'
+    federalResult.status = 'verified_match'
+    federalResult.rule = 'dronabinol (synthetic) in sesame oil in a soft gelatin capsule, FDA-approved product (21 CFR 1308.13(g)(1))'
+    federalResult.matchedIngredients = [{ ingredient: dron.rawName, base: dron.base, schedule: 'CIII', source: '21 CFR 1308.13(g)(1)', sourceUrl: 'https://www.ecfr.gov/current/title-21/section-1308.13' }]
+    kansasResult.schedule = 'CIII'
+    kansasResult.status = 'verified_match'
+    kansasResult.rule = 'dronabinol (synthetic) in sesame oil in a soft gelatin capsule, FDA-approved product (K.S.A. 65-4109)'
+    kansasResult.matchedIngredients = [{ ingredient: dron.rawName, base: dron.base, schedule: 'CIII', source: 'K.S.A. 65-4109', sourceUrl: 'https://www.ksrevisor.org/statutes/chapters/ch65/065_041_0009.html' }]
+  }
   return {
     federal: {
       schedule: federalResult.schedule,

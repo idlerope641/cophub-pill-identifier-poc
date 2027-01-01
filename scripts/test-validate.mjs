@@ -27,6 +27,15 @@ const stats = computeStats(current, historical)
 check('computes coverage, historical and unique imprint stats', stats.totalRecords === 3 && stats.currentRecords === 2 && stats.historicalRecords === 1 && stats.uniqueImprints === 3 && stats.coverage.imprint.pct === 100 && stats.coverage.deaSchedule.count === 1)
 check('preserves conflicting records without treating conflicts as validation failure', (() => { const c = [rec('0001-0002', { conflicts: [{ field: 'brandName', openFda: 'A', dailyMed: 'B' }], flags: ['conflicting_sources'] })]; const v = validateDataset(c, [], { counts: { totalRecords: 1, currentRecords: 1, historicalRecords: 0 } }); const s = computeStats(c, []); return v.ok && s.recordsWithConflicts === 1 && s.totalConflicts === 1 })())
 
+// Compact codec round-trip and derived-field checks.
+const { encodeRecords, decodeIndex } = await import('../site/codec.mjs')
+const coded = encodeRecords([
+  rec('0001-0001', { federalSchedule: 'CIV', federalScheduleStatus: 'verified_match', federalScheduleBasis: 'ingredient match', federalLabelerAgreement: 'agree', kansasSchedule: 'CV', kansasScheduleStatus: 'verified_match', kansasScheduleBasis: 'precursor provision', sourceVariances: [{ field: 'brandName', openFda: 'Example', dailyMed: 'Ex', resolution: 'openfda_primary_brand_name', note: 'variant' }] }),
+  rec('0001-0002', { imprint: 'EX 1', colors: ['WHITE', 'BLUE'], packageNdcs: ['0001-0002-01'], hasLabelMedia: true, mediaRefs: ['obverse.jpg'], source: { openFdaNdcUrl: 'https://api.fda.gov/x', dailyMedSetId: 'test-setid' } }),
+], '2027-01-01T00:00:00.000Z')
+const decoded = decodeIndex(JSON.parse(JSON.stringify(coded)))
+check('compact codec round-trips records, classifications, variances and derives source links', decoded.length === 2 && decoded[0].federalSchedule === 'CIV' && decoded[0].kansasSchedule === 'CV' && decoded[0].sourceVariances.length === 1 && decoded[1].colors.length === 2 && decoded[1].source.dailyMedLabelUrl?.includes('setid=') && decoded[1].source.openFdaNdcUrl?.includes('0001-0002') && decoded[1].hasLabelMedia === true, JSON.stringify(decoded[0]).slice(0, 200))
+
 // Dataset smoke check in CI after cloud sync.
 try {
   const { loadPartition } = await import('./lib/load-data.mjs')

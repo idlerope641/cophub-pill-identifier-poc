@@ -56,8 +56,11 @@ jobs:
         id: sync
         env:
           PILL_FETCH_LIMIT: ${{ inputs.fetch_limit || '4000' }}
-          PILL_CONCURRENCY: '8'
+          PILL_CONCURRENCY: '6'
           PILL_REFRESH_DAYS: '30'
+          NODE_OPTIONS: '--max-old-space-size=6144'
+          PILL_AUTOCOMMIT_CHECKPOINT: '1'
+          PILL_COMMIT_EVERY: '2000'
           PILL_MIN_RECORDS: '500'
           PILL_MIN_IMPRINTS: '500'
         run: node scripts/sync-corpus.mjs

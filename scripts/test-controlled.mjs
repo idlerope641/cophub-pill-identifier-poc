@@ -31,6 +31,14 @@ const c5 = classifyControlled([{ name: 'DEXMETHYLPHENIDATE HYDROCHLORIDE', stren
 check('dexmethylphenidate salt matches Schedule II isomer rule', c5.federal.schedule === 'CII' && c5.kansas.schedule === 'CII', JSON.stringify(c5))
 const c6 = classifyControlled([{ name: 'LISDEXAMFETAMINE DIMESYLATE', strength: '60 mg/1' }], { federal: sources.federal, kansas: sources.kansas })
 check('lisdexamfetamine dimesylate matches Schedule II', c6.federal.schedule === 'CII', JSON.stringify(c6))
+const c7 = classifyControlled([{ name: 'ARMODAFINIL', strength: '150 mg/1' }], { federal: sources.federal, kansas: sources.kansas })
+check('armodafinil matches modafinil Schedule IV isomer rule', c7.federal.schedule === 'CIV' && c7.kansas.schedule === 'CIV', JSON.stringify(c7))
+const c8 = classifyControlled([{ name: 'BENZHYDROCODONE HYDROCHLORIDE', strength: '6.12 mg/1' }, { name: 'ACETAMINOPHEN', strength: '325 mg/1' }], { federal: sources.federal, kansas: sources.kansas })
+check('benzhydrocodone opiate-derivative prodrug matches Schedule II', c8.federal.schedule === 'CII', JSON.stringify(c8))
+const c9 = classifyControlled([{ name: 'DRONABINOL', strength: '5 mg/1' }], { federal: sources.federal, kansas: sources.kansas, dosageForm: 'CAPSULE, LIQUID FILLED' })
+check('dronabinol capsule matches Schedule III formulation rule (not oral-solution CII)', c9.federal.schedule === 'CIII' && c9.kansas.schedule === 'CIII', JSON.stringify(c9))
+const c10 = classifyControlled([{ name: 'TESTOSTERONE UNDECANOATE', strength: '158 mg/1' }], { federal: sources.federal, kansas: sources.kansas })
+check('testosterone ester matches Schedule III anabolic steroid', c10.federal.schedule === 'CIII', JSON.stringify(c10))
 
 try {
   const meta = JSON.parse(await fs.readFile(path.join(ROOT, 'site', 'data', 'meta.json'), 'utf8'))

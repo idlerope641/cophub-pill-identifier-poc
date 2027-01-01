@@ -94,13 +94,14 @@ async function fetchWithRetry(url, { as = 'text', timeoutMs = HTTP_TIMEOUT_MS, r
       })
       clearTimeout(timer)
       if (res.status === 404) {
-        if (retry404 && attempt < retries) { await sleep(1200 * (attempt + 1)); continue }
+        // One short retry only: archived labels legitimately return 404 and should not stall a batch.
+        if (retry404 && attempt < 1) { await sleep(500); continue }
         return { ok: false, status: 404, notFound: true }
       }
       if (!res.ok) {
         const retryAfter = Number(res.headers.get('retry-after') || 0)
         if ((res.status === 429 || res.status >= 500) && attempt < retries) {
-          await sleep(Math.max(1000, retryAfter * 1000) * (attempt + 1))
+          await sleep(Math.min(10000, Math.max(600, retryAfter * 1000) + attempt * 1000))
           continue
         }
         throw new Error(`HTTP ${res.status}`)
@@ -147,6 +148,22 @@ async function saveCache(cache) {
   const text = JSON.stringify(cache)
   await writeAtomic(CACHE_FILE, zlib.gzipSync(Buffer.from(text), { level: 6 }))
 }
+// Optional mid-run checkpoint commit so a killed/timed-out runner loses at most
+// PILL_COMMIT_EVERY labels. Safe because the workflow is the only writer to the branch.
+async function commitCheckpoint(cache) {
+  if (process.env.PILL_AUTOCOMMIT_CHECKPOINT !== '1') return
+  try {
+    await saveCache(cache)
+    const branch = process.env.GITHUB_REF_NAME || 'main'
+    execFileSync('git', ['config', 'user.name', 'CopHub POC Sync Bot'], { stdio: 'ignore' })
+    execFileSync('git', ['config', 'user.email', 'actions@users.noreply.github.com'], { stdio: 'ignore' })
+    execFileSync('git', ['add', 'pipeline/state/spl-cache.json.gz'], { stdio: 'ignore' })
+    try { execFileSync('git', ['diff', '--cached', '--quiet'], { stdio: 'ignore' }) ; return } catch {}
+    execFileSync('git', ['commit', '-m', 'chore(state): persist Pill POC fetch checkpoint [skip ci]'], { stdio: 'ignore' })
+    execFileSync('git', ['push', 'origin', 'HEAD:' + branch], { stdio: 'ignore' })
+    log('checkpoint commit persisted to branch', branch)
+  } catch (err) { log('WARN auto checkpoint commit failed (local cache still saved):', String(err.message || err)) }
+}
 
 function summarizeLabel(parsed) {
   return {
@@ -172,6 +189,7 @@ async function fetchSplBatch(cache, dueSetIds) {
   const list = dueSetIds.slice(0, MAX_FETCH > 0 ? MAX_FETCH : dueSetIds.length)
   let cursor = 0
   let completed = 0
+  const commitEvery = Math.max(100, Number(process.env.PILL_COMMIT_EVERY || 2000))
   const start = Date.now()
   const totalBytesStart = stats.dailyMedBytes
   async function worker() {
@@ -211,6 +229,7 @@ async function fetchSplBatch(cache, dueSetIds) {
       completed++
       if (completed % CHECKPOINT_EVERY === 0) {
         await saveCache(cache)
+        if (completed % commitEvery === 0) await commitCheckpoint(cache)
         const elapsed = (Date.now() - start) / 1000
         const mb = (stats.dailyMedBytes - totalBytesStart) / 1048576
         log(`DailyMed progress ${completed}/${list.length} (${((completed / list.length) * 100).toFixed(1)}%) · ${mb.toFixed(1)} MB · ${(completed / Math.max(0.1, elapsed)).toFixed(1)} labels/s · failures ${stats.setidsFailed} · RSS ${(process.memoryUsage().rss / 1048576).toFixed(0)} MB`)
@@ -467,7 +486,7 @@ function buildRecord(o, spl, prev, nowIso, controlled, controlledMeta, exportDat
   }
 
   // Independent controlled-substance classification from official sources.
-  const clipped = classifyControlled(activeIngredients, controlled)
+  const clipped = classifyControlled(activeIngredients, { ...controlled, dosageForm })
   const basisFor = (c) => {
     if (!c.schedule) return null
     const ing = c.matchedIngredients?.map((m) => m.ingredient).filter(Boolean).join(', ')
@@ -607,6 +626,8 @@ async function main() {
   const previous = await loadPrevious()
   const ndc = await loadOpenFdaExport()
   const { selected, setids, population } = selectPopulation(ndc.records)
+  // Release the raw openFDA array (139k verbose records) before the heavy SPL parsing phase.
+  ndc.records.length = 0
   population.exportDate = ndc.exportDate
   log(`openFDA export ${ndc.exportDate}: ${ndc.records.length} records -> ${population.uniqueEligibleProductNdcs} unique eligible oral solid product NDCs, ${population.uniqueRequiredSplSetIds} SPL SET IDs, ${population.duplicateProductNdcListingsDeduped} duplicate NDC listings deduped`)
 
