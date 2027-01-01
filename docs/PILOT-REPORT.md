@@ -10,7 +10,7 @@ Status: **Feasibility supported; standalone POC implemented, cloud-synced and li
 - Feasibility audit: `docs/FEASIBILITY-AUDIT.md`
 - Coverage/benchmark report: `docs/ACCURACY-REPORT.md`; raw benchmark data: `docs/benchmark-report.json`
 - Pipeline: `docs/PIPELINE.md`; cloud sync workflow: `.github/workflows/pharma-sync.yml`
-- Latest synchronized dataset: 343 records (264 current, 79 historical), generated 2027-01-01 by Actions run 53180735739
+- Latest synchronized dataset: 343 records (264 current, 79 historical), generated 2027-01-01 by Actions run 53181236808
 - Estimated added recurring cost: **$0**
 - Existing CopHub repository (`idlerope641/KSA-Lookup`, branch `statewide-expansion`, commit `09821d1`) was **not modified or deployed** in this work.
 
@@ -103,7 +103,7 @@ Methodology is automated and source-validated, not independent human pharmacy/cl
 |---|---:|---:|
 | `site/data/current.json` | 927,297 bytes (905.6 KB) | — |
 | `site/data/historical.json` | 268,842 bytes (262.5 KB) | — |
-| `site/data/search-index.json` | **1,003,196 bytes (979.7 KB)** | **87,028 bytes (85.0 KB)** |
+| `site/data/search-index.json` | **1,003,196 bytes (979.7 KB)** | **87,029 bytes (85.0 KB)** |
 | Combined JSON | 2,199,335 bytes (2.10 MB) | — |
 | Initial app shell | ~96 KB | ~24 KB |
 | Initial metadata file | 4,171 bytes (4.1 KB) | — |
@@ -112,9 +112,9 @@ Search index is loaded lazily on first search, not automatically persisted; opti
 
 ## 8. Cloud processing requirements (measured)
 
-- Runner: GitHub Actions `ubuntu-latest`, public-repository free allowance; job duration **5.8 s** final (6.6–7.2 s in earlier runs).
+- Runner: GitHub Actions `ubuntu-latest`, public-repository free allowance; job duration **5.9 s** final (5.8–7.2 s across runs).
 - API calls: **310** per sync (10 openFDA NDC queries + 300 DailyMed SPL XML requests); 0.90 MB openFDA JSON + 41.2 MB DailyMed XML processed.
-- Temporary raw XML written to runner temp directory and deleted immediately: **295 written / 295 deleted**, peak RSS ~261–298 MB. No raw archive persisted or committed.
+- Temporary raw XML written to runner temp directory and deleted immediately: **295 written / 295 deleted**, peak RSS ~261–312 MB across runs. No raw archive persisted or committed.
 - 5 of 300 SPL labels returned 404 archived/unavailable; reported in `meta.json`/`cloud.failures`; 295 labels succeeded.
 - No full pharmaceutical archives downloaded onto owner devices or committed to repo. Only compact normalized data (~2 MB) is pulled/committed.
 
@@ -124,7 +124,7 @@ Search index is loaded lazily on first search, not automatically persisted; opti
 - **Successive sync runs verified**: all 343 repeat records retained original `firstSeenAt`; historical/current partitions preserved; git history provides database version history and rollback.
 - **Failure/rollback safety verified**: forced validation failure (`PILL_MIN_IMPRINTS=9999`) exited non-zero before writing; SHA-256 of all four data files remained unchanged. Code uses temp-file rename only after validation; validation also checks unique IDs, solid dosage forms, required fields, duplicate NDCs, metadata sizes, and minimum imprint coverage.
 - **Benchmark fresh-source verification** succeeded with 0 openFDA mismatches and 0 DailyMed field mismatches (7 archived labels unavailable).
-- Monitoring: Actions run summary + `site/data/meta.json` expose sync date/counts/coverage/cloud stats/failures; no user search history is collected. GitHub workflow runs: initial sync 53179610395, benchmark run 53180236343, final run 53180735739 (all success).
+- Monitoring: Actions run summary + `site/data/meta.json` expose sync date/counts/coverage/cloud stats/failures; no user search history is collected. GitHub workflow runs: initial sync 53179610395, benchmark run 53180236343, intermediate runs 53180735739, final verified run **53181236808** (all success).
 
 ## 10. Estimated monthly operating expenses
 

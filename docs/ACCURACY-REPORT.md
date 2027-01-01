@@ -1,7 +1,7 @@
 # CopHub Pill Identifier POC — Coverage, Benchmark & Accuracy Report
 
 Date: 2027-01-01
-Dataset sync date: 2027-01-01 (GitHub Actions run 53180735739)
+Dataset sync date: 2027-01-01 (GitHub Actions run 53181236808)
 Benchmark report: `docs/benchmark-report.json`
 
 ## 1. Actual database coverage statistics
@@ -37,10 +37,10 @@ Representative sample composition: 10 targeted openFDA queries across tablet, ca
 |---|---:|---:|
 | `site/data/current.json` | 927,297 bytes (905.6 KB) | — |
 | `site/data/historical.json` | 268,842 bytes (262.5 KB) | — |
-| `site/data/search-index.json` | **1,003,196 bytes (979.7 KB)** | **87,028 bytes (85.0 KB)** |
+| `site/data/search-index.json` | **1,003,196 bytes (979.7 KB)** | **87,029 bytes (85.0 KB)** |
 | Combined JSON | 2,199,335 bytes (2.10 MB) | — |
 | Initial app shell (HTML/CSS/JS/manifest/emblem, no data) | ~96 KB | ~24 KB |
-| Data loaded lazily on first search | 1,003,196 bytes | 87,028 bytes if server gzip |
+| Data loaded lazily on first search | 1,003,196 bytes | 87,029 bytes if server gzip |
 | Optional offline text index | Downloaded only on explicit user action; exact size 1,003,196 bytes displayed before installation; removable in-app | — |
 
 No complete pharmaceutical labeling archive is stored in the repository, on user devices, or in persistent cloud storage. Raw SPL XML was processed only in the GitHub runner temporary directory and deleted immediately.
@@ -50,11 +50,11 @@ No complete pharmaceutical labeling archive is stored in the repository, on user
 | Metric | Observed |
 |---|---:|
 | Cloud runner | GitHub Actions `ubuntu-latest` (free public repository allowance) |
-| Sync job duration | **5.8 s** (6.6–7.2 s in earlier runs); workflow total ~24 s including checkout/tests/benchmark/deploy |
+| Sync job duration | **5.9 s** (5.8–7.2 s across runs); workflow total ~31 s including checkout/tests/benchmark/deploy |
 | API requests | **310** (10 openFDA NDC queries + 300 DailyMed SPL XML requests) |
 | openFDA JSON downloaded | 939,344 bytes (0.90 MB) |
 | DailyMed XML downloaded | 43,189,954 bytes (41.2 MB) |
-| Peak runner RSS memory | ~261–298 MB |
+| Peak runner RSS memory | ~261–312 MB across runs |
 | Raw temp files written/deleted | 295 / 295 (immediately after parsing; archive never persisted) |
 | Benchmark fresh verification | 200/200 openFDA records verified; 194 DailyMed records checked, 187 verified, 7 unavailable archived labels, 0 mismatches, 5 unique label fetch failures |
 | Estimated added monthly cost | **$0** (no paid APIs, no paid infrastructure, no AI/token spend) |
