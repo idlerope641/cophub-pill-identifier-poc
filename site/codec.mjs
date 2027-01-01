@@ -20,6 +20,7 @@ export const FLAG_NAMES = [
   'duplicate_ndc_listing',
   'dailymed_label_unavailable',
   'missing_strength',
+  'pending_dailymed_fetch',
 ]
 
 const FLAG_INDEX = Object.fromEntries(FLAG_NAMES.map((f, i) => [f, i]))

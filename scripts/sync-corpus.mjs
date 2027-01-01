@@ -680,8 +680,12 @@ async function main() {
     else { unavailable++; if (!cache.labels[sid] || !cache.labels[sid].lastError) requireLabelFetch++ }
     const prev = prevById.get(`ndc:${ndcVal}`)
     const rec = buildRecord(o, spl, prev, NOW_ISO, controlled, controlled.meta, ndc.exportDate)
-    if (sid && !spl) rec.flags.push(entry?.lastError ? 'dailymed_label_unavailable' : 'no_dailymed_physical_characteristics')
-    if (sid && !cache.labels[sid]) rec.flags.push('dailymed_label_unavailable')
+    const addFlag = (f) => { if (!rec.flags.includes(f)) rec.flags.push(f) }
+    if (sid && !spl) {
+      if (!entry) addFlag('pending_dailymed_fetch')
+      else if (!cacheEntryUsable(entry)) addFlag('dailymed_label_unavailable')
+      else addFlag('no_dailymed_physical_characteristics')
+    }
     if (prev && prev.imprint && rec.imprint && physicalSignature(prev) !== physicalSignature(rec)) {
       const archived = {
         ...prev,
@@ -719,6 +723,12 @@ async function main() {
       marketingStatus: 'Historical / retained from prior verified run',
       historicalReason: 'not_present_in_latest_openfda_snapshot',
       retainedAt: NOW_ISO,
+      federalSchedule: old.federalSchedule ?? null,
+      federalScheduleStatus: old.federalScheduleStatus ?? (old.federalSchedule ? 'verified_match' : 'not_matched_in_official_source'),
+      federalLabelerAgreement: old.federalLabelerAgreement ?? 'legacy_prior_record',
+      kansasSchedule: old.kansasSchedule ?? null,
+      kansasScheduleStatus: old.kansasScheduleStatus ?? (old.kansasSchedule ? 'verified_match' : 'not_matched_in_official_source'),
+      sourceVariances: old.sourceVariances ?? [],
     }
     historicalById.set(moved.id, moved)
     retainedFromPrior++
