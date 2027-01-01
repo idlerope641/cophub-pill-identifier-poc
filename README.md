@@ -1,4 +1,4 @@
-# CopHub Pill Identifier — Standalone POC
+﻿# CopHub Pill Identifier â€” Standalone POC
 
 **Live standalone POC:** <https://idlerope641.github.io/cophub-pill-identifier-poc/>
 
@@ -14,11 +14,11 @@ Independent, deterministic pharmaceutical pill reference tool inspired by the di
 - **Benchmark (1,200 records, 600 untouched holdout):** exact-match designation accuracy **100%** (958/958; holdout 479/479); **0** false-positive exact matches; unique-exact-imprint top-1 **100%** (125/125); strict shared-imprint target top-1 **28.0%** overall / top-5 **62.75%** on a stress-enriched benchmark (average ~35 exact candidates per exact query). Fresh verification: 1,195/1,200 openFDA checks matched (5 source representation/update differences), 1,106 DailyMed record checks verified with **0 field mismatches** (8 unavailable archived labels).
 - **Sizes:** search index **20.72 MB raw / 3.97 MB gzip**; app shell 111 KB raw / 30.5 KB gzip; exact offline index size **20,720,169 bytes** shown before opt-in download; removable.
 - **Cost:** **$0** added monthly recurring expenses (free public APIs, GitHub Actions free public-repo allowance, GitHub Pages, no paid AI/APIs/ads).
-- **Cloud sync:** completed steady-state sync 13.4 s (28.2 MB openFDA export, cache complete, 0 DailyMed requests); cold bootstrap used resumable state + six parallel shards; all raw XML/openFDA archives processed only in runner temp and deleted.
+- **Cloud sync:** completed steady-state main sync 12.9 s (28.2 MB openFDA export, cache complete, 0 DailyMed requests; main workflow + Pages deploy verified); cold bootstrap used resumable state + six parallel shards; all raw XML/openFDA archives processed only in runner temp and deleted.
 
 ## Documentation
 
-- **[Final comprehensive report](docs/FINAL-REPORT.md)** — deliverables, coverage, accuracy, licensing, classifications, costs, cloud/bandwidth, fallback, compatibility, limitations and CopHub integration readiness.
+- **[Final comprehensive report](docs/FINAL-REPORT.md)** â€” deliverables, coverage, accuracy, licensing, classifications, costs, cloud/bandwidth, fallback, compatibility, limitations and CopHub integration readiness.
 - [Coverage & benchmark report](docs/ACCURACY-REPORT.md) / [raw benchmark JSON](docs/benchmark-report.json)
 - [Feasibility audit](docs/FEASIBILITY-AUDIT.md) (Phase 1; updated by final report)
 - [Conflict resolution audit](docs/CONFLICT-RESOLUTION.md)
@@ -58,3 +58,4 @@ Generated fixtures/UI harnesses are local verification tools; final UI/offline r
 - Benchmark is automated official-source validation, not independent human pharmacy/clinical review. Strict target top-1 is low where imprints are legitimately shared; exact designation accuracy is 100% with 0 false positives.
 - Physical iPhone/Android hardware and installed-PWA testing are still required before CopHub integration; emulation/PWA offline tests passed.
 - Existing CopHub production/beta untouched; integration requires explicit owner approval (proposed Quick Tools entry, no new bottom tab).
+

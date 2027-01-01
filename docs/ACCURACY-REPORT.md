@@ -1,7 +1,7 @@
 # CopHub Pill Identifier POC — Coverage, Benchmark & Accuracy Report
 
 Date: 2027-01-01
-Dataset build: `53191642721` (cache-complete full population, generated 2027-01-01T19:59:54Z)
+Dataset build: `53192307168` (cache-complete full population on main, generated 2027-01-01T20:05:13Z; same record counts/snapshot as `53191642721`)
 Benchmark run: `53191040095` (benchmark generated 2027-01-01T19:57:52Z; same dataset snapshot)
 Raw benchmark data: `docs/benchmark-report.json`
 Conflict audit: `docs/CONFLICT-RESOLUTION.md`
@@ -80,12 +80,12 @@ No raw SPL XML, openFDA export archive, photographs or complete labeling archive
 
 ## 4. Cloud processing, bandwidth and cost (observed)
 
-### Completed steady-state sync (run `53191642721`)
+### Completed steady-state sync (run `53192307168`)
 
 | Metric | Observed |
 |---|---:|
 | Runner | GitHub Actions `ubuntu-latest` (public-repository free minutes) |
-| Sync job duration (openFDA download + selection + classification + build + validation) | **13.4 s** |
+| Sync job duration (openFDA download + selection + classification + build + validation) | **12.9 s** |
 | Total workflow including setup/tests/commit (benchmark disabled) | ~50 s |
 | API requests | 2 openFDA requests |
 | openFDA NDC export downloaded | 28,241,540 bytes (26.93 MiB) |
@@ -174,4 +174,4 @@ No raw SPL XML, openFDA export archive, photographs or complete labeling archive
 - Local full-corpus UI harness: **70 / 70 checks passed** across Pixel 7 Chromium, iPhone 13 WebKit, and Desktop Chromium (light/dark, exact controlled record, independent vs labeler/Kansas detail, bases, copy text, Kansas-only record, ambiguous shared imprint, partial/approximate, missing/zero results, external fallback links with no query leakage, incomplete-physical name search, verified schedule + physical filters, pagination, no overflow/page errors/third-party requests).
 - Local full-corpus offline/PWA harness: **10 / 10 checks passed** (service worker shell, no automatic index caching, exact size shown, explicit download, offline reopen and search, remove, no errors).
 - Full-corpus UI screenshots: `%TEMP%\opencode\selftest\pill-poc-full\` (`pixel-search-light/dark.png`, `iphone-search-light/dark.png`, `desktop-search-light/dark.png`, `pixel-detail.png`, `pixel-exact.png`, `pixel-ambiguous.png`, `pixel-missing.png`, `offline-result.png`).
-- Live GitHub Pages verification recorded in `docs/FINAL-REPORT.md` after production of the standalone POC deployment on `main`; physical iPhone/Android hardware was not available and remains required before integration.
+- Live GitHub Pages verification: **66 / 66 checks passed** across Pixel 7 Chromium and iPhone 13 WebKit, light/dark — full dataset metadata (48,514 records), exact offline size 20,720,169 bytes, exact controlled record with independent federal/Kansas classification and bases, Kansas-only CV precursor record, ambiguous shared imprint + fallback, partial approximate-only + fallback, missing zero-result + fallback, CIV + physical filters, no query leakage, same-origin requests only, no page errors or overflow. Live first search/decode 391–408 ms. Screenshots: `%TEMP%\opencode\selftest\pill-poc-full\live-*.png`. Physical iPhone/Android hardware was not available and remains required before integration.

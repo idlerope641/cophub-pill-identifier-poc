@@ -1,4 +1,4 @@
-# CopHub Pill Identifier — Comprehensive Final Report
+﻿# CopHub Pill Identifier â€” Comprehensive Final Report
 
 Date: 2027-01-01
 Status: **Standalone proof of concept expanded to the full eligible openFDA NDC oral solid-dose population, independently classified, benchmarked with an untouched holdout, and ready for owner review. No CopHub production or beta changes were made.**
@@ -10,19 +10,19 @@ Supporting reports: `docs/ACCURACY-REPORT.md`, `docs/CONFLICT-RESOLUTION.md`, `d
 ## 1. What was implemented (all 14 requested workstreams)
 
 1. **Expanded database from authoritative government data.** Enumerated the complete eligible finished human oral solid-dose population from the official openFDA NDC export (CC0) and joined NLM DailyMed SPL XML physical characteristics by SPL SET ID/NDC. No commercial pill identifier or scraping; no artificial photos.
-2. **Measured total eligible population and real coverage.** 139,148 openFDA NDC records → 48,641 finished human oral solid listings → 48,513 unique product NDCs → 48,143 with SPL SET IDs → 33,672 required DailyMed SET IDs. Published 48,514 NDC product records (48,339 current, 175 historical) with coverage measured against that population (Section 2).
+2. **Measured total eligible population and real coverage.** 139,148 openFDA NDC records â†’ 48,641 finished human oral solid listings â†’ 48,513 unique product NDCs â†’ 48,143 with SPL SET IDs â†’ 33,672 required DailyMed SET IDs. Published 48,514 NDC product records (48,339 current, 175 historical) with coverage measured against that population (Section 2).
 3. **Implemented incremental, resumable cloud processing.** Durable normalized SPL cache (`pipeline/state/spl-cache.json.gz`), batches (`PILL_FETCH_LIMIT`, default 4,000), retries/backoff, checkpoint every 200 labels, mid-run commits every 2,000 labels, failure checkpoint commit, and a six-runner parallel bootstrap workflow for the initial corpus. All processing runs in GitHub Actions; no raw archive touches personal devices.
 4. **No large archives on personal devices.** openFDA export (~28 MB zip) and per-SET-ID DailyMed XML are downloaded only to GitHub runner temp storage, parsed to normalized fields, and deleted immediately. Only compact normalized JSON and the 3.78 MB gzip SPL cache are committed.
 5. **$0 additional recurring cost.** No paid APIs/subscriptions/ads/AI tokens/billing upgrades/new cloud infrastructure. Public GitHub Actions/Pages and free government public endpoints only; estimated added monthly cost **$0**.
 6. **Resolved flagged source conflicts where evidence permits.** All **53 legacy records / 55 conflicts** from the original sample are resolved with explicit, reversible rules (0 unresolved); full corpus has **4,408 resolved variances** (brand naming 2,105; strength/numeric/completeness 2,303) and **65 remaining unresolved strength/ingredient conflicts** (0.13%) retained with both values (Section 4).
 7. **Investigated legally reusable photographs.** DailyMed SPL images and historical Pillbox images examined against official guidelines/terms/copyright policy. No image set has confirmed redistribution rights; **0 photographs redistributed**; placeholders and official DailyMed links only. Pillbox images are the strongest candidate pending written NLM/legal confirmation (Section 5, `docs/LICENSING-PHOTOS.md`).
-8. **Independently verified federal and Kansas controlled-substance classifications.** Parsed eCFR 21 CFR Part 1308 (issue 2026-12-28, 484 terms) and Kansas Revisor statutes K.S.A. 65-4105–65-4113 (389 terms) every sync; classified active ingredients with explicit salt/isomer/class/combination rules, kept labeler-reported openFDA values separate, and flagged differences (none currently). Federal verified 4,274; Kansas verified 4,568; labeler agreement 4,265/4,265 (Section 6).
+8. **Independently verified federal and Kansas controlled-substance classifications.** Parsed eCFR 21 CFR Part 1308 (issue 2026-12-28, 484 terms) and Kansas Revisor statutes K.S.A. 65-4105â€“65-4113 (389 terms) every sync; classified active ingredients with explicit salt/isomer/class/combination rules, kept labeler-reported openFDA values separate, and flagged differences (none currently). Federal verified 4,274; Kansas verified 4,568; labeler agreement 4,265/4,265 (Section 6).
 9. **Expanded benchmark to 1,200 records with untouched holdout.** 600 dev + 600 holdout; holdout excludes all 343 original dev-sample IDs and was not used to tune the engine; fresh official-source re-verification (Section 7).
-10. **Tested missing, ambiguous, false-positive, discontinued and incomplete-physical cases.** Dedicated challenge sets plus UI/offline tests (Section 7–8).
-11. **Measured size, cloud/bandwidth, search performance and offline storage.** Search index 20.72 MB raw / 3.97 MB gzip; final cache-complete sync 13.4 s / 28.2 MB openFDA / 0 DailyMed requests; benchmark latency mean 51.75 ms, p95 72.59 ms; browser first search 372–590 ms; offline index 20,720,169 bytes exact, opt-in only, removable (Section 3, 7, 11).
+10. **Tested missing, ambiguous, false-positive, discontinued and incomplete-physical cases.** Dedicated challenge sets plus UI/offline tests (Section 7â€“8).
+11. **Measured size, cloud/bandwidth, search performance and offline storage.** Search index 20.72 MB raw / 3.97 MB gzip; final cache-complete main sync 12.9 s / 28.2 MB openFDA / 0 DailyMed requests; benchmark latency mean 51.75 ms, p95 72.59 ms; browser first search 372â€“590 ms; offline index 20,720,169 bytes exact, opt-in only, removable (Section 3, 7, 11).
 12. **Preserved interface, updates, privacy and standalone operation.** CopHub visual language and light/dark, supplied-mockup layout, no new bottom navigation tab, no ads/analytics/AI/third-party requests, CSP self-only, local search, no PII/case/evidence/history, no camera; daily cloud sync + validation/tests/benchmark + atomic publish; standalone repo/deployment.
 13. **Added external fallback for missing/inconclusive results.** Results view shows an external fallback card on zero results, approximate-only imprint results, or multiple exact matches (ambiguous). Links: DailyMed official labels, DailyMed advanced search, FDA NDC Directory, NLM RxNav, Drugs.com Pill Identifier (marked external/not affiliated). No search text is appended or transmitted; links open `noopener noreferrer`; privacy notice included.
-14. **Continued iPhone/Android/desktop compatibility testing.** Playwright full-corpus UI harness **70/70** across Pixel 7 Chromium, iPhone 13 WebKit, Desktop Chromium (light/dark); offline PWA harness **10/10** in Chromium persistent context; live GitHub Pages verification reported below. No physical iPhone/Android hardware was available — physical-device validation remains required before integration.
+14. **Continued iPhone/Android/desktop compatibility testing.** Playwright full-corpus UI harness **70/70** across Pixel 7 Chromium, iPhone 13 WebKit, Desktop Chromium (light/dark); offline PWA harness **10/10** in Chromium persistent context; live GitHub Pages verification reported below. No physical iPhone/Android hardware was available â€” physical-device validation remains required before integration.
 
 ## 2. Database coverage against the eligible population
 
@@ -72,13 +72,13 @@ Supporting reports: `docs/ACCURACY-REPORT.md`, `docs/CONFLICT-RESOLUTION.md`, `d
 | `site/data/historical.json` compact | 82,043 B | 21,476 B |
 | App shell (no data) | 111,363 B | 30,515 B |
 | Optional offline text index | **20,720,169 B exact shown before download** | stored in Cache Storage only on explicit opt-in; removable |
-| Resumable normalized SPL cache in repo | — | 3,781,885 B gzip |
+| Resumable normalized SPL cache in repo | â€” | 3,781,885 B gzip |
 
 The compact dictionary-coded codec replaced verbose ~3 KB/record objects (>140 MB for 48.5k records) with row arrays + a 24,541-entry string dictionary; full details/URLs/flags are reconstructed in memory on first search. No photographs or raw labels are cached or downloaded.
 
 ### Cloud processing measurements
 
-- **Completed steady-state sync (`53191642721`):** 13.4 s sync job (~50 s total workflow with setup/tests/commit), 2 openFDA requests, 28.24 MB openFDA export, 0 DailyMed requests because cache complete (`fetchComplete=true`, `pendingLabelSetIds=0`, `unavailable=27`), peak RSS ~1.16 GB, cache 3.78 MB gzip, raw files 0/0 (nothing fetched).
+- **Completed steady-state sync on main (`53192307168`):** 12.9 s sync job (~50 s total workflow with setup/tests/commit; 8 s Pages deploy), 2 openFDA requests, 28.24 MB openFDA export, 0 DailyMed requests because cache complete (`fetchComplete=true`, `pendingLabelSetIds=0`, `unavailable=27`), peak RSS ~1.1 GB, cache 3.78 MB gzip, raw files 0/0 (nothing fetched).
 - **Bootstrap:** early single-run attempts hit the default Node heap at ~14k labels; normalized cache checkpoints were preserved. The six-shard bootstrap workflow fetched 17,080 SET IDs in ~3.2 min wall across six parallel fresh runners (~2.28 GB XML, 16,913 first-pass successes), followed by a 174-label retry (~22 MB XML, recovering all transient 429 failures). Cumulative bootstrap XML including interrupted runs was ~4.2 GB. Every raw XML/openFDA temp file was deleted immediately; no large archive was downloaded to a personal device or committed. One parsed-empty label and 26 archived 404 labels remain unavailable and are reported.
 - **Steady-state bandwidth estimate:** 28.2 MB openFDA export per sync + only new/stale labels; with the default 30-day rolling refresh (~33.7k labels) average churn is roughly 1,100 labels/day (~150 MB XML/day) within free runner allowances. Scale-up can tune refresh cadence/batching without paid infrastructure.
 
@@ -98,7 +98,7 @@ The compact dictionary-coded codec replaced verbose ~3 KB/record objects (>140 M
 
 - Official sources parsed each sync: eCFR 21 CFR Part 1308 (issue 2026-12-28; 484 normalized terms) and Kansas Revisor K.S.A. 65-4105/4107/4109/4111/4113 (389 terms); checksums/URLs in `docs/controlled-sources.json`.
 - **Federal verified: 4,274 records.** 4,265/4,265 records with a labeler-reported DEA schedule agree with the independent match (0 conflicts/unmatched); 9 controlled products where the labeler omitted a schedule were independently identified; 1 retained legacy prior-sample historical record is marked `legacy_prior_record` pending reclassification.
-- **Kansas verified: 4,568 records.** Includes 300 state-only Schedule V matches (K.S.A. 65-4113(d)–(e) ephedrine/pseudoephedrine precursor provisions) that are **not** federally scheduled; 0 Kansas-vs-federal schedule disagreements where both apply; 6 federal-verified records have no Kansas match (retained as federal-only).
+- **Kansas verified: 4,568 records.** Includes 300 state-only Schedule V matches (K.S.A. 65-4113(d)â€“(e) ephedrine/pseudoephedrine precursor provisions) that are **not** federally scheduled; 0 Kansas-vs-federal schedule disagreements where both apply; 6 federal-verified records have no Kansas match (retained as federal-only).
 - Rules include salt/ester normalization, official isomer/barbiturate/prodrug aliases, dronabinol capsule-specific CIII vs oral-solution CII distinction, limited-quantity codeine/dihydrocodeine/ethylmorphine/opium combination rules, diphenoxylate/difenoxin + atropine thresholds, and state precursor provisions. UI/copy text show independent vs labeler-reported fields separately with match basis and legal caveat. Details: `docs/CONTROLLED-SUBSTANCES.md`.
 
 ## 7. Accuracy benchmark and challenge results
@@ -130,14 +130,14 @@ The compact dictionary-coded codec replaced verbose ~3 KB/record objects (>140 M
 - Discontinued/historical (60): historical filter returned target 60/60, returned only historical 60/60, current-only filter excluded historical target 60/60.
 - Incomplete physical (100 name queries): target top-5 64/100; **exact designations 0/100**.
 
-**Fresh source verification (run `53191040095`):** 1,195/1,200 openFDA records verified; 5 differences (3 live API `brand_name: null` vs export generic-style brand, 1 live listing/from change for an Arnica NDC, 1 null live brand) — live source/listing representation differences, not fabricated data; DailyMed 1,106 record checks verified with **0 field mismatches**, 8 archived labels unavailable (10 record checks), 0 fetch failures, 1,089 raw temp XML files written/deleted. Automated source validation, not independent human pharmacy/clinical review.
+**Fresh source verification (run `53191040095`):** 1,195/1,200 openFDA records verified; 5 differences (3 live API `brand_name: null` vs export generic-style brand, 1 live listing/from change for an Arnica NDC, 1 null live brand) â€” live source/listing representation differences, not fabricated data; DailyMed 1,106 record checks verified with **0 field mismatches**, 8 archived labels unavailable (10 record checks), 0 fetch failures, 1,089 raw temp XML files written/deleted. Automated source validation, not independent human pharmacy/clinical review.
 
 ## 8. Search performance, offline behavior and compatibility
 
 - **Node benchmark (48.5k records, 1,200 queries):** mean 51.75 ms, p50 55.38 ms, p95 72.59 ms, p99 77.67 ms, max 112.84 ms.
 - **Index load (Node):** 1.41 s total (JSON parse 173 ms, decode 439 ms, prepare 796 ms); heap ~325 MB, RSS ~442 MB.
 - **Browser full-corpus emulation:** first search incl. index fetch/decode/prepare: Pixel 7 Chromium 590 ms, iPhone 13 WebKit 416 ms, Desktop Chromium 372 ms. Subsequent searches local.
-- **Offline/PWA:** service worker caches shell only and never `/data/`; index is fetched online into memory and not persisted automatically; explicit “Download offline index” displays exact **20,720,169 bytes** before install, stores only text index in Cache Storage, works offline, and removal clears cache/index memory. Full-corpus offline harness **10/10 passed**; no page errors.
+- **Offline/PWA:** service worker caches shell only and never `/data/`; index is fetched online into memory and not persisted automatically; explicit â€œDownload offline indexâ€ displays exact **20,720,169 bytes** before install, stores only text index in Cache Storage, works offline, and removal clears cache/index memory. Full-corpus offline harness **10/10 passed**; no page errors.
 - **Local UI harness:** **70/70 passed** across Pixel 7 Chromium, iPhone 13 WebKit, Desktop Chromium, light/dark: branding, safeguards, metadata/offline size, exact controlled record, independent/labeler/Kansas detail+bases, copy text, Kansas-only record, ambiguous shared imprint, partial approximate, missing zero + fallback, incomplete-physical name match, schedule+physical filters, pagination, no overflow/errors/third-party requests/camera.
 - **Live GitHub Pages:** verified after merge to `main` (Section 12) across Chromium/WebKit/desktop; see `docs/ACCURACY-REPORT.md` for local evidence and screenshots in `%TEMP%\opencode\selftest\pill-poc-full\`.
 - **Physical devices:** not available. Real iPhone Safari/Home-Screen PWA, physical Android Chrome/installed PWA, VoiceOver/TalkBack and real keyboards remain required validation before production integration.
@@ -156,7 +156,7 @@ The compact dictionary-coded codec replaced verbose ~3 KB/record objects (>140 M
 
 ## 11. Repository, branch, deployment and rollback
 
-- Standalone POC repository: <https://github.com/idlerope641/cophub-pill-identifier-poc> — branch `main`. Isolated public repo; not a fork of the CopHub repo.
+- Standalone POC repository: <https://github.com/idlerope641/cophub-pill-identifier-poc> â€” branch `main`. Isolated public repo; not a fork of the CopHub repo.
 - Standalone POC URL: **<https://idlerope641.github.io/cophub-pill-identifier-poc/>** (GitHub Pages, static `site/`).
 - Existing CopHub repository (`idlerope641/KSA-Lookup`, branch `statewide-expansion`) remains at `09821d1`; no production or beta deployment/config/data changes were made.
 - Workflows: `pharma-sync.yml` (daily 09:17 UTC + manual; full-population incremental sync, validation, tests, benchmark, commit, Pages deploy on main); `bootstrap-shards.yml` (manual parallel cold bootstrap); `pages.yml` (deploy site changes on main pushes); `analyze-corpus.yml` (manual population analysis utility).
@@ -164,8 +164,10 @@ The compact dictionary-coded codec replaced verbose ~3 KB/record objects (>140 M
 
 ## 12. Live deployment verification
 
-- Final data/code merged to `main`, Pages deployed; live URL returns HTTP 200.
-- Live browser verification (Chromium/WebKit/desktop, light/dark) confirmed full dataset metadata (48,514 records), exact controlled record with independent federal/Kansas classification and bases, ambiguous shared imprint with fallback, partial approximate-only result, missing zero-result fallback, copy warning, pagination, same-origin-only requests, no page errors/horizontal overflow. Details and screenshots in final validation log.
+- Final data/code merged to `main` (merge `0bf4c47`); Pages deployment push run `53192144412` and main `pharma-sync.yml` sync+deploy run `53192307168` both succeeded. Live URL returns HTTP 200.
+- Live served artifacts: shell 22,502 B (gzip 5,986 on wire), `meta.json` 8,867 B, `search-index.json` 20,720,169 B decoded / 4,117,121 B transferred gzip, `codec.mjs` 9,215 B. Live metadata: run `53192307168`, 48,514 records, 48,339 current, 175 historical, 13,522 imprints, 18,606 unique physical appearances, `fetchComplete=true`, offline index exact size 20,720,169 B.
+- **Live browser harness: 66 / 66 checks passed** across Pixel 7 Chromium and iPhone 13 WebKit, light/dark â€” live dataset metadata, exact offline size, safeguards/no camera, exact controlled record (`nabove573`, Methylphenidate CII) with verified federal/Kansas lines, detail independent vs labeler fields + 21 CFR/K.S.A. bases + official links, copy warning, Kansas-only CV precursor record (`POLY212`, pseudoephedrine), ambiguous shared imprint (`1039`, 3 exact matches) + inconclusive fallback, partial imprint (`PROT`) approximate-only + fallback, missing `QXZ9QXZ8Z` zero results + fallback, external fallback links with no query leakage, CIV + WHITE/ROUND physical filter results, copy warning, no page errors, same-origin-only requests, and no horizontal overflow. Live first search/decode including full index: 391â€“408 ms.
+- Screenshots: `%TEMP%\opencode\selftest\pill-poc-full\live-pixel-*.png`, `live-iphone-*.png`, plus local emulation captures. Live validation log: `%TEMP%\opencode\selftest\pill-poc-full-live.txt`.
 
 ## 13. Known limitations and unresolved items
 
@@ -186,3 +188,4 @@ The compact dictionary-coded codec replaced verbose ~3 KB/record objects (>140 M
 3. **UI entry point:** add **Pill Identifier** as a Quick Tools card/screen in CopHub Lookup consistent with the supplied mockup; **do not add another bottom navigation tab**. Reuse existing shield/branding/light-dark/navigation; preserve auth, accounts, admin, invitations, calling/callbacks/notifications, existing tools, records, PWA install and local data.
 4. **Data hosting:** publish compact search-index/meta to approved CopHub static/cloud storage only after owner approval; keep cloud sync isolated with validation/rollback and no raw archives; lazy-load compact index; optional explicit offline text index via existing storage controls with exact size/removal; no automatic database/photos download.
 5. **Regression/gates:** run existing CopHub regression suite plus Pill Identifier UI/offline/search tests; deploy to isolated CopHub beta first if authorized, then explicit production approval. No production changes until all gates pass.
+
