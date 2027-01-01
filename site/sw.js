@@ -2,13 +2,14 @@
 // Caches only static shell assets. The pharmaceutical text index is NOT cached
 // automatically; it is stored only when the user explicitly downloads it via
 // the in-app Cache Storage control (see app.js).
-const CACHE = 'cophub-pill-poc-shell-v1'
+const CACHE = 'cophub-pill-poc-shell-v2'
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './search.mjs',
+  './codec.mjs',
   './manifest.webmanifest',
   './assets/cophub-emblem.svg',
   './assets/icon-192.png',

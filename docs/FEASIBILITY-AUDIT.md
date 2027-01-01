@@ -1,3 +1,5 @@
+> **Update:** The subsequent full-corpus expansion, independent federal/Kansas classification, licensing investigation and 1,200-record benchmark are documented in [`FINAL-REPORT.md`](FINAL-REPORT.md) and [`ACCURACY-REPORT.md`](ACCURACY-REPORT.md). This Phase 1 audit remains as the source/feasibility baseline.
+
 # CopHub Pill Identifier — Phase 1 Feasibility Audit
 
 Date: 2027-01-01

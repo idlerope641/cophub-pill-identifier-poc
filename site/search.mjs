@@ -106,6 +106,9 @@ export function prepareRecord(record) {
     sizeMm: record.sizeMm == null ? null : Number(record.sizeMm),
     scoreValue: record.scoreValue == null ? null : Number(record.scoreValue),
     deaSchedule: record.deaSchedule ? String(record.deaSchedule).toUpperCase() : null,
+    federalSchedule: record.federalSchedule ? String(record.federalSchedule).toUpperCase() : null,
+    kansasSchedule: record.kansasSchedule ? String(record.kansasSchedule).toUpperCase() : null,
+    scheduleValue: record.federalSchedule ? String(record.federalSchedule).toUpperCase() : record.deaSchedule ? String(record.deaSchedule).toUpperCase() : null,
     status: record.status === 'historical' || record.historical ? 'historical' : 'current',
   }
 }
@@ -127,9 +130,11 @@ function recordMatchesShape(pr, shape) {
 function recordMatchesSchedule(pr, schedule) {
   if (!schedule || schedule === 'any') return true
   const s = String(schedule).toUpperCase()
-  if (s === 'SCHEDULED') return !!pr.deaSchedule
-  if (s === 'NONE') return !pr.deaSchedule
-  return pr.deaSchedule === s
+  // Prefer the independently verified federal schedule; fall back to the labeler-reported
+  // value only when no verified match exists, and surface that distinction in the UI detail.
+  if (s === 'SCHEDULED') return !!pr.scheduleValue
+  if (s === 'NONE') return !pr.scheduleValue
+  return pr.scheduleValue === s
 }
 
 function tokenPrefixMatch(qtok, ptok) {

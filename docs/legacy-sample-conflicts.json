@@ -1,0 +1,708 @@
+{
+  "description": "Source conflicts flagged in the original 343-record representative sample (commit 135f3c2), retained as an audit baseline.",
+  "countRecords": 53,
+  "countConflicts": 55,
+  "records": [
+    {
+      "id": "ndc:0115-9927",
+      "productNdc": "0115-9927",
+      "brandName": "Dextroamphetamine Sulfate Extended-Release",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Dextroamphetamine Sulfate Extended-Release",
+          "dailyMed": "Dextroamphetamine Sulfate",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0115-9928",
+      "productNdc": "0115-9928",
+      "brandName": "Dextroamphetamine Sulfate Extended-Release",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Dextroamphetamine Sulfate Extended-Release",
+          "dailyMed": "Dextroamphetamine Sulfate",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0228-2027",
+      "productNdc": "0228-2027",
+      "brandName": "Alprazolam",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "ALPRAZOLAM .25 mg/1",
+          "dailyMed": "ALPRAZOLAM 0.25 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0406-1840",
+      "productNdc": "0406-1840",
+      "brandName": "Methylphenidate Hydrochloride Extended-Release",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Methylphenidate Hydrochloride Extended-Release",
+          "dailyMed": "Methylphenidate Hydrochloride",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0406-8962",
+      "productNdc": "0406-8962",
+      "brandName": "Dextroamphetamine Sulfate Extended-Release",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Dextroamphetamine Sulfate Extended-Release",
+          "dailyMed": "Dextroamphetamine Sulfate",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:11822-2350",
+      "productNdc": "11822-2350",
+      "brandName": "Pain Relief Acetaminophen PM Extra Strength",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Pain Relief Acetaminophen PM Extra Strength",
+          "dailyMed": "Pain Relief Acetaminophen PM",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:23155-538",
+      "productNdc": "23155-538",
+      "brandName": "Doxercalciferol",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "DOXERCALCIFEROL .5 ug/1",
+          "dailyMed": "DOXERCALCIFEROL 0.5 ug/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:24385-036",
+      "productNdc": "24385-036",
+      "brandName": "good neighbor pharmacy day time cold and flu",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "good neighbor pharmacy day time cold and flu",
+          "dailyMed": "good neighbor pharmacy day time",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:24385-485",
+      "productNdc": "24385-485",
+      "brandName": "Good Neighbor Pharmacy Antacid Regular Strength",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Good Neighbor Pharmacy Antacid Regular Strength",
+          "dailyMed": "Good Neighbor Pharmacy Antacid",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:24979-002",
+      "productNdc": "24979-002",
+      "brandName": "Dexlansoprazole delayed release",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Dexlansoprazole delayed release",
+          "dailyMed": "Dexlansoprazole",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:41163-956",
+      "productNdc": "41163-956",
+      "brandName": "Acetaminophen PM Extra Strength",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Acetaminophen PM Extra Strength",
+          "dailyMed": "Acetaminophen PM",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:50090-6664",
+      "productNdc": "50090-6664",
+      "brandName": "NITROFURANTOIN",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "NITROFURANTOIN MONOHYDRATE 75 mg/1 + NITROFURANTOIN 25 mg/1",
+          "dailyMed": "NITROFURANTOIN 25 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:50228-367",
+      "productNdc": "50228-367",
+      "brandName": "Amlodipine and Olmesartan Medoxomil",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "AMLODIPINE BESYLATE 10 mg/1 + OLMESARTAN MEDOXOMIL 20 mg/1",
+          "dailyMed": "OLMESARTAN MEDOXOMIL 20 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:50580-451",
+      "productNdc": "50580-451",
+      "brandName": "TYLENOL Extra Strength",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "TYLENOL Extra Strength",
+          "dailyMed": "TYLENOL",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:51824-099",
+      "productNdc": "51824-099",
+      "brandName": "CareALL Acetaminophen Extra Strength",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "CareALL Acetaminophen Extra Strength",
+          "dailyMed": "CareALL Acetaminophen",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:54123-914",
+      "productNdc": "54123-914",
+      "brandName": "Zubsolv",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "BUPRENORPHINE HYDROCHLORIDE 1.4 mg/1 + NALOXONE HYDROCHLORIDE .36 mg/1",
+          "dailyMed": "NALOXONE HYDROCHLORIDE 0.36 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:54123-929",
+      "productNdc": "54123-929",
+      "brandName": "Zubsolv",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "BUPRENORPHINE HYDROCHLORIDE 2.9 mg/1 + NALOXONE HYDROCHLORIDE .71 mg/1",
+          "dailyMed": "NALOXONE HYDROCHLORIDE 0.71 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:54123-957",
+      "productNdc": "54123-957",
+      "brandName": "Zubsolv",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "BUPRENORPHINE HYDROCHLORIDE 5.7 mg/1 + NALOXONE HYDROCHLORIDE 1.4 mg/1",
+          "dailyMed": "NALOXONE HYDROCHLORIDE 1.4 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:55910-692",
+      "productNdc": "55910-692",
+      "brandName": "DG health Extra Strength Antacid Wintergreen flavor",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "DG health Extra Strength Antacid Wintergreen flavor",
+          "dailyMed": "DG health Extra Strength",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:58118-0832",
+      "productNdc": "58118-0832",
+      "brandName": "Clonazepam",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "CLONAZEPAM .5 mg/1",
+          "dailyMed": "CLONAZEPAM 0.5 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:58118-0904",
+      "productNdc": "58118-0904",
+      "brandName": "Lorazepam",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "LORAZEPAM .5 mg/1",
+          "dailyMed": "LORAZEPAM 0.5 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:61269-270",
+      "productNdc": "61269-270",
+      "brandName": "SEROQUEL XR",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "SEROQUEL XR",
+          "dailyMed": "SEROQUEL",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:62559-531",
+      "productNdc": "62559-531",
+      "brandName": "Propranolol Hydrochloride ER",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Propranolol Hydrochloride ER",
+          "dailyMed": "Propranolol Hydrochloride",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:62559-532",
+      "productNdc": "62559-532",
+      "brandName": "Propranolol Hydrochloride ER",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Propranolol Hydrochloride ER",
+          "dailyMed": "Propranolol Hydrochloride",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:63941-107",
+      "productNdc": "63941-107",
+      "brandName": "Best Choice Extra Strength Berry Flavor",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Best Choice Extra Strength Berry Flavor",
+          "dailyMed": "Best Choice Extra Strength",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:67296-1485",
+      "productNdc": "67296-1485",
+      "brandName": "Diphenoxylate Hydrochloride and Atropine Sulfate",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "DIPHENOXYLATE HYDROCHLORIDE 2.5 mg/1 + ATROPINE SULFATE .025 mg/1",
+          "dailyMed": "DIPHENOXYLATE HYDROCHLORIDE 2.5 mg/1 + ATROPINE SULFATE 0.025 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:69729-836",
+      "productNdc": "69729-836",
+      "brandName": "tabcin Extra Strength",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "tabcin Extra Strength",
+          "dailyMed": "tabcin",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:70000-0516",
+      "productNdc": "70000-0516",
+      "brandName": "NightTime Cold and Flu Multi Symptom",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "NightTime Cold and Flu Multi Symptom",
+          "dailyMed": "NightTime Cold and Flu",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:71872-7033",
+      "productNdc": "71872-7033",
+      "brandName": "Nitroglycerin",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "NITROGLYCERIN .4 mg/1",
+          "dailyMed": "NITROGLYCERIN 0.4 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:78732-010",
+      "productNdc": "78732-010",
+      "brandName": "Throat Coat Sweet Orange Fennel",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Throat Coat Sweet Orange Fennel",
+          "dailyMed": "Throat Coat",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        },
+        {
+          "field": "strength",
+          "openFda": "MENTHOL, UNSPECIFIED FORM 5 mg/4.2g",
+          "dailyMed": "MENTHOL, UNSPECIFIED FORM 5 mg/4.2",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:78732-100",
+      "productNdc": "78732-100",
+      "brandName": "Throat Coat Lemon Ginger Echinacea",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Throat Coat Lemon Ginger Echinacea",
+          "dailyMed": "Throat Coat",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        },
+        {
+          "field": "strength",
+          "openFda": "PECTIN 5 mg/4.2g",
+          "dailyMed": "PECTIN 5 mg/4.2",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:83324-195",
+      "productNdc": "83324-195",
+      "brandName": "Quality Choice Mucus Relief DM DM",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Quality Choice Mucus Relief DM DM",
+          "dailyMed": "Quality Choice Mucus Relief DM",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:84126-320",
+      "productNdc": "84126-320",
+      "brandName": "Vicks Vapo Breathers",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Vicks Vapo Breathers",
+          "dailyMed": "Vicks",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:85816-1004",
+      "productNdc": "85816-1004",
+      "brandName": "BM Ferr Phos",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "FERROSOFERRIC PHOSPHATE 6 [hp_X]/60mg",
+          "dailyMed": "FERROSOFERRIC PHOSPHATE 6 [hp_X]/60",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:85816-1005",
+      "productNdc": "85816-1005",
+      "brandName": "BM Kali Mur",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "POTASSIUM CHLORIDE 6 [hp_X]/60mg",
+          "dailyMed": "POTASSIUM CHLORIDE 6 [hp_X]/60",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:85828-404",
+      "productNdc": "85828-404",
+      "brandName": "Laxative Enteric Coated",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Laxative Enteric Coated",
+          "dailyMed": "Laxative",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0078-0430",
+      "productNdc": "0078-0430",
+      "brandName": "Focalin XR",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Focalin XR",
+          "dailyMed": "Focalin",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0078-0431",
+      "productNdc": "0078-0431",
+      "brandName": "Focalin XR",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Focalin XR",
+          "dailyMed": "Focalin",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0078-0432",
+      "productNdc": "0078-0432",
+      "brandName": "Focalin XR",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Focalin XR",
+          "dailyMed": "Focalin",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0078-0433",
+      "productNdc": "0078-0433",
+      "brandName": "Focalin XR",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Focalin XR",
+          "dailyMed": "Focalin",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0078-0434",
+      "productNdc": "0078-0434",
+      "brandName": "Focalin XR",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Focalin XR",
+          "dailyMed": "Focalin",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0078-0493",
+      "productNdc": "0078-0493",
+      "brandName": "Focalin XR",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Focalin XR",
+          "dailyMed": "Focalin",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0078-0608",
+      "productNdc": "0078-0608",
+      "brandName": "Focalin XR",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Focalin XR",
+          "dailyMed": "Focalin",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0078-0609",
+      "productNdc": "0078-0609",
+      "brandName": "Focalin XR",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Focalin XR",
+          "dailyMed": "Focalin",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:0310-0282",
+      "productNdc": "0310-0282",
+      "brandName": "SEROQUEL XR",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "SEROQUEL XR",
+          "dailyMed": "SEROQUEL",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:58657-403",
+      "productNdc": "58657-403",
+      "brandName": "ESTRATEST H.S.",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "ESTROGENS, ESTERIFIED .625 mg/1 + METHYLTESTOSTERONE 1.25 mg/1",
+          "dailyMed": "ESTROGENS, ESTERIFIED 0.625 mg/1 + METHYLTESTOSTERONE 1.25 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:58657-416",
+      "productNdc": "58657-416",
+      "brandName": "Estratest HS",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "METHYLTESTOSTERONE 1.25 mg/1 + ESTROGENS, ESTERIFIED .625 mg/1",
+          "dailyMed": "METHYLTESTOSTERONE 1.25 mg/1 + ESTROGENS, ESTERIFIED 0.625 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:58657-418",
+      "productNdc": "58657-418",
+      "brandName": "ESTERIFIED ESTROGENS AND METHYLTESTOSTERONE HALF STRENGTH",
+      "conflicts": [
+        {
+          "field": "strength",
+          "openFda": "ESTROGENS, ESTERIFIED .625 mg/1 + METHYLTESTOSTERONE 1.25 mg/1",
+          "dailyMed": "ESTROGENS, ESTERIFIED 0.625 mg/1 + METHYLTESTOSTERONE 1.25 mg/1",
+          "note": "Strength/ingredient formatting differs between sources; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:59726-494",
+      "productNdc": "59726-494",
+      "brandName": "Pain Relief Extra Strength",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Pain Relief Extra Strength",
+          "dailyMed": "Pain Relief",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:59726-773",
+      "productNdc": "59726-773",
+      "brandName": "Gas Relief Ultra Strength",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Gas Relief Ultra Strength",
+          "dailyMed": "Gas Relief",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:63868-210",
+      "productNdc": "63868-210",
+      "brandName": "Acetaminophen PM Extra Strength",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Acetaminophen PM Extra Strength",
+          "dailyMed": "Acetaminophen PM",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:68016-587",
+      "productNdc": "68016-587",
+      "brandName": "Stool Softener Extra Strength",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Stool Softener Extra Strength",
+          "dailyMed": "Stool Softener",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    },
+    {
+      "id": "ndc:68016-674",
+      "productNdc": "68016-674",
+      "brandName": "Mucus Relief DM Maximum Strength",
+      "conflicts": [
+        {
+          "field": "brandName",
+          "openFda": "Mucus Relief DM Maximum Strength",
+          "dailyMed": "Mucus Relief DM",
+          "note": "OpenFDA NDC and DailyMed SPL brand names differ; both retained."
+        }
+      ]
+    }
+  ]
+}

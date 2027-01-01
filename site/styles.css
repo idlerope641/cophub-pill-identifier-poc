@@ -364,3 +364,9 @@ html[data-theme="dark"] .toast { background: #243349; }
   .form-actions .secondary-btn { flex: 0 0 150px; min-height: 48px; }
   .result-list { gap: 12px; }
 }
+
+.fallback-card { align-items: flex-start; }
+.fallback-links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 7px; }
+.fallback-links a { color: var(--accent); font-weight: 650; text-decoration: none; }
+.fallback-links a:hover { text-decoration: underline; }
+.variance-box { border-color: var(--accent-border); background: var(--accent-bg); color: var(--text); }

@@ -1,3 +1,5 @@
+> **Superseded by the comprehensive full-corpus report:** see [`FINAL-REPORT.md`](FINAL-REPORT.md), [`ACCURACY-REPORT.md`](ACCURACY-REPORT.md), and [`CONFLICT-RESOLUTION.md`](CONFLICT-RESOLUTION.md). This document preserves the initial representative-sample POC report for history.
+
 # CopHub Pill Identifier — Final Feasibility & Standalone POC Report
 
 Date: 2027-01-01

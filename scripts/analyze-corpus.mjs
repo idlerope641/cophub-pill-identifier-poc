@@ -28,7 +28,7 @@ async function main() {
   const all = []
   for (const f of files) {
     const j = JSON.parse(await fs.readFile(f, 'utf8'))
-    all.push(...(j.results ?? []))
+    for (const r of j.results ?? []) all.push(r)
   }
   const forms = {}
   const types = {}
