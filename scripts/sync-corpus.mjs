@@ -40,6 +40,9 @@ const CONCURRENCY = Math.max(1, Math.min(12, Number(process.env.PILL_CONCURRENCY
 const REFRESH_DAYS = Math.max(1, Number(process.env.PILL_REFRESH_DAYS || 30))
 const MAX_ATTEMPTS = Number(process.env.PILL_MAX_ATTEMPTS || 5)
 const CHECKPOINT_EVERY = Math.max(25, Number(process.env.PILL_CHECKPOINT_EVERY || 200))
+const FETCH_ONLY = process.env.PILL_FETCH_ONLY === '1'
+const SHARD_INDEX = process.env.PILL_SHARD_INDEX != null && process.env.PILL_SHARD_INDEX !== '' ? Number(process.env.PILL_SHARD_INDEX) : null
+const SHARD_COUNT = Math.max(1, Number(process.env.PILL_SHARD_COUNT || 1))
 const HTTP_TIMEOUT_MS = Number(process.env.PILL_HTTP_TIMEOUT_MS || 30000)
 const RAW_TMP = path.join(os.tmpdir(), `cophub-pill-corpus-raw-${process.pid}`)
 const OPENFDA_BASE = 'https://api.fda.gov/drug/ndc.json'
@@ -185,7 +188,7 @@ function summarizeLabel(parsed) {
   }
 }
 
-async function fetchSplBatch(cache, dueSetIds) {
+async function fetchSplBatch(cache, dueSetIds, { autocommit = true } = {}) {
   const list = dueSetIds.slice(0, MAX_FETCH > 0 ? MAX_FETCH : dueSetIds.length)
   let cursor = 0
   let completed = 0
@@ -229,7 +232,7 @@ async function fetchSplBatch(cache, dueSetIds) {
       completed++
       if (completed % CHECKPOINT_EVERY === 0) {
         await saveCache(cache)
-        if (completed % commitEvery === 0) await commitCheckpoint(cache)
+        if (autocommit && completed % commitEvery === 0) await commitCheckpoint(cache)
         const elapsed = (Date.now() - start) / 1000
         const mb = (stats.dailyMedBytes - totalBytesStart) / 1048576
         log(`DailyMed progress ${completed}/${list.length} (${((completed / list.length) * 100).toFixed(1)}%) · ${mb.toFixed(1)} MB · ${(completed / Math.max(0.1, elapsed)).toFixed(1)} labels/s · failures ${stats.setidsFailed} · RSS ${(process.memoryUsage().rss / 1048576).toFixed(0)} MB`)
@@ -626,24 +629,44 @@ async function main() {
   const previous = await loadPrevious()
   const ndc = await loadOpenFdaExport()
   const { selected, setids, population } = selectPopulation(ndc.records)
+  const rawRecordCount = ndc.records.length
   // Release the raw openFDA array (139k verbose records) before the heavy SPL parsing phase.
   ndc.records.length = 0
   population.exportDate = ndc.exportDate
-  log(`openFDA export ${ndc.exportDate}: ${ndc.records.length} records -> ${population.uniqueEligibleProductNdcs} unique eligible oral solid product NDCs, ${population.uniqueRequiredSplSetIds} SPL SET IDs, ${population.duplicateProductNdcListingsDeduped} duplicate NDC listings deduped`)
+  log(`openFDA export ${ndc.exportDate}: ${rawRecordCount} records -> ${population.uniqueEligibleProductNdcs} unique eligible oral solid product NDCs, ${population.uniqueRequiredSplSetIds} SPL SET IDs, ${population.duplicateProductNdcListingsDeduped} duplicate NDC listings deduped`)
 
   const nowMs = Date.now()
   const staleBeforeMs = nowMs - REFRESH_DAYS * 86400000
   const required = [...setids]
   const hash = (s) => crypto.createHash('sha256').update(`cophub-full-corpus-v1:${s}`).digest('hex')
-  const dueSetIds = required.filter((sid) => entryDue(cache.labels[sid], nowMs, staleBeforeMs)).sort((a, b) => hash(a).localeCompare(hash(b)))
+  let dueSetIds = required.filter((sid) => entryDue(cache.labels[sid], nowMs, staleBeforeMs)).sort((a, b) => hash(a).localeCompare(hash(b)))
   const missingSetIds = required.filter((sid) => !cacheEntryUsable(cache.labels[sid]))
   const staleSetIds = required.filter((sid) => cacheEntryUsable(cache.labels[sid]) && (cache.labels[sid].fetchedAt ?? 0) < staleBeforeMs)
+  if (SHARD_INDEX != null) {
+    dueSetIds = dueSetIds.filter((sid) => parseInt(hash(sid).slice(0, 8), 16) % SHARD_COUNT === SHARD_INDEX)
+    log(`shard ${SHARD_INDEX + 1}/${SHARD_COUNT}: ${dueSetIds.length} due labels (cache already has ${Object.keys(cache.labels).length} labels)`)
+    if (dueSetIds.length) await fetchSplBatch(cache, dueSetIds, { autocommit: false })
+    else await saveCache(cache)
+    cache.updatedAt = new Date().toISOString()
+    const shardFile = path.join(STATE, `shard-${SHARD_INDEX}.json.gz`)
+    await writeAtomic(shardFile, zlib.gzipSync(Buffer.from(JSON.stringify(cache)), { level: 6 }))
+    log(`shard ${SHARD_INDEX + 1}/${SHARD_COUNT} complete: ${stats.setidsSucceeded} ok, ${stats.setidsFailed} failed; wrote ${shardFile}`)
+    return
+  }
   log(`SPL cache: ${Object.keys(cache.labels).length} entries total, ${required.length - dueSetIds.length} up to date; due=${dueSetIds.length} (missing=${missingSetIds.length}, stale refresh or retry=${Math.max(0, dueSetIds.length - missingSetIds.length)})`)
   if (dueSetIds.length) await fetchSplBatch(cache, dueSetIds)
   else await saveCache(cache)
 
-  // Recompute cache completeness after this batch.
-  const missingAfter = required.filter((sid) => !cacheEntryUsable(cache.labels[sid]))
+  // Recompute completeness after this batch: labels are pending only if never attempted or
+  // currently due for retry/stale refresh; recent archived-label failures are counted as
+  // unavailable with backoff rather than blocking a complete snapshot forever.
+  const nowAfter = Date.now()
+  const neverAttemptedAfter = required.filter((sid) => !cache.labels[sid])
+  const failedAfter = required.filter((sid) => cache.labels[sid] && !cacheEntryUsable(cache.labels[sid]))
+  const retryDueAfter = failedAfter.filter((sid) => retryDue(cache.labels[sid], nowAfter))
+  const pendingLabelsAfter = neverAttemptedAfter.length + retryDueAfter.length
+  const fetchComplete = pendingLabelsAfter === 0
+  const refreshBacklogAfter = required.filter((sid) => cacheEntryUsable(cache.labels[sid]) && (cache.labels[sid].fetchedAt ?? 0) < staleBeforeMs).length
   const fetchedThisRun = stats.setidsSucceeded
   const missingBefore = missingSetIds.length
 
@@ -861,10 +884,13 @@ async function main() {
       setidsSucceeded: stats.setidsSucceeded,
       setidsFailed: stats.setidsFailed,
       setidsMissingBefore: missingBefore,
-      setidsMissingAfter: missingAfter.length,
-      refreshBacklogAfter: required.filter((sid) => cacheEntryUsable(cache.labels[sid]) && (cache.labels[sid].fetchedAt ?? 0) < staleBeforeMs).length,
-      fetchComplete: missingAfter.length === 0,
-      pendingLabelSetIds: missingAfter.length,
+      setidsMissingAfter: pendingLabelsAfter,
+      setidsNeverAttemptedAfter: neverAttemptedAfter.length,
+      setidsUnavailableAfter: failedAfter.length,
+      setidsRetryDueAfter: retryDueAfter.length,
+      refreshBacklogAfter,
+      fetchComplete,
+      pendingLabelSetIds: pendingLabelsAfter,
       rawFilesWritten: stats.rawFilesWritten,
       rawFilesDeleted: stats.rawFilesDeleted,
       rawArchivePersisted: false,
