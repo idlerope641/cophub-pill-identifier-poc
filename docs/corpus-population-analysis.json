@@ -1,0 +1,181 @@
+{
+  "generatedAt": "2027-01-01T18:57:48.850Z",
+  "population": {
+    "exportDate": "2027-01-01",
+    "totalOpenFdaNdcRecords": 139148,
+    "humanPrescriptionAndOtcRecords": 114943,
+    "finishedHumanOralSolidListings": 48641,
+    "duplicateProductNdcListingsDeduped": 128,
+    "uniqueEligibleProductNdcs": 48513,
+    "eligibleWithSplSetId": 48143,
+    "eligibleWithoutSplSetId": 370,
+    "uniqueRequiredSplSetIds": 33677,
+    "currentListingsNoEndDate": 47092,
+    "listingsWithFutureEndDate": 1247,
+    "historicalEndedListings": 174,
+    "splCacheLabelsUsable": 2598,
+    "splCacheLabelFetchFailures": 2,
+    "splProductMatched": 3638,
+    "splProductUnmatched": 0,
+    "labelsUnavailableOrFailed": 44505,
+    "recordsWithoutSplSetId": 370,
+    "retainedPreviousCurrentAsHistorical": 1
+  },
+  "counts": {
+    "totalRecords": 48514,
+    "currentRecords": 48339,
+    "historicalRecords": 175,
+    "searchablePillRecords": 3639,
+    "uniqueImprints": 2624,
+    "uniquePhysicalAppearances": 3016,
+    "uniqueNDCProducts": 2624,
+    "duplicateNdcs": 0,
+    "recordsWithConflicts": 3,
+    "totalConflicts": 3,
+    "recordsWithResolvedVariances": 228,
+    "resolvedSourceVariances": 230,
+    "unresolvedConflictsByField": {
+      "strength": 3
+    },
+    "resolvedSourceVariancesByField": {
+      "brandName": 142,
+      "strength": 88
+    },
+    "openFdaBuckets": {
+      "rx": 34354,
+      "otc": 9733,
+      "controlled": 4253,
+      "historical": 174
+    },
+    "federalLabelerAgreement": {
+      "both_not_listed": 44239,
+      "agree": 4205,
+      "labeler_reported_unmatched": 49,
+      "labeler_missing": 9,
+      "conflict": 11,
+      "undefined": 1
+    },
+    "flags": {
+      "missing_imprint": 44931,
+      "missing_color": 44875,
+      "missing_shape": 44875,
+      "missing_size": 44875,
+      "missing_physical_characteristics": 44875,
+      "no_dailymed_physical_characteristics": 89378,
+      "dailymed_label_unavailable": 44505,
+      "labeler_schedule_unmatched": 49,
+      "controlled_schedule_conflict": 11,
+      "conflicting_sources": 3,
+      "historical_record": 174
+    }
+  },
+  "coverage": {
+    "imprint": {
+      "count": 3583,
+      "pct": 7.4
+    },
+    "color": {
+      "count": 3639,
+      "pct": 7.5
+    },
+    "shape": {
+      "count": 3639,
+      "pct": 7.5
+    },
+    "size": {
+      "count": 3639,
+      "pct": 7.5
+    },
+    "strength": {
+      "count": 48514,
+      "pct": 100
+    },
+    "scoring": {
+      "count": 3629,
+      "pct": 7.5
+    },
+    "photoMetadata": {
+      "count": 3639,
+      "pct": 7.5
+    },
+    "rxcui": {
+      "count": 47214,
+      "pct": 97.3
+    },
+    "deaSchedule": {
+      "count": 4265,
+      "pct": 8.8
+    },
+    "kansasSchedule": {
+      "count": 4519,
+      "pct": 9.3
+    },
+    "officialSourceLink": {
+      "count": 48514,
+      "pct": 100
+    },
+    "federalScheduleVerified": {
+      "count": 4225,
+      "pct": 8.7
+    },
+    "kansasScheduleVerified": {
+      "count": 4519,
+      "pct": 9.3
+    },
+    "labelMediaRefs": {
+      "count": 3639,
+      "pct": 7.5
+    },
+    "verifiedPhotographsRedistributed": {
+      "count": 0,
+      "pct": 0
+    }
+  },
+  "cloud": {
+    "provider": "GitHub Actions (ubuntu-latest, public-repository free minutes)",
+    "runId": "53184188285",
+    "runUrl": "https://github.com/idlerope641/cophub-pill-identifier-poc/actions/runs/53184188285",
+    "commit": "3caa3e8cd573107ec732f8271544416b3fe1f272",
+    "durationMs": 14723,
+    "fetchLimit": 300,
+    "concurrency": 8,
+    "refreshDays": 30,
+    "apiRequests": 302,
+    "openFdaRequests": 2,
+    "openFdaDownloadBytes": 28243976,
+    "openFdaExportRecords": 139148,
+    "dailyMedRequests": 300,
+    "dailyMedBytes": 43764226,
+    "setidsAttempted": 300,
+    "setidsSucceeded": 300,
+    "setidsFailed": 0,
+    "setidsMissingBefore": 31381,
+    "setidsMissingAfter": 31081,
+    "refreshBacklogAfter": 0,
+    "fetchComplete": false,
+    "pendingLabelSetIds": 31081,
+    "rawFilesWritten": 300,
+    "rawFilesDeleted": 300,
+    "rawArchivePersisted": false,
+    "rawStorage": "runner temp directory; openFDA zip deleted after extraction; SPL XML deleted immediately after parse",
+    "failures": [],
+    "peakRssBytes": 1094705152,
+    "cacheBytes": 289329
+  },
+  "sizes": {
+    "currentBytes": 13410716,
+    "historicalBytes": 59093,
+    "searchIndexBytes": 13457239,
+    "searchIndexGzipBytes": 2707408,
+    "currentGzipBytes": 2696583,
+    "historicalGzipBytes": 16325,
+    "totalBytes": 26927048,
+    "totalGzipBytes": 5420316,
+    "dictionaryEntries": 24370
+  },
+  "controlledSources": {
+    "issueDate": "2026-12-28",
+    "federalTermCount": 481,
+    "kansasTermCount": 386
+  }
+}

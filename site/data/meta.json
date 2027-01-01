@@ -1,119 +1,270 @@
 {
-  "schema": 1,
-  "generatedAt": "2027-01-01T18:33:46.776Z",
+  "schema": 2,
+  "generatedAt": "2027-01-01T18:57:48.850Z",
   "syncDate": "2027-01-01",
-  "sampleSalt": "cophub-pill-poc-v1",
-  "productsRequested": 343,
-  "labelsRequested": 300,
-  "labelsSucceeded": 295,
-  "labelsFailed": 5,
+  "mode": "full-corpus-incremental",
+  "productsRequested": 48514,
+  "labelsRequested": 33677,
+  "labelsSucceeded": 2596,
+  "labelsFailed": 2,
+  "labelsFetchedThisRun": 300,
   "counts": {
-    "totalRecords": 343,
-    "currentRecords": 264,
-    "historicalRecords": 79,
-    "searchablePillRecords": 330,
-    "uniqueImprints": 304,
+    "totalRecords": 48514,
+    "currentRecords": 48339,
+    "historicalRecords": 175,
+    "searchablePillRecords": 3639,
+    "uniqueImprints": 2624,
+    "uniquePhysicalAppearances": 3016,
+    "uniqueNDCProducts": 2624,
     "duplicateNdcs": 0,
-    "recordsWithConflicts": 53,
-    "totalConflicts": 55,
+    "recordsWithConflicts": 3,
+    "totalConflicts": 3,
+    "recordsWithResolvedVariances": 228,
+    "resolvedSourceVariances": 230,
+    "unresolvedConflictsByField": {
+      "strength": 3
+    },
+    "resolvedSourceVariancesByField": {
+      "brandName": 142,
+      "strength": 88
+    },
     "openFdaBuckets": {
-      "rx": 97,
-      "otc": 90,
-      "controlled": 78,
-      "historical": 78
+      "rx": 34354,
+      "otc": 9733,
+      "controlled": 4253,
+      "historical": 174
+    },
+    "federalLabelerAgreement": {
+      "both_not_listed": 44239,
+      "agree": 4205,
+      "labeler_reported_unmatched": 49,
+      "labeler_missing": 9,
+      "conflict": 11,
+      "undefined": 1
+    },
+    "flags": {
+      "missing_imprint": 44931,
+      "missing_color": 44875,
+      "missing_shape": 44875,
+      "missing_size": 44875,
+      "missing_physical_characteristics": 44875,
+      "no_dailymed_physical_characteristics": 89378,
+      "dailymed_label_unavailable": 44505,
+      "labeler_schedule_unmatched": 49,
+      "controlled_schedule_conflict": 11,
+      "conflicting_sources": 3,
+      "historical_record": 174
     }
   },
   "coverage": {
     "imprint": {
-      "count": 321,
-      "pct": 93.6
+      "count": 3583,
+      "pct": 7.4
     },
     "color": {
-      "count": 330,
-      "pct": 96.2
+      "count": 3639,
+      "pct": 7.5
     },
     "shape": {
-      "count": 330,
-      "pct": 96.2
+      "count": 3639,
+      "pct": 7.5
     },
     "size": {
-      "count": 330,
-      "pct": 96.2
+      "count": 3639,
+      "pct": 7.5
     },
     "strength": {
-      "count": 343,
+      "count": 48514,
       "pct": 100
     },
     "scoring": {
-      "count": 329,
-      "pct": 95.9
+      "count": 3629,
+      "pct": 7.5
     },
     "photoMetadata": {
-      "count": 330,
-      "pct": 96.2
+      "count": 3639,
+      "pct": 7.5
     },
     "rxcui": {
-      "count": 326,
-      "pct": 95
+      "count": 47214,
+      "pct": 97.3
     },
     "deaSchedule": {
-      "count": 106,
-      "pct": 30.9
+      "count": 4265,
+      "pct": 8.8
     },
     "kansasSchedule": {
-      "count": 0,
-      "pct": 0
+      "count": 4519,
+      "pct": 9.3
     },
     "officialSourceLink": {
-      "count": 343,
+      "count": 48514,
       "pct": 100
+    },
+    "federalScheduleVerified": {
+      "count": 4225,
+      "pct": 8.7
+    },
+    "kansasScheduleVerified": {
+      "count": 4519,
+      "pct": 9.3
+    },
+    "labelMediaRefs": {
+      "count": 3639,
+      "pct": 7.5
+    },
+    "verifiedPhotographsRedistributed": {
+      "count": 0,
+      "pct": 0
     }
   },
+  "population": {
+    "exportDate": "2027-01-01",
+    "totalOpenFdaNdcRecords": 139148,
+    "humanPrescriptionAndOtcRecords": 114943,
+    "finishedHumanOralSolidListings": 48641,
+    "duplicateProductNdcListingsDeduped": 128,
+    "uniqueEligibleProductNdcs": 48513,
+    "eligibleWithSplSetId": 48143,
+    "eligibleWithoutSplSetId": 370,
+    "uniqueRequiredSplSetIds": 33677,
+    "currentListingsNoEndDate": 47092,
+    "listingsWithFutureEndDate": 1247,
+    "historicalEndedListings": 174,
+    "splCacheLabelsUsable": 2598,
+    "splCacheLabelFetchFailures": 2,
+    "splProductMatched": 3638,
+    "splProductUnmatched": 0,
+    "labelsUnavailableOrFailed": 44505,
+    "recordsWithoutSplSetId": 370,
+    "retainedPreviousCurrentAsHistorical": 1
+  },
   "cloud": {
-    "provider": "GitHub Actions (ubuntu-latest, free public-repository minutes)",
-    "runId": "53181236808",
-    "runUrl": "https://github.com/idlerope641/cophub-pill-identifier-poc/actions/runs/53181236808",
-    "commit": "09f81492991e73b7fe2dfab206fc8897a5e4f3da",
-    "durationMs": 5869,
-    "apiRequests": 310,
-    "openFdaQueries": 10,
-    "openFdaBytes": 939344,
+    "provider": "GitHub Actions (ubuntu-latest, public-repository free minutes)",
+    "runId": "53184188285",
+    "runUrl": "https://github.com/idlerope641/cophub-pill-identifier-poc/actions/runs/53184188285",
+    "commit": "3caa3e8cd573107ec732f8271544416b3fe1f272",
+    "durationMs": 14723,
+    "fetchLimit": 300,
+    "concurrency": 8,
+    "refreshDays": 30,
+    "apiRequests": 302,
+    "openFdaRequests": 2,
+    "openFdaDownloadBytes": 28243976,
+    "openFdaExportRecords": 139148,
     "dailyMedRequests": 300,
-    "dailyMedBytes": 43189954,
-    "setidsRequested": 300,
-    "setidsSucceeded": 295,
-    "setidsFailed": 5,
-    "rawFilesWritten": 295,
-    "rawFilesDeleted": 295,
+    "dailyMedBytes": 43764226,
+    "setidsAttempted": 300,
+    "setidsSucceeded": 300,
+    "setidsFailed": 0,
+    "setidsMissingBefore": 31381,
+    "setidsMissingAfter": 31081,
+    "refreshBacklogAfter": 0,
+    "fetchComplete": false,
+    "pendingLabelSetIds": 31081,
+    "rawFilesWritten": 300,
+    "rawFilesDeleted": 300,
     "rawArchivePersisted": false,
-    "rawStorage": "runner temp directory, deleted immediately after parsing",
-    "failures": [
-      "DailyMed 60185c88-ecfd-46f9-adb9-b97c6b00a553: 404 archived/unavailable",
-      "DailyMed 1931e73f-918c-4d69-9543-de9643513d05: 404 archived/unavailable",
-      "DailyMed 52a46269-2262-4052-a3ff-5455523f591f: 404 archived/unavailable",
-      "DailyMed 6b7c18ef-3a85-4ae3-9135-7ac30a0dde08: 404 archived/unavailable",
-      "DailyMed fdaed1c2-dd0a-4bf3-975a-86fe3e7f0c97: 404 archived/unavailable"
-    ],
-    "peakRssBytes": 312250368
+    "rawStorage": "runner temp directory; openFDA zip deleted after extraction; SPL XML deleted immediately after parse",
+    "failures": [],
+    "peakRssBytes": 1094705152,
+    "cacheBytes": 289329
+  },
+  "controlledSources": {
+    "issueDate": "2026-12-28",
+    "ecfrUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-28/title-21.xml?part=1308",
+    "fetchedAt": "2027-01-01T18:57:59.283Z",
+    "federalSections": {
+      "CI": {
+        "section": "1308.11",
+        "extractedTerms": 260
+      },
+      "CII": {
+        "section": "1308.12",
+        "extractedTerms": 69
+      },
+      "CIII": {
+        "section": "1308.13",
+        "extractedTerms": 64
+      },
+      "CIV": {
+        "section": "1308.14",
+        "extractedTerms": 86
+      },
+      "CV": {
+        "section": "1308.15",
+        "extractedTerms": 36
+      }
+    },
+    "kansasSections": {
+      "CI": {
+        "citation": "K.S.A. 65-4105",
+        "extractedTerms": 148
+      },
+      "CII": {
+        "citation": "K.S.A. 65-4107",
+        "extractedTerms": 90
+      },
+      "CIII": {
+        "citation": "K.S.A. 65-4109",
+        "extractedTerms": 94
+      },
+      "CIV": {
+        "citation": "K.S.A. 65-4111",
+        "extractedTerms": 105
+      },
+      "CV": {
+        "citation": "K.S.A. 65-4113",
+        "extractedTerms": 30
+      }
+    },
+    "kansasUrls": {
+      "0005": {
+        "citation": "K.S.A. 65-4105",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch65/065_041_0005.html"
+      },
+      "0007": {
+        "citation": "K.S.A. 65-4107",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch65/065_041_0007.html"
+      },
+      "0009": {
+        "citation": "K.S.A. 65-4109",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch65/065_041_0009.html"
+      },
+      "0011": {
+        "citation": "K.S.A. 65-4111",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch65/065_041_0011.html"
+      },
+      "0013": {
+        "citation": "K.S.A. 65-4113",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch65/065_041_0013.html"
+      }
+    },
+    "federalTermCount": 481,
+    "kansasTermCount": 386
   },
   "expenses": {
     "estimatedMonthlyUsd": 0,
-    "notes": "No paid APIs, subscriptions, ads, AI tokens or new infrastructure. openFDA/NLM APIs are free public services; GitHub Actions public-repo minutes and GitHub Pages are used within free allowances. No Cloudflare/Supabase secrets or paid plans are used by this POC."
+    "notes": "No paid APIs, subscriptions, ads, AI tokens or new infrastructure. openFDA/NLM APIs and official eCFR/Kansas statute sites are free public services; GitHub Actions public-repo minutes and GitHub Pages are within free allowances. Only compact normalized JSON is committed; raw archives are never committed or stored on personal devices by this pipeline."
   },
   "limitations": [
-    "Representative targeted sample, not the complete national NDC/DailyMed corpus.",
-    "Reference photographs are not redistributed until licensing is confirmed; label-level media metadata coverage is reported.",
-    "Federal DEA schedule is taken from the FDA NDC listing where provided and has not been independently verified against 21 CFR 1308 for every record; Kansas classification is not independently verified.",
-    "Imprint text is split into semicolon-delimited parts; SPL does not always identify which side of the pill each part appears on.",
-    "Historical retention is based on the POC sample and discontinued listings; this is not a complete historical Pillbox archive.",
-    "Source data can contain labeler errors; conflicts between openFDA and DailyMed are flagged and retained rather than silently resolved."
+    "This is the eligible current openFDA NDC finished human oral solid-dose population plus ended listings present in that export. openFDA NDC removes many older discontinued listings, so it is not a complete historical Pillbox archive; prior published records are retained separately as historical.",
+    "Reference photographs and manufacturer logos are not redistributed because redistribution rights are unresolved; only label-level media metadata coverage and official source links are provided.",
+    "Independent federal (21 CFR Part 1308) and Kansas (K.S.A. 65-4101 et seq.) classification is an automated name/rule match, not legal advice. Conditional combination rules are applied for common limited-quantity narcotic combinations; labeler-reported openFDA schedules are retained separately and discrepancies are flagged.",
+    "SPL imprint text is semicolon-delimited and may not identify which part appears on each side of the pill; side assignment is not fabricated.",
+    "The source data can contain labeler errors. Naming/formatting variances are resolved only with explicit rules; unresolved conflicts are retained and flagged.",
+    "This is a reference tool, not a forensic identification system; visual appearance cannot confirm chemical composition."
   ],
-  "attribution": "This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product. FDA openFDA NDC data is public domain under CC0 (excluding GMDN content).",
+  "attribution": "This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product. FDA openFDA NDC data is public domain under CC0 (excluding GMDN content). Federal schedule sources: 21 CFR Part 1308 (eCFR). Kansas schedule sources: Kansas Office of Revisor of Statutes, K.S.A. 65-4105 through 65-4113.",
   "sizes": {
-    "currentBytes": 927297,
-    "historicalBytes": 268842,
-    "searchIndexBytes": 1003196,
-    "searchIndexGzipBytes": 87029,
-    "totalBytes": 2199335
+    "currentBytes": 13410716,
+    "historicalBytes": 59093,
+    "searchIndexBytes": 13457239,
+    "searchIndexGzipBytes": 2707408,
+    "currentGzipBytes": 2696583,
+    "historicalGzipBytes": 16325,
+    "totalBytes": 26927048,
+    "totalGzipBytes": 5420316,
+    "dictionaryEntries": 24370
   }
 }

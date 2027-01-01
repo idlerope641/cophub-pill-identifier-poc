@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2027-01-01T18:57:48.850Z",
+  "federal": {
+    "issueDate": "2026-12-28",
+    "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-28/title-21.xml?part=1308",
+    "sections": {
+      "CI": {
+        "section": "1308.11",
+        "extractedTerms": 260
+      },
+      "CII": {
+        "section": "1308.12",
+        "extractedTerms": 69
+      },
+      "CIII": {
+        "section": "1308.13",
+        "extractedTerms": 64
+      },
+      "CIV": {
+        "section": "1308.14",
+        "extractedTerms": 86
+      },
+      "CV": {
+        "section": "1308.15",
+        "extractedTerms": 36
+      }
+    },
+    "termCount": 481
+  },
+  "kansas": {
+    "urls": {
+      "0005": {
+        "citation": "K.S.A. 65-4105",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch65/065_041_0005.html"
+      },
+      "0007": {
+        "citation": "K.S.A. 65-4107",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch65/065_041_0007.html"
+      },
+      "0009": {
+        "citation": "K.S.A. 65-4109",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch65/065_041_0009.html"
+      },
+      "0011": {
+        "citation": "K.S.A. 65-4111",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch65/065_041_0011.html"
+      },
+      "0013": {
+        "citation": "K.S.A. 65-4113",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch65/065_041_0013.html"
+      }
+    },
+    "sections": {
+      "CI": {
+        "citation": "K.S.A. 65-4105",
+        "extractedTerms": 148
+      },
+      "CII": {
+        "citation": "K.S.A. 65-4107",
+        "extractedTerms": 90
+      },
+      "CIII": {
+        "citation": "K.S.A. 65-4109",
+        "extractedTerms": 94
+      },
+      "CIV": {
+        "citation": "K.S.A. 65-4111",
+        "extractedTerms": 105
+      },
+      "CV": {
+        "citation": "K.S.A. 65-4113",
+        "extractedTerms": 30
+      }
+    },
+    "termCount": 386
+  },
+  "note": "Official source checksums and extracted normalized terms are used for independent matching. This is an automated regulatory source check, not legal advice.",
+  "sourceChecksums": {
+    "ecfrPart1308Sha256": "9c9d26c52cdcdbcdc954c0d74a9e9f57c0915b53f3cb7e9bd210b383cf9e8bf3",
+    "kansasPages": {
+      "0005": "135658790c019f3c879bbc0db26d01cd233ce789625a6fb81c4da812d9a379b1",
+      "0007": "3380ca53daecee9fbeb99b1e5eb626ec5bb1c860f4cd38ec291f26b099db0990",
+      "0009": "aada855f3fe8a719bce7b7885193c835d3de2b77435c8bcfe11aae5e3929d865",
+      "0011": "6f0286470d5c663668e3257effa7f7606c54eaf837f7ce9768251db59f3d215b",
+      "0013": "f524fb07a5016e3c973d29e199f2cfdf010852bbd52ca6c0c246dcc289a2226f"
+    }
+  }
+}
