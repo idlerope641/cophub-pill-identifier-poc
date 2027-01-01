@@ -1,0 +1,672 @@
+{
+  "schema": 1,
+  "generatedAt": "2027-01-01T18:23:20.706Z",
+  "datasetGeneratedAt": "2027-01-01T18:20:21.938Z",
+  "datasetSyncDate": "2027-01-01",
+  "datasetRecords": 343,
+  "methodology": "Benchmark records were selected deterministically from the normalized dataset strata. Query expectations come from authoritative openFDA NDC and DailyMed SPL fields and were re-verified against fresh official source reads in the cloud runner at benchmark time. This is automated source validation, not independent human pharmacy/clinical review.",
+  "strata": {
+    "total": 200,
+    "current": 155,
+    "historical": 45,
+    "rx": 55,
+    "otc": 58,
+    "controlled": 56,
+    "incompletePhysical": 22,
+    "multiPartImprint": 104,
+    "similarImprintMembers": 46,
+    "brandAndGenericDistinct": 84
+  },
+  "metrics": {
+    "benchmarkRecords": 200,
+    "exactImprintQueries": 178,
+    "nameIncompleteQueries": 22,
+    "exactMatchAccuracy": 0.9943820224719101,
+    "exactMatchAccuracyCount": 177,
+    "topResultAccuracy": 0.905,
+    "topResultAccuracyCount": 181,
+    "topFiveRecall": 0.995,
+    "topFiveRecallCount": 199,
+    "falsePositiveExactMatches": 1,
+    "missingRecordsTop5": 1,
+    "missingRecordsAll": 0,
+    "exactAccuracyExactOnly": 0.9943820224719101,
+    "top1ExactOnly": 0.9157303370786517,
+    "top5ExactOnly": 0.9943820224719101
+  },
+  "partialChallenge": {
+    "total": 40,
+    "targetInTop5": 38,
+    "percentTop5": 0.95,
+    "anyExactMatch": 7,
+    "rows": [
+      {
+        "id": "ndc:51224-121",
+        "query": "OE8",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:23155-866",
+        "query": "S6171",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:46708-045",
+        "query": "L129",
+        "targetInTop5": true,
+        "targetMatchType": "exact",
+        "anyExact": true,
+        "topType": "exact"
+      },
+      {
+        "id": "ndc:0555-0066",
+        "query": "B0661",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0527-1695",
+        "query": "LCI16",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0078-0431",
+        "query": "NVRD",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:51655-719",
+        "query": "UU1",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:81964-225",
+        "query": "AMOXI",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:71335-1767",
+        "query": "BAC1",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:55910-689",
+        "query": "446",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0049-0358",
+        "query": "PFIZE",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:42507-501",
+        "query": "M2A35",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:70518-1619",
+        "query": "PLIVA",
+        "targetInTop5": true,
+        "targetMatchType": "exact",
+        "anyExact": true,
+        "topType": "exact"
+      },
+      {
+        "id": "ndc:66758-274",
+        "query": "CIB",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:71610-314",
+        "query": "50MGI",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:23155-531",
+        "query": "HP5",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:23155-538",
+        "query": "HP5",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0904-6476",
+        "query": "LCI13",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:13811-709",
+        "query": "TL7",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:13811-707",
+        "query": "TL7",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0093-5552",
+        "query": "TEVA5",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:71610-973",
+        "query": "TEVA0",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:72189-255",
+        "query": "WES2",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:72189-256",
+        "query": "WES2",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0378-0477",
+        "query": "MYLAN",
+        "targetInTop5": true,
+        "targetMatchType": "exact",
+        "anyExact": true,
+        "topType": "exact"
+      },
+      {
+        "id": "ndc:67046-1481",
+        "query": "MYLAN",
+        "targetInTop5": true,
+        "targetMatchType": "exact",
+        "anyExact": true,
+        "topType": "exact"
+      },
+      {
+        "id": "ndc:0832-1213",
+        "query": "WRF21",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0832-1212",
+        "query": "WRF28",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:70010-007",
+        "query": "G20MG",
+        "targetInTop5": true,
+        "targetMatchType": "exact",
+        "anyExact": true,
+        "topType": "exact"
+      },
+      {
+        "id": "ndc:70010-013",
+        "query": "G20MG",
+        "targetInTop5": true,
+        "targetMatchType": "exact",
+        "anyExact": true,
+        "topType": "exact"
+      },
+      {
+        "id": "ndc:71205-876",
+        "query": "SG3",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:71205-874",
+        "query": "SG3",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0078-0609",
+        "query": "NVRD",
+        "targetInTop5": false,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0406-1840",
+        "query": "40MGM",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0115-9928",
+        "query": "IX10M",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:70010-011",
+        "query": "G40MG",
+        "targetInTop5": true,
+        "targetMatchType": "exact",
+        "anyExact": true,
+        "topType": "exact"
+      },
+      {
+        "id": "ndc:71205-875",
+        "query": "SG3",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:80425-0124",
+        "query": "AN13",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0078-0493",
+        "query": "NVRD",
+        "targetInTop5": false,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:65162-556",
+        "query": "AMNEA",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      }
+    ]
+  },
+  "ambiguityChallenge": {
+    "total": 30,
+    "targetInTop5": 30,
+    "percentTop5": 1,
+    "anyExactMatch": 0,
+    "rows": [
+      {
+        "id": "ndc:51224-121",
+        "query": "O;E;BOO",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:23155-866",
+        "query": "S6I7;IOOMG",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:70518-4611",
+        "query": "E;BB",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:66267-120",
+        "query": "H;IO4",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:63187-199",
+        "query": "G;B",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:46708-045",
+        "query": "LI29;BO",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:68084-975",
+        "query": "K;B",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0555-0066",
+        "query": "B;O66;IOO",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0527-1695",
+        "query": "LCI;I69S",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:63539-031",
+        "query": "TLZ;I",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:70518-4815",
+        "query": "2;O",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0078-0431",
+        "query": "NVR;DIO",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:51655-719",
+        "query": "U;U;III",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:81964-225",
+        "query": "AMOXIL;2SO",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:71335-1767",
+        "query": "BAC;I23",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:72189-310",
+        "query": "III;O",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:55910-689",
+        "query": "44;6B9",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0049-0358",
+        "query": "PFIZER;ZDXBO",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:66758-252",
+        "query": "D;IO",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:42507-501",
+        "query": "M2A3;S7344",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:70518-1619",
+        "query": "PLIVA;64B",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:51407-389",
+        "query": "C;ISO",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:71610-314",
+        "query": "SO;MG;IGS69",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:23155-531",
+        "query": "HPS3I",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:23155-538",
+        "query": "HPS3B",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:0904-6476",
+        "query": "LCI;I337",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:13811-709",
+        "query": "TL7O9",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:13811-707",
+        "query": "TL7O7",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:11673-187",
+        "query": "L42I",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      },
+      {
+        "id": "ndc:37808-861",
+        "query": "L42I",
+        "targetInTop5": true,
+        "targetMatchType": "approximate",
+        "anyExact": false,
+        "topType": "approximate"
+      }
+    ]
+  },
+  "searchLatencyMs": {
+    "meanMs": 0.3187415,
+    "p50Ms": 0.2869000000000028,
+    "p95Ms": 0.5828000000000202,
+    "maxMs": 0.8462999999999994
+  },
+  "sourceVerification": {
+    "checked": 10,
+    "openFdaVerified": 10,
+    "openFdaMismatches": [],
+    "dailyMedChecked": 7,
+    "dailyMedVerified": 3,
+    "dailyMedMismatches": [],
+    "dailyMedUnavailable": 4,
+    "dailyMedFetchFailures": 4
+  },
+  "failures": [
+    {
+      "id": "ndc:51655-719",
+      "ndc": "51655-719",
+      "queryType": "two-side-exact",
+      "params": {
+        "imprint1": "U",
+        "imprint2": "111"
+      },
+      "expectedKind": "exact",
+      "targetTop1": true,
+      "targetTop5": true,
+      "targetInResults": true,
+      "exactMatchAccuracy": false,
+      "falsePositiveExact": 1,
+      "total": 1,
+      "topType": "exact",
+      "topNdc": "51655-719"
+    },
+    {
+      "id": "ndc:78732-010",
+      "ndc": "78732-010",
+      "queryType": "exact-imprint",
+      "params": {
+        "imprint1": "T"
+      },
+      "expectedKind": "exact",
+      "targetTop1": false,
+      "targetTop5": false,
+      "targetInResults": true,
+      "exactMatchAccuracy": true,
+      "falsePositiveExact": 0,
+      "total": 36,
+      "topType": "exact",
+      "topNdc": "70752-142"
+    }
+  ],
+  "limitations": [
+    "Automated source validation, not independent human pharmacy/clinical review.",
+    "Queries are generated from official labeling physical fields; this measures retrieval/ranking consistency and designation correctness, not forensic chemical accuracy.",
+    "Only imprints/characteristics present in the representative POC sample are tested; missing national records are not covered.",
+    "Photographs are not redistributed or visually compared in this POC."
+  ]
+}

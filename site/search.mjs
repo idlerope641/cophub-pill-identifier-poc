@@ -61,18 +61,23 @@ function sequencesOf(tokens) {
 
 export function prepareRecord(record) {
   const parts = splitImprintParts(record)
+  const fullNorm = normalizeImprint(record.imprint ?? '')
+  const allTokens = fullNorm.tokens.length
+    ? fullNorm.tokens
+    : parts.flatMap((p) => normalizeImprint(p).tokens)
   const imprintTokens = unique([
     ...(record.imprintTokens ?? []),
     ...parts.flatMap((p) => normalizeImprint(p).tokens),
-    ...normalizeImprint(record.imprint ?? '').tokens,
+    ...fullNorm.tokens,
   ])
-  const fullCompact = normalizeImprint(record.imprint ?? '').compact || String(record.imprintCompact ?? '').toUpperCase()
+  const fullCompact = fullNorm.compact || String(record.imprintCompact ?? '').toUpperCase()
   const sequences = new Set(sequencesOf(imprintTokens))
   if (fullCompact) sequences.add(fullCompact)
   for (const p of parts) {
     const c = normalizeImprint(p).compact
     if (c) sequences.add(c)
   }
+  const partCompacts = new Set(parts.map((p) => normalizeImprint(p).compact).filter(Boolean))
   const nameParts = [
     record.brandName, record.genericName, record.labelerName,
     ...(record.activeIngredients ?? []).map((x) => x?.name),
@@ -86,10 +91,11 @@ export function prepareRecord(record) {
     parts,
     fullCompact,
     imprintTokens,
-    tokenKey: tokenMultisetKey(imprintTokens),
+    tokenKey: tokenMultisetKey(allTokens),
     foldedFull: normalizeImprint(record.imprint ?? '').folded,
     foldedTokens: new Set(imprintTokens.map((t) => normalizeImprint(t).folded)),
     sequences,
+    partCompacts,
     nameText,
     nameTokens,
     brandText,
@@ -141,7 +147,7 @@ function sidePartialMatch(side, pr) {
 
 function sideExactMatch(side, pr) {
   if (!side.compact) return false
-  if (pr.sequences.has(side.compact)) return true
+  if (side.compact === pr.fullCompact || pr.partCompacts.has(side.compact)) return true
   if (side.tokens.length && tokenMultisetKey(side.tokens) === pr.tokenKey) return true
   return false
 }
@@ -159,8 +165,6 @@ function evaluateImprint(pr, sides) {
   if (nonEmpty.length === 1) {
     if (sideExactMatch(nonEmpty[0], pr)) return { matchType: 'exact', score: 1000 }
   } else {
-    const allExact = nonEmpty.every((s) => sideExactMatch(s, pr))
-    if (allExact) return { matchType: 'exact', score: 1000 }
     const combinedCompact = nonEmpty.map((s) => s.compact).join('')
     if (pr.fullCompact === combinedCompact) return { matchType: 'exact', score: 1000 }
     const combinedTokens = nonEmpty.flatMap((s) => s.tokens)

@@ -145,7 +145,8 @@ function physicalSignature(r) {
 
 function splitImprint(imprint) {
   if (!imprint) return []
-  return [...new Set(String(imprint).split(/[;|/]+/).map((s) => s.trim()).filter(Boolean))]
+  // Preserve repeated parts/order: repeated letters can be meaningful on a pill.
+  return String(imprint).split(/[;|/]+/).map((s) => s.trim()).filter(Boolean)
 }
 
 function buildRecord(o, spl, previous, nowIso) {

@@ -48,10 +48,13 @@ jobs:
         run: node scripts/validate-data.mjs
       - name: Run deterministic search engine tests
         run: node scripts/test-search.mjs
+      - name: Run >=200-record benchmark with fresh official-source verification
+        run: node scripts/benchmark.mjs --verify-source
       - name: Write sync monitoring summary
         run: |
           node -e "
           const m=require('./site/data/meta.json');
+          const b=require('./docs/benchmark-report.json');
           const fs=require('fs');
           const lines=[
             '## Pill POC cloud sync',
@@ -62,6 +65,8 @@ jobs:
             '- Flags/conflicts: '+m.counts.recordsWithConflicts+' records with conflicts, '+m.counts.totalConflicts+' conflicts total',
             '- Search index: '+m.sizes.searchIndexBytes+' bytes ('+m.sizes.searchIndexGzipBytes+' gzip bytes)',
             '- Cloud run: '+(m.cloud.durationMs/1000).toFixed(1)+'s; API requests '+m.cloud.apiRequests+'; DailyMed XML bytes '+m.cloud.dailyMedBytes+'; raw files deleted '+m.cloud.rawFilesDeleted+'/'+m.cloud.rawFilesWritten,
+            '- Benchmark: '+b.benchmarkRecords+' records; exact-match accuracy '+(b.metrics.exactMatchAccuracy*100).toFixed(1)+'%; target top-1 '+(b.metrics.topResultAccuracy*100).toFixed(1)+'%; top-5 recall '+(b.metrics.topFiveRecall*100).toFixed(1)+'%; false-positive exact '+b.metrics.falsePositiveExactMatches,
+            '- Fresh source verification: '+(b.sourceVerification ? b.sourceVerification.openFdaVerified+'/'+b.sourceVerification.checked+' openFDA; '+b.sourceVerification.dailyMedVerified+'/'+b.sourceVerification.dailyMedChecked+' DailyMed' : 'disabled'),
             '- Estimated added monthly cost: $'+m.expenses.estimatedMonthlyUsd
           ];
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n')+'\n');
@@ -72,11 +77,11 @@ jobs:
           set -euo pipefail
           git config user.name "CopHub POC Sync Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add site/data
+          git add site/data docs/benchmark-report.json
           if git diff --cached --quiet; then
             echo "No dataset changes to commit."
           else
-            git commit -m "chore(data): update Pill POC dataset [skip ci]"
+            git commit -m "chore(data): update Pill POC dataset and benchmark [skip ci]"
             git push origin HEAD:main
           fi
       - name: Upload static POC for Pages

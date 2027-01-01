@@ -283,7 +283,7 @@ function physicalSummary(r) {
   return parts.length ? parts.join(' · ') : 'Physical details not listed'
 }
 
-function createResultCard(item, upTo?) {
+function createResultCard(item, upTo) {
   const r = item.record
   const badgeClass = item.matchType === 'exact' ? 'match-exact' : item.matchType === 'approximate' ? 'match-approx' : 'match-other'
   const badgeText = item.matchType === 'exact' ? 'Exact imprint match' : item.matchType === 'approximate' ? 'Approximate match — verify' : (upTo === 'name' ? 'Name match — verify' : 'Characteristic match — verify')
@@ -415,7 +415,7 @@ function openDetail(item) {
       ...kv('National Drug Code', r.productNdc),
       ...kv('RxNorm identifier', r.rxcui || 'Not available'),
       ...kv('UNII identifiers', (r.unii ?? []).length ? r.unii.join(', ') : 'Not available'),
-      ...kv('Package NDCs', (r.packageNdcs ?? []).length ? r.packageNdcs.joined?.join?.(', ') ?? r.packageNdcs.join(', ') : 'Not available'),
+      ...kv('Package NDCs', (r.packageNdcs ?? []).length ? r.packageNdcs.join(', ') : 'Not available'),
     ]),
   ])
 
