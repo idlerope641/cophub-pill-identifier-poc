@@ -58,7 +58,7 @@ try {
   // Full-corpus invariants
   if (meta?.mode === 'full-corpus-incremental') {
     if (stats.coverage.imprint.count < 500) errors.push(`full-corpus imprint count unexpectedly low: ${stats.coverage.imprint.count}`)
-    if (!meta.population || meta.population.uniqueEligibleProductNdcs < meta.counts.totalRecords) errors.push('population coverage metadata inconsistent')
+    if (!meta.population || meta.population.uniqueEligibleProductNdcs < meta.counts.currentRecords) errors.push('population coverage metadata inconsistent')
     if (typeof meta.cloud?.fetchComplete !== 'boolean') errors.push('cloud.fetchComplete missing')
     if (meta.cloud.rawFilesWritten !== meta.cloud.rawFilesDeleted) errors.push(`raw temp files not fully deleted: ${meta.cloud.rawFilesDeleted}/${meta.cloud.rawFilesWritten}`)
     if (meta.counts.duplicateNdcs !== 0) errors.push('duplicate NDCs in full corpus')
