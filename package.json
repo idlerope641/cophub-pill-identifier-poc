@@ -7,6 +7,7 @@
   "scripts": {
     "sync": "node scripts/sync-pills.mjs",
     "test": "node scripts/test-search.mjs",
+    "test:validate": "node scripts/test-validate.mjs",
     "benchmark": "node scripts/benchmark.mjs",
     "validate": "node scripts/validate-data.mjs"
   },

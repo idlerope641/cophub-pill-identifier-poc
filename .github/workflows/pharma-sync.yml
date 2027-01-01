@@ -48,6 +48,8 @@ jobs:
         run: node scripts/validate-data.mjs
       - name: Run deterministic search engine tests
         run: node scripts/test-search.mjs
+      - name: Run sync validation and rollback-safety unit tests
+        run: node scripts/test-validate.mjs
       - name: Run >=200-record benchmark with fresh official-source verification
         run: node scripts/benchmark.mjs --verify-source
       - name: Write sync monitoring summary

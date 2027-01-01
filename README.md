@@ -1,13 +1,19 @@
 # CopHub Pill Identifier — Standalone Proof of Concept
 
-Independent, deterministic pharmaceutical pill reference prototype inspired by the discontinued NIH Pillbox. **Not a forensic identification system.** Not yet integrated into CopHub production.
+**Live standalone POC:** <https://idlerope641.github.io/cophub-pill-identifier-poc/>
 
-- Live standalone POC: GitHub Pages (see repository environment / Actions deployment URL)
+Independent, deterministic pharmaceutical pill reference prototype inspired by the discontinued NIH Pillbox. **Not a forensic identification system.** Not yet integrated into CopHub production; existing CopHub production/beta was not modified.
+
+- Final feasibility & POC report: [`docs/PILOT-REPORT.md`](docs/PILOT-REPORT.md)
 - Feasibility audit: [`docs/FEASIBILITY-AUDIT.md`](docs/FEASIBILITY-AUDIT.md)
-- Data pipeline: `scripts/sync-pills.mjs` (GitHub Actions cloud job)
+- Coverage/benchmark report: [`docs/ACCURACY-REPORT.md`](docs/ACCURACY-REPORT.md) / [`docs/benchmark-report.json`](docs/benchmark-report.json)
+- Cloud pipeline: [`docs/PIPELINE.md`](docs/PIPELINE.md) / `.github/workflows/pharma-sync.yml`
 - Deterministic search: `site/search.mjs`
-- Tests: `npm test` (synthetic engine tests; dataset smoke checks run in CI)
-- Validation: `npm run validate` (after a cloud sync)
+- Tests: `npm test` (synthetic engine tests + dataset smoke), `npm run test:validate` (sync validation/rollback safety), `npm run validate` (after cloud sync), `npm run benchmark`
+
+Current representative POC dataset: 343 records (264 current, 79 historical), 330 searchable pill records, 304 unique imprints; 93.6% imprint coverage, 96.2% color/shape/size coverage. Estimated added recurring cost: $0.
+
+Reference photographs are not redistributed in this POC (licensing unresolved); placeholders and official DailyMed links are shown. Kansas controlled-substance classification is explicitly not independently verified.
 
 ## Data sources
 
