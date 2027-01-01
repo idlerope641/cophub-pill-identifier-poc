@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2a55">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>CopHub | Pill Identifier (Standalone POC)</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/cophub-emblem.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" aria-label="CopHub Pill Identifier standalone proof of concept">
+        <img src="./assets/cophub-emblem.svg" alt="" width="38" height="42" class="brand-mark">
+        <div class="brand-copy">
+          <div class="brand-line"><span class="brand-cop">Cop</span><span class="brand-hub">Hub</span><span class="brand-tm">™</span></div>
+          <div class="brand-sub">Pill Identifier · Standalone POC</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode" title="Switch appearance">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="info-btn" aria-label="About this proof of concept and data sources" title="About and data sources">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <section id="view-search" class="view" aria-labelledby="search-heading">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">CopHub Law Enforcement Toolkit</p>
+          <h1 id="search-heading">Pill Identifier</h1>
+          <p class="view-lead">Identify a medication by imprint, color, shape and other physical characteristics.</p>
+        </div>
+        <span class="poc-badge">Standalone POC</span>
+      </div>
+
+      <div class="info-banner">
+        <div class="banner-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M8.5 15.5 15.5 8.5M6.2 17.8a4.2 4.2 0 0 1 0-6l5.6-5.6a4.2 4.2 0 0 1 6 6l-5.6 5.6a4.2 4.2 0 0 1-6 0Z"/></svg>
+        </div>
+        <div>
+          <h2>Identify a medication</h2>
+          <p>Search by imprint, color, shape and other characteristics. Results are potential reference matches only.</p>
+        </div>
+      </div>
+
+      <form id="pill-form" class="search-card" autocomplete="off" novalidate>
+        <div class="field-row imprint-row">
+          <label class="field">
+            <span class="field-label">Imprint (Side 1)</span>
+            <input id="imprint1" name="imprint1" class="text-input" type="text" inputmode="text" placeholder="e.g. M367" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="imprint-help">
+          </label>
+          <label class="field">
+            <span class="field-label">Imprint (Side 2 — Optional)</span>
+            <input id="imprint2" name="imprint2" class="text-input" type="text" inputmode="text" placeholder="e.g. 10" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </label>
+        </div>
+        <p id="imprint-help" class="field-help">Enter the markings exactly as seen; spaces, punctuation and side order are handled automatically. O/0, I/1, B/8 and S/5 ambiguities are flagged as approximate matches.</p>
+
+        <fieldset class="chip-fieldset">
+          <legend class="field-label">Color <span class="optional">(Optional)</span></legend>
+          <div id="color-chips" class="color-grid" role="group" aria-label="Filter by color">
+            <button type="button" class="color-chip" data-color="WHITE" aria-pressed="false"><span class="swatch swatch-white" aria-hidden="true"></span><span>White</span></button>
+            <button type="button" class="color-chip" data-color="BLUE" aria-pressed="false"><span class="swatch swatch-blue" aria-hidden="true"></span><span>Blue</span></button>
+            <button type="button" class="color-chip" data-color="PINK" aria-pressed="false"><span class="swatch swatch-pink" aria-hidden="true"></span><span>Pink</span></button>
+            <button type="button" class="color-chip" data-color="YELLOW" aria-pressed="false"><span class="swatch swatch-yellow" aria-hidden="true"></span><span>Yellow</span></button>
+            <button type="button" class="color-chip" data-color="ORANGE" aria-pressed="false"><span class="swatch swatch-orange" aria-hidden="true"></span><span>Orange</span></button>
+            <button type="button" class="color-chip" data-color="GREEN" aria-pressed="false"><span class="swatch swatch-green" aria-hidden="true"></span><span>Green</span></button>
+            <button type="button" class="color-chip" data-color="BROWN" aria-pressed="false"><span class="swatch swatch-brown" aria-hidden="true"></span><span>Brown</span></button>
+            <button type="button" class="color-chip" data-color="OTHER" aria-pressed="false"><span class="swatch swatch-other" aria-hidden="true"></span><span>Other</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="chip-fieldset">
+          <legend class="field-label">Shape <span class="optional">(Optional)</span></legend>
+          <div id="shape-chips" class="shape-grid" role="group" aria-label="Filter by shape">
+            <button type="button" class="shape-chip" data-shape="ROUND" aria-pressed="false"><span class="shape-icon shape-round" aria-hidden="true"></span><span>Round</span></button>
+            <button type="button" class="shape-chip" data-shape="OVAL" aria-pressed="false"><span class="shape-icon shape-oval" aria-hidden="true"></span><span>Oval</span></button>
+            <button type="button" class="shape-chip" data-shape="CAPSULE" aria-pressed="false"><span class="shape-icon shape-capsule" aria-hidden="true"></span><span>Capsule</span></button>
+            <button type="button" class="shape-chip" data-shape="OBLONG" aria-pressed="false"><span class="shape-icon shape-oblong" aria-hidden="true"></span><span>Oblong</span></button>
+            <button type="button" class="shape-chip" data-shape="SQUARE" aria-pressed="false"><span class="shape-icon shape-square" aria-hidden="true"></span><span>Square</span></button>
+            <button type="button" class="shape-chip" data-shape="TRIANGLE" aria-pressed="false"><span class="shape-icon shape-triangle" aria-hidden="true"></span><span>Triangle</span></button>
+            <button type="button" class="shape-chip" data-shape="DIAMOND" aria-pressed="false"><span class="shape-icon shape-diamond" aria-hidden="true"></span><span>Diamond</span></button>
+            <button type="button" class="shape-chip" data-shape="OTHER" aria-pressed="false"><span class="shape-icon shape-other" aria-hidden="true"></span><span>Other</span></button>
+          </div>
+        </fieldset>
+
+        <details class="more-filters">
+          <summary>
+            <span class="summary-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="icon"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M4 12h4M12 12h8"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/><circle cx="10" cy="12" r="2"/></svg>
+            </span>
+            <span class="summary-copy"><strong>Additional Filters</strong><small>Scoring, size, manufacturer, controlled schedule and status</small></span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="more-grid">
+            <label class="field">
+              <span class="field-label">Medication name</span>
+              <input id="name-query" name="name" class="text-input" type="text" placeholder="Brand, generic or ingredient" maxlength="80" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="field">
+              <span class="field-label">Manufacturer / labeler</span>
+              <input id="manufacturer" name="manufacturer" class="text-input" type="text" placeholder="e.g. Upsher-Smith" maxlength="80" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="field">
+              <span class="field-label">Scoring</span>
+              <select id="scoring" name="scoring" class="text-input">
+                <option value="">Any</option>
+                <option value="scored">Scored</option>
+                <option value="unscored">Not scored</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Controlled schedule</span>
+              <select id="schedule" name="schedule" class="text-input">
+                <option value="any">Any / not filtered</option>
+                <option value="scheduled">Scheduled (federal DEA listed)</option>
+                <option value="CII">Schedule II</option>
+                <option value="CIII">Schedule III</option>
+                <option value="CIV">Schedule IV</option>
+                <option value="CV">Schedule V</option>
+                <option value="none">Not listed as scheduled</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Size min (mm)</span>
+              <input id="size-min" name="sizeMin" class="text-input" type="number" inputmode="decimal" min="0" max="60" step="0.5" placeholder="e.g. 6">
+            </label>
+            <label class="field">
+              <span class="field-label">Size max (mm)</span>
+              <input id="size-max" name="sizeMax" class="text-input" type="number" inputmode="decimal" min="0" max="60" step="0.5" placeholder="e.g. 10">
+            </label>
+            <label class="field">
+              <span class="field-label">Record status</span>
+              <select id="record-status" name="status" class="text-input">
+                <option value="all">Current and historical</option>
+                <option value="current">Current only</option>
+                <option value="historical">Historical / discontinued only</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-btn" id="find-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            Find Matches
+          </button>
+          <button type="button" class="secondary-btn" id="clear-btn">Clear Filters</button>
+        </div>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="safety-banner" role="note">
+        <div class="safety-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 10v4M12 17h.01"/></svg>
+        </div>
+        <div>
+          <h2>Reference only</h2>
+          <p>Visual matches do not confirm chemical composition. Counterfeit medications may imitate legitimate products. Laboratory analysis may be required; results do not establish probable cause or unlawful possession.</p>
+        </div>
+      </div>
+
+      <div class="external-card">
+        <div class="external-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        </div>
+        <div class="external-copy">
+          <strong>Official DailyMed label search</strong>
+          <span>Open an official NLM/FDA labeling source in a new tab.</span>
+        </div>
+        <a class="external-link" href="https://dailymed.nlm.nih.gov/dailymed/" target="_blank" rel="noopener noreferrer" aria-label="Open official DailyMed label search in a new tab">Open ↗</a>
+      </div>
+
+      <section class="data-card" aria-labelledby="offline-heading">
+        <div class="data-card-head">
+          <div>
+            <h2 id="offline-heading">Data &amp; offline text index</h2>
+            <p id="data-freshness" class="data-meta">Loading dataset information…</p>
+          </div>
+          <span id="source-badge" class="mini-badge">NLM / FDA sources</span>
+        </div>
+        <p class="data-note">Search runs locally in your browser. No search history, case numbers or personal information is collected or sent anywhere. Reference photographs are not redistributed in this POC; official source links are provided.</p>
+        <div class="offline-row">
+          <div>
+            <strong id="offline-size-label">Offline text index: calculating size…</strong>
+            <p id="offline-status" class="offline-status" role="status" aria-live="polite">Optional. Downloads only the text index so identification still works without a connection. Photographs are never cached.</p>
+          </div>
+          <div class="offline-actions">
+            <button type="button" class="small-btn" id="offline-download-btn" disabled>Download offline index</button>
+            <button type="button" class="small-btn ghost" id="offline-remove-btn" hidden>Remove offline data</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="view-results" class="view" aria-labelledby="results-heading" hidden>
+      <div class="results-top">
+        <button type="button" class="back-btn" id="results-back-btn">‹ Pill Identifier</button>
+        <span class="poc-badge subtle">Reference matches</span>
+      </div>
+      <div class="results-head">
+        <h1 id="results-heading">Potential matches</h1>
+        <p id="results-summary" class="view-lead" role="status" aria-live="polite"></p>
+      </div>
+      <div id="results-notice" class="results-notice" hidden></div>
+      <div id="exact-section" class="result-section" hidden>
+        <h2 class="section-label exact-label">Exact imprint matches</h2>
+        <div id="exact-list" class="result-list"></div>
+      </div>
+      <div id="approx-section" class="result-section" hidden>
+        <h2 class="section-label approx-label">Approximate matches — verify, not confirmed</h2>
+        <p class="section-help">These records matched a partial imprint or a common transcription ambiguity (O/0, I/1, B/8, S/5). They are not exact imprint matches.</p>
+        <div id="approx-list" class="result-list"></div>
+      </div>
+      <div id="other-section" class="result-section" hidden>
+        <h2 class="section-label">Medication name / characteristic matches</h2>
+        <div id="other-list" class="result-list"></div>
+      </div>
+      <div id="results-empty" class="empty-state" hidden>
+        <strong>No reference matches found.</strong>
+        <p>Check the imprint and physical characteristics, try fewer filters, or remember that this POC contains a representative sample rather than the complete national drug listing.</p>
+      </div>
+      <nav id="pagination" class="pagination" aria-label="Result pages" hidden>
+        <button type="button" class="small-btn" id="prev-page">‹ Previous</button>
+        <span id="page-info" class="page-info"></span>
+        <button type="button" class="small-btn" id="next-page">Next ›</button>
+      </nav>
+    </section>
+
+    <section id="view-detail" class="view" aria-labelledby="detail-heading" hidden>
+      <div class="results-top">
+        <button type="button" class="back-btn" id="detail-back-btn">‹ Potential matches</button>
+        <button type="button" class="small-btn ghost" id="detail-info-btn">Data sources</button>
+      </div>
+      <div id="detail-content"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p><strong>CopHub Pill Identifier — Standalone Proof of Concept.</strong> Not a forensic identification system. Not affiliated with or endorsed by NLM, NIH, FDA or DEA. Verify current official labeling and applicable law before enforcement.</p>
+    <p class="attribution">This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product. FDA openFDA NDC data is public domain under CC0 (excluding GMDN content).</p>
+  </footer>
+
+  <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title">
+    <div class="dialog-head">
+      <h2 id="info-title">About this proof of concept</h2>
+      <button type="button" class="icon-btn" id="info-close" aria-label="Close">✕</button>
+    </div>
+    <div class="dialog-body">
+      <h3>What this is</h3>
+      <p>An independent, deterministic pharmaceutical reference prototype inspired by the discontinued NIH Pillbox. It uses FDA openFDA NDC directory data (CC0) and NLM DailyMed Structured Product Labeling physical characteristics fetched by a cloud pipeline. It is a standalone POC and is not yet integrated into CopHub production.</p>
+      <h3>Law enforcement safeguards</h3>
+      <ul>
+        <li>Visual characteristics cannot confirm chemical composition.</li>
+        <li>Counterfeit medications may imitate legitimate pharmaceutical products.</li>
+        <li>Controlled substance classifications do not independently establish unlawful possession.</li>
+        <li>Results do not independently establish reasonable suspicion or probable cause.</li>
+        <li>Laboratory analysis may be necessary to confirm substance identity.</li>
+      </ul>
+      <h3>Privacy</h3>
+      <p>All searches run locally on your device. No search history, personal information, case numbers or evidence photographs are collected or transmitted. There are no ads, analytics, external AI calls or paid APIs. The optional offline download stores only the text search index in your browser cache; it can be removed at any time.</p>
+      <h3>Data sources and limitations</h3>
+      <ul>
+        <li>FDA openFDA NDC Directory (public domain CC0; last source update shown in record details).</li>
+        <li>NLM DailyMed SPL XML (public government data; individual third-party labeler content may be copyrighted; attribution and no-endorsement notice applies).</li>
+        <li>Federal DEA schedule is shown only where supplied in the FDA NDC listing; independently verify against 21 CFR Part 1308 and current Federal Register actions.</li>
+        <li>Kansas controlled substance classification is not independently verified in this POC; verify K.S.A. 65-4101 et seq. and K.A.R. 28-4.</li>
+        <li>Reference photographs and manufacturer logos are not redistributed in this POC; official DailyMed source links are provided and a placeholder is shown. Historical Pillbox photographs are not used pending a redistribution-rights review.</li>
+        <li>The POC uses a representative sample, not the full national corpus. Imprint text is split by semicolons and may not identify which side appears on which face of the pill.</li>
+        <li>Camera OCR is not included in this initial release. Manual entry is required; no camera access is requested automatically.</li>
+        <li>This is a reference tool, not a forensic identification system and not medical advice. Visual appearance cannot confirm chemical identity.</li>
+      </ul>
+      <p id="dialog-meta" class="dialog-meta"></p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

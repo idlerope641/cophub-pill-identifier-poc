@@ -1,0 +1,16 @@
+﻿{
+  "name": "cophub-pill-identifier-poc",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "CopHub Pill Identifier standalone proof of concept",
+  "scripts": {
+    "sync": "node scripts/sync-pills.mjs",
+    "test": "node scripts/test-search.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "validate": "node scripts/validate-data.mjs"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.3.2"
+  }
+}

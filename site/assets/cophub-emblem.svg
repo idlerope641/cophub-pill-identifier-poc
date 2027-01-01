@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 264" role="img" aria-label="CopHub shield emblem">
+  <defs>
+    <linearGradient id="navyShield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c2748"/>
+      <stop offset="0.55" stop-color="#081c36"/>
+      <stop offset="1" stop-color="#050f20"/>
+    </linearGradient>
+    <linearGradient id="silverRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2f8"/>
+      <stop offset="0.5" stop-color="#b9c3d3"/>
+      <stop offset="1" stop-color="#8d99ad"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b07a14"/>
+      <stop offset="0.5" stop-color="#f0be4a"/>
+      <stop offset="1" stop-color="#b07a14"/>
+    </linearGradient>
+  </defs>
+  <!-- outer shield -->
+  <path d="M120 8 C93 21 63 26 27 28 V116 C27 174 63 222 120 256 C177 222 213 174 213 116 V28 C177 26 147 21 120 8 Z" fill="url(#navyShield)" stroke="url(#silverRim)" stroke-width="9" stroke-linejoin="round"/>
+  <!-- inner silver + blue accents -->
+  <path d="M120 24 C96 35 70 39 40 41 V116 C40 166 72 209 120 240 C168 209 200 166 200 116 V41 C170 39 144 35 120 24 Z" fill="none" stroke="#dbe3ef" stroke-width="3" opacity="0.85"/>
+  <path d="M49 100 H71 M49 110 H71 M49 120 H71 M169 100 H191 M169 110 H191 M169 120 H191" stroke="#3f83d6" stroke-width="3" stroke-linecap="round" opacity="0.95"/>
+  <!-- gold lower accent -->
+  <path d="M55 168 C83 191 99 204 120 217 C141 204 157 191 185 168" fill="none" stroke="url(#goldRim)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M48 145 C52 173 72 203 120 236 C168 203 188 173 192 145" fill="none" stroke="url(#goldRim)" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+  <!-- star -->
+  <path d="M120 52 L126.8 66.3 L142.6 68.6 L131.2 79.7 L134 95.4 L120 87.8 L106 95.4 L108.8 79.7 L97.4 68.6 L113.2 66.3 Z" fill="url(#silverRim)" stroke="#f8fafc" stroke-width="1.4" stroke-linejoin="round"/>
+  <!-- open book -->
+  <g>
+    <path d="M120 122 C103 110 82 106 58 108 V174 C82 172 103 176 120 188 Z" fill="#f8fafc" stroke="#c8d2e0" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M120 122 C137 110 158 106 182 108 V174 C158 172 137 176 120 188 Z" fill="#f1f5fb" stroke="#c8d2e0" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M120 124 V186" stroke="#9aa7ba" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M68 126 C84 125 100 128 111 135 M68 140 C84 139 100 142 111 149 M68 154 C84 153 100 156 111 163" fill="none" stroke="#b7c2d2" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M172 126 C156 125 140 128 129 135 M172 140 C156 139 140 142 129 149 M172 154 C156 153 140 156 129 163" fill="none" stroke="#aeb9ca" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

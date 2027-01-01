@@ -1,0 +1,101 @@
+# Daily cloud sync for the isolated CopHub Pill Identifier proof of concept.
+# Fetches a representative targeted sample from free public FDA/NLM APIs, parses
+# raw XML only in the runner temp directory (deleted immediately), validates and
+# commits compact extracted JSON, then deploys the static POC to GitHub Pages.
+# No paid APIs, no paid cloud resources, no Supabase/Cloudflare secrets.
+name: Pill POC cloud sync
+
+on:
+  schedule:
+    # Daily at 09:17 UTC
+    - cron: '17 9 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: cophub-pill-poc-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Fetch and normalize representative pharmaceutical sample in cloud
+        env:
+          PILL_MAX_PRODUCTS: '450'
+          PILL_MAX_SETIDS: '300'
+          PILL_CONCURRENCY: '6'
+          PILL_SAMPLE_LIMIT: '100'
+          PILL_MIN_IMPRINTS: '20'
+        run: node scripts/sync-pills.mjs
+      - name: Validate dataset integrity and size metadata
+        run: node scripts/validate-data.mjs
+      - name: Run deterministic search engine tests
+        run: node scripts/test-search.mjs
+      - name: Write sync monitoring summary
+        run: |
+          node -e "
+          const m=require('./site/data/meta.json');
+          const fs=require('fs');
+          const lines=[
+            '## Pill POC cloud sync',
+            '- Sync date: '+m.syncDate,
+            '- Records: '+m.counts.totalRecords+' total ('+m.counts.currentRecords+' current, '+m.counts.historicalRecords+' historical)',
+            '- Searchable pill records: '+m.counts.searchablePillRecords+'; unique imprints: '+m.counts.uniqueImprints,
+            '- Imprint coverage: '+m.coverage.imprint.pct+'%; color: '+m.coverage.color.pct+'%; shape: '+m.coverage.shape.pct+'%; strength: '+m.coverage.strength.pct+'%; photo metadata: '+m.coverage.photoMetadata.pct+'%; DEA schedule: '+m.coverage.deaSchedule.pct+'%',
+            '- Flags/conflicts: '+m.counts.recordsWithConflicts+' records with conflicts, '+m.counts.totalConflicts+' conflicts total',
+            '- Search index: '+m.sizes.searchIndexBytes+' bytes ('+m.sizes.searchIndexGzipBytes+' gzip bytes)',
+            '- Cloud run: '+(m.cloud.durationMs/1000).toFixed(1)+'s; API requests '+m.cloud.apiRequests+'; DailyMed XML bytes '+m.cloud.dailyMedBytes+'; raw files deleted '+m.cloud.rawFilesDeleted+'/'+m.cloud.rawFilesWritten,
+            '- Estimated added monthly cost: $'+m.expenses.estimatedMonthlyUsd
+          ];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n')+'\n');
+          console.log(lines.join('\n'));
+          "
+      - name: Commit validated data atomically to main
+        run: |
+          set -euo pipefail
+          git config user.name "CopHub POC Sync Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data
+          if git diff --cached --quiet; then
+            echo "No dataset changes to commit."
+          else
+            git commit -m "chore(data): update Pill POC dataset [skip ci]"
+            git push origin HEAD:main
+          fi
+      - name: Upload static POC for Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy static POC
+        id: deployment
+        uses: actions/deploy-pages@v4
