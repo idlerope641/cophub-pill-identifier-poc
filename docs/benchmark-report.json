@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2027-01-01T18:23:20.706Z",
-  "datasetGeneratedAt": "2027-01-01T18:20:21.938Z",
+  "generatedAt": "2027-01-01T18:25:31.078Z",
+  "datasetGeneratedAt": "2027-01-01T18:25:23.384Z",
   "datasetSyncDate": "2027-01-01",
   "datasetRecords": 343,
   "methodology": "Benchmark records were selected deterministically from the normalized dataset strata. Query expectations come from authoritative openFDA NDC and DailyMed SPL fields and were re-verified against fresh official source reads in the cloud runner at benchmark time. This is automated source validation, not independent human pharmacy/clinical review.",
@@ -21,16 +21,16 @@
     "benchmarkRecords": 200,
     "exactImprintQueries": 178,
     "nameIncompleteQueries": 22,
-    "exactMatchAccuracy": 0.9943820224719101,
-    "exactMatchAccuracyCount": 177,
+    "exactMatchAccuracy": 1,
+    "exactMatchAccuracyCount": 178,
     "topResultAccuracy": 0.905,
     "topResultAccuracyCount": 181,
     "topFiveRecall": 0.995,
     "topFiveRecallCount": 199,
-    "falsePositiveExactMatches": 1,
+    "falsePositiveExactMatches": 0,
     "missingRecordsTop5": 1,
     "missingRecordsAll": 0,
-    "exactAccuracyExactOnly": 0.9943820224719101,
+    "exactAccuracyExactOnly": 1,
     "top1ExactOnly": 0.9157303370786517,
     "top5ExactOnly": 0.9943820224719101
   },
@@ -611,40 +611,51 @@
     ]
   },
   "searchLatencyMs": {
-    "meanMs": 0.3187415,
-    "p50Ms": 0.2869000000000028,
-    "p95Ms": 0.5828000000000202,
-    "maxMs": 0.8462999999999994
+    "meanMs": 0.5738992799999997,
+    "p50Ms": 0.45275499999999624,
+    "p95Ms": 1.3707379999999887,
+    "maxMs": 2.1398130000000037
   },
   "sourceVerification": {
-    "checked": 10,
-    "openFdaVerified": 10,
+    "checked": 200,
+    "openFdaVerified": 200,
     "openFdaMismatches": [],
-    "dailyMedChecked": 7,
-    "dailyMedVerified": 3,
-    "dailyMedMismatches": [],
-    "dailyMedUnavailable": 4,
-    "dailyMedFetchFailures": 4
+    "dailyMedChecked": 194,
+    "dailyMedVerified": 185,
+    "dailyMedMismatches": [
+      {
+        "ndc": "66758-252",
+        "fields": [
+          {
+            "field": "shapes",
+            "fresh": [
+              "FREEFORM"
+            ],
+            "stored": [
+              "OTHER"
+            ]
+          }
+        ]
+      },
+      {
+        "ndc": "87441-003",
+        "fields": [
+          {
+            "field": "shapes",
+            "fresh": [
+              "HEXAGON (6 SIDED)"
+            ],
+            "stored": [
+              "HEXAGON"
+            ]
+          }
+        ]
+      }
+    ],
+    "dailyMedUnavailable": 7,
+    "dailyMedFetchFailures": 5
   },
   "failures": [
-    {
-      "id": "ndc:51655-719",
-      "ndc": "51655-719",
-      "queryType": "two-side-exact",
-      "params": {
-        "imprint1": "U",
-        "imprint2": "111"
-      },
-      "expectedKind": "exact",
-      "targetTop1": true,
-      "targetTop5": true,
-      "targetInResults": true,
-      "exactMatchAccuracy": false,
-      "falsePositiveExact": 1,
-      "total": 1,
-      "topType": "exact",
-      "topNdc": "51655-719"
-    },
     {
       "id": "ndc:78732-010",
       "ndc": "78732-010",
