@@ -852,7 +852,7 @@ async function main() {
       searchablePillRecords: coverage.searchablePillRecords,
       uniqueImprints: coverage.uniqueImprints,
       uniquePhysicalAppearances,
-      uniqueNDCProducts: uniquePillAppearances,
+      uniqueNDCProducts: new Set(searchRecords.map((r) => r.productNdc)).size,
       duplicateNdcs: coverage.duplicateNdcs,
       recordsWithConflicts: coverage.recordsWithConflicts,
       totalConflicts: coverage.totalConflicts,

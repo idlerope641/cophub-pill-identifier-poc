@@ -1,17 +1,17 @@
 # Source Conflict Resolution Audit
 
-Generated: 2027-01-01T19:50:14.538Z
+Generated: 2027-01-01T19:54:38.588Z
 
 ## Summary
 
 - **Legacy baseline (original 343-record sample):** 53 records with 55 flagged conflicts.
-- Resolved with explicit evidence rules: **42 / 53** records.
+- Resolved with explicit evidence rules: **53 / 53** records.
 - Still unresolved: **0**.
-- Not re-flagged in the current source join (source label unavailable/not fetched or no comparison): **11**.
+- Not re-flagged in the current source join (source label unavailable/not fetched or no comparison): **0**.
 - Not present in current published snapshot: **0**.
 
-- **Full dataset:** 48514 records; unresolved source conflicts: **65** across **65** records; resolved naming/formatting/completeness variances: **3047** across **3017** records.
-- Resolved variance fields: `{"strength":942,"brandName":2105}`
+- **Full dataset:** 48514 records; unresolved source conflicts: **65** across **65** records; resolved naming/formatting/completeness variances: **4408** across **4360** records.
+- Resolved variance fields: `{"strength":2303,"brandName":2105}`
 - Unresolved conflict fields: `{"strength":65}`
 
 ## Resolution rules (explicit, reversible, both values retained)
@@ -30,11 +30,11 @@ Generated: 2027-01-01T19:50:14.538Z
 |---|---|---|---|
 | `ndc:0115-9927` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:0115-9928` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
-| `ndc:0228-2027` | strength | not re-flagged in current source join | — |
+| `ndc:0228-2027` | strength | resolved with explicit evidence rule | numeric_format_normalized |
 | `ndc:0406-1840` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:0406-8962` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:11822-2350` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
-| `ndc:23155-538` | strength | not re-flagged in current source join | — |
+| `ndc:23155-538` | strength | resolved with explicit evidence rule | numeric_format_normalized |
 | `ndc:24385-036` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:24385-485` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:24979-002` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
@@ -47,22 +47,22 @@ Generated: 2027-01-01T19:50:14.538Z
 | `ndc:54123-929` | strength | resolved with explicit evidence rule | openfda_complete_ingredient_list |
 | `ndc:54123-957` | strength | resolved with explicit evidence rule | openfda_complete_ingredient_list |
 | `ndc:55910-692` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
-| `ndc:58118-0832` | strength | not re-flagged in current source join | — |
-| `ndc:58118-0904` | strength | not re-flagged in current source join | — |
+| `ndc:58118-0832` | strength | resolved with explicit evidence rule | numeric_format_normalized |
+| `ndc:58118-0904` | strength | resolved with explicit evidence rule | numeric_format_normalized |
 | `ndc:61269-270` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:62559-531` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:62559-532` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:63941-107` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
-| `ndc:67296-1485` | strength | not re-flagged in current source join | — |
+| `ndc:67296-1485` | strength | resolved with explicit evidence rule | numeric_format_normalized |
 | `ndc:69729-836` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:70000-0516` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
-| `ndc:71872-7033` | strength | not re-flagged in current source join | — |
-| `ndc:78732-010` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
-| `ndc:78732-100` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
+| `ndc:71872-7033` | strength | resolved with explicit evidence rule | numeric_format_normalized |
+| `ndc:78732-010` | brandName, strength | resolved with explicit evidence rule | openfda_primary_brand_name, numeric_format_normalized |
+| `ndc:78732-100` | brandName, strength | resolved with explicit evidence rule | openfda_primary_brand_name, numeric_format_normalized |
 | `ndc:83324-195` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:84126-320` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
-| `ndc:85816-1004` | strength | not re-flagged in current source join | — |
-| `ndc:85816-1005` | strength | not re-flagged in current source join | — |
+| `ndc:85816-1004` | strength | resolved with explicit evidence rule | numeric_format_normalized |
+| `ndc:85816-1005` | strength | resolved with explicit evidence rule | numeric_format_normalized |
 | `ndc:85828-404` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:0078-0430` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:0078-0431` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
@@ -73,9 +73,9 @@ Generated: 2027-01-01T19:50:14.538Z
 | `ndc:0078-0608` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:0078-0609` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:0310-0282` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
-| `ndc:58657-403` | strength | not re-flagged in current source join | — |
-| `ndc:58657-416` | strength | not re-flagged in current source join | — |
-| `ndc:58657-418` | strength | not re-flagged in current source join | — |
+| `ndc:58657-403` | strength | resolved with explicit evidence rule | numeric_format_normalized |
+| `ndc:58657-416` | strength | resolved with explicit evidence rule | numeric_format_normalized |
+| `ndc:58657-418` | strength | resolved with explicit evidence rule | numeric_format_normalized |
 | `ndc:59726-494` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:59726-773` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
 | `ndc:63868-210` | brandName | resolved with explicit evidence rule | openfda_primary_brand_name |
