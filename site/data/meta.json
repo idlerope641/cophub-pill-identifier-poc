@@ -1,17 +1,17 @@
 {
   "schema": 2,
-  "generatedAt": "2027-01-01T20:05:13.766Z",
-  "syncDate": "2027-01-01",
+  "generatedAt": "2027-01-02T16:25:35.350Z",
+  "syncDate": "2027-01-02",
   "mode": "full-corpus-incremental",
   "productsRequested": 48514,
-  "labelsRequested": 33677,
-  "labelsSucceeded": 33650,
+  "labelsRequested": 33672,
+  "labelsSucceeded": 33645,
   "labelsFailed": 27,
   "labelsFetchedThisRun": 0,
   "counts": {
     "totalRecords": 48514,
-    "currentRecords": 48339,
-    "historicalRecords": 175,
+    "currentRecords": 48337,
+    "historicalRecords": 177,
     "searchablePillRecords": 48103,
     "uniqueImprints": 13522,
     "uniquePhysicalAppearances": 18606,
@@ -29,10 +29,10 @@
       "brandName": 2105
     },
     "openFdaBuckets": {
-      "rx": 34354,
-      "otc": 9733,
+      "rx": 34353,
+      "otc": 9732,
       "controlled": 4253,
-      "historical": 174
+      "historical": 176
     },
     "federalLabelerAgreement": {
       "both_not_listed": 44239,
@@ -49,7 +49,7 @@
       "no_dailymed_physical_characteristics": 411,
       "conflicting_sources": 65,
       "dailymed_label_unavailable": 41,
-      "historical_record": 174
+      "historical_record": 176
     }
   },
   "coverage": {
@@ -123,10 +123,10 @@
     "uniqueEligibleProductNdcs": 48513,
     "eligibleWithSplSetId": 48143,
     "eligibleWithoutSplSetId": 370,
-    "uniqueRequiredSplSetIds": 33677,
+    "uniqueRequiredSplSetIds": 33672,
     "currentListingsNoEndDate": 47092,
-    "listingsWithFutureEndDate": 1247,
-    "historicalEndedListings": 174,
+    "listingsWithFutureEndDate": 1245,
+    "historicalEndedListings": 176,
     "splCacheLabelsUsable": 33693,
     "splCacheLabelFetchFailures": 27,
     "splProductMatched": 48102,
@@ -137,16 +137,16 @@
   },
   "cloud": {
     "provider": "GitHub Actions (ubuntu-latest, public-repository free minutes)",
-    "runId": "53192307168",
-    "runUrl": "https://github.com/idlerope641/cophub-pill-identifier-poc/actions/runs/53192307168",
-    "commit": "0bf4c477183024f5d64473dc3ac6aab676b61774",
-    "durationMs": 12893,
-    "fetchLimit": 0,
+    "runId": "53324403583",
+    "runUrl": "https://github.com/idlerope641/cophub-pill-identifier-poc/actions/runs/53324403583",
+    "commit": "cf702e8b31ac5c9c66c2f9742925534a6babaf1f",
+    "durationMs": 10426,
+    "fetchLimit": 4000,
     "concurrency": 6,
     "refreshDays": 30,
     "apiRequests": 2,
     "openFdaRequests": 2,
-    "openFdaDownloadBytes": 28243976,
+    "openFdaDownloadBytes": 28241540,
     "openFdaExportRecords": 139148,
     "dailyMedRequests": 0,
     "dailyMedBytes": 0,
@@ -166,13 +166,13 @@
     "rawArchivePersisted": false,
     "rawStorage": "runner temp directory; openFDA zip deleted after extraction; SPL XML deleted immediately after parse",
     "failures": [],
-    "peakRssBytes": 1181417472,
+    "peakRssBytes": 1189322752,
     "cacheBytes": 3781885
   },
   "controlledSources": {
     "issueDate": "2026-12-28",
     "ecfrUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-28/title-21.xml?part=1308",
-    "fetchedAt": "2027-01-01T20:05:21.345Z",
+    "fetchedAt": "2027-01-02T16:25:41.720Z",
     "federalSections": {
       "CI": {
         "section": "1308.11",
@@ -256,14 +256,14 @@
   ],
   "attribution": "This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product. FDA openFDA NDC data is public domain under CC0 (excluding GMDN content). Federal schedule sources: 21 CFR Part 1308 (eCFR). Kansas schedule sources: Kansas Office of Revisor of Statutes, K.S.A. 65-4105 through 65-4113.",
   "sizes": {
-    "currentBytes": 20651754,
-    "historicalBytes": 82043,
-    "searchIndexBytes": 20720169,
-    "searchIndexGzipBytes": 3971244,
-    "currentGzipBytes": 3955123,
-    "historicalGzipBytes": 21476,
-    "totalBytes": 41453966,
-    "totalGzipBytes": 7947843,
-    "dictionaryEntries": 24541
+    "currentBytes": 20652160,
+    "historicalBytes": 83128,
+    "searchIndexBytes": 20721460,
+    "searchIndexGzipBytes": 3972361,
+    "currentGzipBytes": 3955955,
+    "historicalGzipBytes": 21863,
+    "totalBytes": 41456748,
+    "totalGzipBytes": 7950179,
+    "dictionaryEntries": 24538
   }
 }
